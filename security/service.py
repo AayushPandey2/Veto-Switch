@@ -22,7 +22,25 @@ from security.exploit_verifier import result_events, run_phase
 from security.models import Phase
 from security.patching import PatchRejected
 
+class _StripPrefixMiddleware:
+    """Strip a mounted path prefix (e.g. /security on Vercel) before FastAPI routing."""
+
+    def __init__(self, app, prefix: str = "/security") -> None:
+        self.app = app
+        self.prefix = prefix
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] in {"http", "websocket"}:
+            path = scope.get("path", "")
+            if path == self.prefix or path.startswith(f"{self.prefix}/"):
+                scope = dict(scope)
+                scope["path"] = path[len(self.prefix) :] or "/"
+                scope["root_path"] = self.prefix
+        await self.app(scope, receive, send)
+
+
 app = FastAPI(title="Killswitch X security test service", version="1.0.0")
+app.add_middleware(_StripPrefixMiddleware, prefix="/security")
 
 
 def require_token(x_ksx_token: str | None = Header(default=None)) -> None:

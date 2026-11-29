@@ -457,7 +457,7 @@ function Dashboard({ theme, setTheme }) {
         <a className="docs-link" href="/about">About <span>↗</span></a>
         <a className="docs-link" href="/team">Team <span>↗</span></a>
         <a className="docs-link" href="/guide">Guide <span>↗</span></a>
-        <a className="docs-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API reference <span>↗</span></a>
+        <a className="docs-link" href={`${API_ROOT}/docs`} target="_blank" rel="noreferrer">API reference <span>↗</span></a>
         {connected && resetAllowed && <button className="reset-demo-button" onClick={resetDemo} disabled={busy}>Reset test data</button>}
       </aside>
 
@@ -488,7 +488,7 @@ function Dashboard({ theme, setTheme }) {
                 <div className="eyebrow">FLAGS / CONTROL PLANE</div>
                 <h2>Contain the flaw.<br /><span>Keep the service on.</span></h2>
                 <p>Flagsmith-backed containment for verified security findings.</p>
-                <div className="entry-status"><span className="entry-status-dot" /><span>API</span><b>DISCONNECTED</b><code>127.0.0.1:8000</code></div>
+                <div className="entry-status"><span className="entry-status-dot" /><span>API</span><b>DISCONNECTED</b><code>{API_ROOT}</code></div>
               </div>
               <section className="connect-card panel workspace-connection" aria-labelledby="workspace-connection-title">
                 <div className="connection-topline"><span className="section-kicker">OPERATOR SESSION</span><span className="connection-badge">OFFLINE</span></div>

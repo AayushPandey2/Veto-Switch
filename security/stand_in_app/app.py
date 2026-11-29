@@ -21,7 +21,8 @@ from pathlib import Path
 from flask import Flask, g, jsonify, request
 
 HERE = Path(__file__).resolve().parent
-DB_PATH = os.environ.get("KSX_DB", str(HERE / "demo.sqlite3"))
+_DEFAULT_DB = "/tmp/stand_in_demo.sqlite3" if os.environ.get("VERCEL") else str(HERE / "demo.sqlite3")
+DB_PATH = os.environ.get("KSX_DB", _DEFAULT_DB)
 DOC_ROOT = os.environ.get("KSX_DOC_ROOT", str(HERE / "docs"))
 FLAGS_FILE = os.environ.get("KSX_FLAGS_FILE", str(HERE / "flags.json"))
 FLAG_CACHE_SECONDS = float(os.environ.get("KSX_FLAG_CACHE_SECONDS", "0"))

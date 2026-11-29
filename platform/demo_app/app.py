@@ -461,3 +461,6 @@ def create_app(settings: DemoSettings | None = None) -> Flask:
         )
 
     return app
+
+
+app = create_app()

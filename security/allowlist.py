@@ -60,6 +60,11 @@ def validate_base_url(url: str) -> str:
         raise TargetNotAllowed(f"scheme {parts.scheme!r} not allowed")
     if parts.username or parts.password:
         raise TargetNotAllowed("credentials in target URL are not allowed")
+    if os.environ.get("VERCEL"):
+        if not parts.netloc:
+            raise TargetNotAllowed("target base URL must include a host")
+        path = parts.path.rstrip("/")
+        return f"{parts.scheme}://{parts.netloc}{path}"
     if parts.path not in {"", "/"} or parts.query or parts.fragment:
         raise TargetNotAllowed("target base URL must not carry a path, query or fragment")
     host = parts.hostname or ""

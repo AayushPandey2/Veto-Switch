@@ -78,10 +78,15 @@ class DemoSettings:
             "KILLSWITCH_ALLOW_VULNERABLE_ROUTES"
         )
 
+        default_db = (
+            "/tmp/demo.sqlite3"
+            if os.getenv("VERCEL")
+            else str(PLATFORM_ROOT / "artifacts" / "demo.sqlite3")
+        )
         database_path = Path(
             os.getenv(
                 "KILLSWITCH_DEMO_DATABASE",
-                str(PLATFORM_ROOT / "artifacts" / "demo.sqlite3"),
+                default_db,
             )
         )
 

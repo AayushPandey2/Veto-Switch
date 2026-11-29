@@ -1,0 +1,65 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "security": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "security/service.py",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "stand_in_app",
+          "format": "url",
+          "env": "KSX_TARGET_DEMO_URL"
+        }
+      ]
+    },
+    "platform": {
+      "root": "platform",
+      "framework": "fastapi",
+      "entrypoint": "backend/app.py",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "demo_app",
+          "format": "url",
+          "env": "KILLSWITCH_DEMO_APP_URL"
+        }
+      ]
+    },
+    "demo_app": {
+      "root": "platform",
+      "framework": "flask",
+      "entrypoint": "demo_app/app.py"
+    },
+    "frontend": {
+      "root": "platform/frontend",
+      "framework": "vite"
+    },
+    "stand_in_app": {
+      "root": "security/stand_in_app",
+      "framework": "flask",
+      "entrypoint": "app.py"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "platform"
+      }
+    },
+    {
+      "source": "/security/(.*)",
+      "destination": {
+        "service": "security"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}

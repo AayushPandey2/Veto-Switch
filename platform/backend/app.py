@@ -56,6 +56,23 @@ PATCH_SOURCE_FILES = {
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 
+class _StripPrefixMiddleware:
+    """Strip a mounted path prefix (e.g. /api on Vercel) before FastAPI routing."""
+
+    def __init__(self, app, prefix: str = "/api") -> None:
+        self.app = app
+        self.prefix = prefix
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] in {"http", "websocket"}:
+            path = scope.get("path", "")
+            if path == self.prefix or path.startswith(f"{self.prefix}/"):
+                scope = dict(scope)
+                scope["path"] = path[len(self.prefix) :] or "/"
+                scope["root_path"] = self.prefix
+        await self.app(scope, receive, send)
+
+
 def _now() -> str:
     return datetime.now(UTC).isoformat()
 
@@ -284,11 +301,15 @@ def create_app(
 
     demo_app_url = os.getenv("KILLSWITCH_DEMO_APP_URL", demo_app_url)
     parsed_url = urlparse(demo_app_url)
-    allowed_hosts = set(LOOPBACK_HOSTS)
-    if os.getenv("KILLSWITCH_CONTAINERIZED") == "true":
-        allowed_hosts.add("demo-app")
-    if parsed_url.scheme != "http" or parsed_url.hostname not in allowed_hosts:
-        raise ValueError("The demo app URL must use HTTP on the local machine.")
+    if os.getenv("VERCEL"):
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+            raise ValueError("The demo app URL must be a valid HTTP(S) URL.")
+    else:
+        allowed_hosts = set(LOOPBACK_HOSTS)
+        if os.getenv("KILLSWITCH_CONTAINERIZED") == "true":
+            allowed_hosts.add("demo-app")
+        if parsed_url.scheme != "http" or parsed_url.hostname not in allowed_hosts:
+            raise ValueError("The demo app URL must use HTTP on the local machine.")
 
     expected_passphrase = (
         operator_passphrase
@@ -301,6 +322,7 @@ def create_app(
         version="0.1.0",
         description="Loopback incident, approval and feature-flag demonstration.",
     )
+    app.add_middleware(_StripPrefixMiddleware, prefix="/api")
     app.state.database_path = database_path
     app.state.demo_app_url = demo_app_url.rstrip("/")
 
@@ -2031,3 +2053,6 @@ def _set_incident_status(database_path: Path, incident_id: str, status: str) -> 
             "UPDATE incidents SET status = ? WHERE id = ?",
             (status, incident_id),
         )
+
+
+app = create_app()
