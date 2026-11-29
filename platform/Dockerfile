@@ -9,6 +9,14 @@ WORKDIR /app
 COPY platform/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
+COPY pyproject.toml README.md /app/
+COPY shared /app/shared
+COPY agent_core /app/agent_core
+COPY remediation /app/remediation
+COPY config /app/config
+
+RUN pip install --no-cache-dir ".[platform]"
+
 COPY platform/demo_app /app/demo_app
 COPY platform/backend /app/backend
 
