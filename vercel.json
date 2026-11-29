@@ -33,9 +33,15 @@
       "entrypoint": "demo_app/app.py"
     },
     "frontend": {
-      "root": "platform/frontend",
-      "framework": "vite"
-    },
+  "root": "platform/frontend",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+},
     "stand_in_app": {
       "root": "security/stand_in_app",
       "framework": "flask",
