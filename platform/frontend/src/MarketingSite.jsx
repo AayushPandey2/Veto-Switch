@@ -8,7 +8,7 @@ const links = [
 ];
 
 const contributors = [
-  { login: "aayushpandey", name: "Aayush Pandey", work: "Agent foundation, investigation, and orchestration." },
+  { login: "aayushpandey2", name: "Aayush Pandey", work: "Agent foundation, investigation, and orchestration." },
   { login: "pulkitsinghdev", name: "Pulkit Singh", work: "Platform API, Flagsmith adapter, approvals, and dashboard." },
   { login: "dhruvdumra", name: "Dhruv Dumra", work: "Controlled security checks, target allowlist, and evidence." },
   { login: "valenbloodhunter", name: "Debashis Das", work: "Flag coverage, staged rollout, rollback, and reports." },
