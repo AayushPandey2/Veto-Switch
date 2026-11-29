@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
+import "./site.css";
+import Loader from "./components/Loader.jsx";
+import MarketingSite, { ThemeToggle } from "./MarketingSite.jsx";
 
 const API_ROOT = "/api";
 
@@ -43,7 +46,7 @@ function StatusPill({ value }) {
   return <span className={`pill ${safe ? "pill-good" : danger ? "pill-bad" : "pill-wait"}`}>{humanize(value || "unknown")}</span>;
 }
 
-function App() {
+function Dashboard({ theme, setTheme }) {
   const [passphrase, setPassphrase] = useState(() => sessionStorage.getItem("veto-operator") || "");
   const [operator, setOperator] = useState("Operator");
   const [connected, setConnected] = useState(false);
@@ -66,7 +69,7 @@ function App() {
   const [incidentForm, setIncidentForm] = useState({
     scenario: "search_sqli",
     reporter: "Operator",
-    evidence_summary: "Synthetic local security demonstration finding.",
+    evidence_summary: "Synthetic security test finding.",
   });
 
   const loadWorkspace = useCallback(async (key = passphrase) => {
@@ -103,7 +106,7 @@ function App() {
     try {
       await loadWorkspace(passphrase);
       sessionStorage.setItem("veto-operator", passphrase);
-      setNotice("Connected to the local operator API.");
+      setNotice("Connected to the operator API.");
     } catch (error) {
       setConnected(false);
       setNotice(error.message === "operator_auth_failed" ? "That passphrase was not accepted." : error.message);
@@ -268,7 +271,7 @@ function App() {
         "| --- | --- | --- |",
         rows || "| — | No events | — |",
         "",
-        "All identities and observations in this report are synthetic demo data.",
+        "All identities and observations in this report are synthetic test data.",
       ].join("\n");
       const file = new Blob([markdown], { type: "text/markdown" });
       const link = document.createElement("a");
@@ -395,7 +398,7 @@ function App() {
   };
 
   const resetDemo = async () => {
-    if (!window.confirm("Reset local demo incidents, approvals, rollouts and telemetry? Flag overrides return to the safe off state.")) return;
+    if (!window.confirm("Reset test incidents, approvals, rollouts, and telemetry? Flag overrides return to the safe off state.")) return;
     setBusy(true);
     try {
       await apiRequest("/demo/reset", passphrase, { method: "POST", body: JSON.stringify({}) });
@@ -405,7 +408,7 @@ function App() {
       setVerification(null);
       setPatchCandidate(null);
       setPatchTest(null);
-      setNotice("Local demo reset. Synthetic users and documents were retained; local flag overrides were cleared to safe defaults.");
+      setNotice("Test records and telemetry were cleared. Flag overrides returned to safe defaults.");
       const [incidentData, coverageData, telemetryData] = await Promise.all([
         apiRequest("/incidents", passphrase),
         apiRequest("/flags/coverage", passphrase),
@@ -438,44 +441,74 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       <aside className="sidebar">
-        <a className="brand" href="#top" aria-label="Veto Switch home">
+        <a className="brand" href="/" aria-label="Veto Switch home">
           <span className="brand-mark">V</span>
           <span><strong>VETO SWITCH</strong><small>SECURITY CONTROL PLANE</small></span>
         </a>
         <div className="nav-label">WORKSPACE</div>
         <button className={`nav-item ${view === "incidents" ? "selected" : ""}`} onClick={() => setView("incidents")}><span className="nav-icon">◈</span> Incidents <span className="nav-count">{incidents.length}</span></button>
         <button className={`nav-item ${view === "coverage" ? "selected" : ""}`} onClick={() => setView("coverage")}><span className="nav-icon">⌘</span> Flag coverage</button>
-        <button className={`nav-item ${view === "telemetry" ? "selected" : ""}`} onClick={() => setView("telemetry")}><span className="nav-icon">⌁</span> Demo telemetry</button>
+        <button className={`nav-item ${view === "telemetry" ? "selected" : ""}`} onClick={() => setView("telemetry")}><span className="nav-icon">⌁</span> Telemetry</button>
         <div className="sidebar-spacer" />
-        <div className="sidebar-note"><span className="status-dot" /> Local demo only <small>Synthetic data · loopback access</small></div>
+        <div className="sidebar-note"><span className="status-dot" /> Controlled test data <small>Synthetic identities · loopback API</small></div>
+        <a className="docs-link" href="/">Home <span>↗</span></a>
+        <a className="docs-link" href="/about">About <span>↗</span></a>
+        <a className="docs-link" href="/team">Team <span>↗</span></a>
+        <a className="docs-link" href="/guide">Guide <span>↗</span></a>
         <a className="docs-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API reference <span>↗</span></a>
-        {connected && resetAllowed && <button className="reset-demo-button" onClick={resetDemo} disabled={busy}>Reset local demo</button>}
+        {connected && resetAllowed && <button className="reset-demo-button" onClick={resetDemo} disabled={busy}>Reset test data</button>}
       </aside>
 
       <main className="main-panel" id="top">
         <header className="topbar">
-          <div className="crumb">Platform <span>/</span> <b>{view === "coverage" ? "Flag coverage" : view === "telemetry" ? "Demo telemetry" : "Incident command"}</b></div>
-          <div className="topbar-right"><span className="demo-label"><span /> DEMO / SYNTHETIC DATA</span><span className="top-divider" />
+          <div className="crumb">Platform <span>/</span> <b>{view === "coverage" ? "Flag coverage" : view === "telemetry" ? "Telemetry" : "Incidents"}</b></div>
+          <div className="topbar-right"><ThemeToggle theme={theme} onToggle={() => setTheme(theme === "light" ? "dark" : "light")} /><span className="demo-label"><span /> CONTROLLED TEST DATA</span><span className="top-divider" />
             {connected ? <span className="connected"><i /> API connected</span> : <span className="disconnected"><i /> Connect operator</span>}
           </div>
         </header>
 
         <div className="content-wrap">
           <section className="page-heading">
-            <div><div className="eyebrow">CONTAINMENT DESK <span>·</span> LOCAL ENVIRONMENT</div><h1>{view === "coverage" ? "Flag coverage" : view === "telemetry" ? "Demo telemetry" : "Incident command"}</h1><p>{view === "coverage" ? "See which demo routes have known feature-flag states." : view === "telemetry" ? "Inspect synthetic requests and the feature variant each seeded user received." : "Review a finding, approve one exact change, then verify the result."}</p></div>
-            <form className="operator-connect" onSubmit={connect}>
-              {connected && <label className="operator-name"><span>OPERATOR</span><input value={operator} onChange={(event) => setOperator(event.target.value)} aria-label="Operator name" /></label>}
-              <label className="passphrase-wrap"><span>{connected ? "SESSION" : "OPERATOR PASSPHRASE"}</span><input type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} placeholder="Enter local passphrase" autoComplete="current-password" /></label>
-              <button className="button button-small button-quiet" type="submit" disabled={busy}>{connected ? "Refresh" : "Connect"}</button>
-            </form>
+            <div><div className="eyebrow">VETO-SWITCH <span>·</span> APPROVAL WORKSPACE</div><h1>{view === "coverage" ? "Flag coverage" : view === "telemetry" ? "Telemetry" : "Incidents"}</h1><p>{view === "coverage" ? "Check whether each supported route has a known flag state." : view === "telemetry" ? "Inspect sample requests and each test identity’s evaluated variant." : "Review a finding, approve one exact change, then verify the result."}</p></div>
+            {connected && <form className="operator-connect" onSubmit={connect}>
+              <label className="operator-name"><span>OPERATOR</span><input value={operator} onChange={(event) => setOperator(event.target.value)} aria-label="Operator name" /></label>
+              <label className="passphrase-wrap"><span>SESSION</span><input type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} placeholder="Operator passphrase" autoComplete="current-password" /></label>
+              <button className="button button-small button-quiet" type="submit" disabled={busy}>Refresh</button>
+            </form>}
           </section>
 
           {notice && <div className="notice" role="status"><span>i</span>{notice}<button onClick={() => setNotice("")} aria-label="Dismiss message">×</button></div>}
+          {connected && busy && <div className="workspace-loader"><Loader label="Loading..." /></div>}
 
           {!connected ? (
-            <section className="connect-card panel"><div className="connect-icon">⌁</div><h2>Connect to your local demo</h2><p>Enter the operator passphrase from your private <code>.env</code> file. It is kept in this browser tab only.</p><form onSubmit={connect} className="connect-form"><input type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} placeholder="Operator passphrase" autoComplete="current-password" /><button className="button button-primary" disabled={busy}>{busy ? "Connecting…" : "Connect to API"}<span>→</span></button></form><small>API is expected at <code>127.0.0.1:8000</code>. Start it with Docker Compose from the repository root.</small></section>
+            <section className="workspace-entry" aria-label="Veto-Switch workspace">
+              <div className="workspace-intro">
+                <div className="eyebrow">FLAGS / CONTROL PLANE</div>
+                <h2>Contain the flaw.<br /><span>Keep the service on.</span></h2>
+                <p>Flagsmith-backed containment for verified security findings.</p>
+                <div className="entry-status"><span className="entry-status-dot" /><span>API</span><b>DISCONNECTED</b><code>127.0.0.1:8000</code></div>
+              </div>
+              <section className="connect-card panel workspace-connection" aria-labelledby="workspace-connection-title">
+                <div className="connection-topline"><span className="section-kicker">OPERATOR SESSION</span><span className="connection-badge">OFFLINE</span></div>
+                <div className="connect-icon">⌁</div>
+                <h2 id="workspace-connection-title">Connect to the workspace</h2>
+                <p>Load incidents, flag states, and test identities.</p>
+                {busy && <Loader label="Connecting..." />}
+                <form onSubmit={connect} className="connect-form">
+                  <input type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} placeholder="Operator passphrase" aria-label="Operator passphrase" autoComplete="current-password" />
+                  <button className="button button-primary" disabled={busy}>{busy ? "Connecting…" : "Connect API"}<span>→</span></button>
+                </form>
+                <small>Passphrase from <code>.env</code> · stays in this tab</small>
+              </section>
+              <div className="entry-flow" aria-label="Response flow">
+                <div className="entry-flow-step"><span>01</span><b>Review</b><small>Finding + evidence</small></div>
+                <div className="entry-flow-step"><span>02</span><b>Scope</b><small>One exact change</small></div>
+                <div className="entry-flow-step"><span>03</span><b>Approve</b><small>Operator decision</small></div>
+                <div className="entry-flow-step"><span>04</span><b>Verify</b><small>Route + flag readback</small></div>
+              </div>
+            </section>
           ) : view === "coverage" ? (
             <CoverageView coverage={coverage} counts={stateCounts} />
           ) : view === "telemetry" ? (
@@ -483,7 +516,7 @@ function App() {
           ) : (
             <>
               <section className="metric-grid">
-                <MetricCard label="OPEN INCIDENTS" value={incidents.filter((item) => !["verified", "rejected"].includes(item.status)).length} note="Across this local demo" accent="mint" />
+                <MetricCard label="OPEN INCIDENTS" value={incidents.filter((item) => !["verified", "rejected"].includes(item.status)).length} note="Current queue" accent="mint" />
                 <MetricCard label="FLAG STATES KNOWN" value={`${stateCounts.known}/${stateCounts.total || 0}`} note={stateCounts.gaps ? `${stateCounts.gaps} coverage gaps` : "All referenced flags are known"} accent={stateCounts.gaps ? "amber" : "mint"} />
                 <MetricCard label="CURRENT INCIDENT" value={detail ? humanize(detail.status) : "None selected"} note={detail ? humanize(detail.scenario) : "Choose or create a finding"} accent="blue" compact />
               </section>
@@ -492,13 +525,13 @@ function App() {
                 <div className="left-column">
                   <div className="panel incident-panel">
                     <div className="panel-heading"><div><span className="section-kicker">QUEUE</span><h2>Incidents <span className="heading-count">{incidents.length}</span></h2></div><button className="icon-button" onClick={() => loadWorkspace().catch((error) => setNotice(humanize(error.message)))} aria-label="Refresh incidents">↻</button></div>
-                    {incidents.length ? <div className="incident-list">{incidents.map((incident) => <button key={incident.id} className={`incident-row ${incident.id === selectedId ? "active" : ""}`} onClick={() => selectIncident(incident.id)}><span className={`incident-symbol ${incident.scenario === "search_sqli" ? "symbol-orange" : "symbol-purple"}`}>{incident.scenario === "search_sqli" ? "⌕" : "↗"}</span><span className="incident-info"><b>{humanize(incident.scenario)}</b><small>{incident.id.slice(0, 8)} · {formatTime(incident.created_at)}</small></span><StatusPill value={incident.status} /></button>)}</div> : <div className="empty-queue"><span>◈</span><b>No incidents yet</b><small>Create a synthetic finding to begin the approval flow.</small></div>}
+                    {incidents.length ? <div className="incident-list">{incidents.map((incident) => <button key={incident.id} className={`incident-row ${incident.id === selectedId ? "active" : ""}`} onClick={() => selectIncident(incident.id)}><span className={`incident-symbol ${incident.scenario === "search_sqli" ? "symbol-orange" : "symbol-purple"}`}>{incident.scenario === "search_sqli" ? "⌕" : "↗"}</span><span className="incident-info"><b>{humanize(incident.scenario)}</b><small>{incident.id.slice(0, 8)} · {formatTime(incident.created_at)}</small></span><StatusPill value={incident.status} /></button>)}</div> : <div className="empty-queue"><span>◈</span><b>No findings yet</b><small>Add a controlled finding to start review.</small></div>}
                   </div>
                   <form className="panel new-incident" onSubmit={createIncident}>
-                    <div className="panel-heading"><div><span className="section-kicker">NEW FINDING</span><h2>Create incident</h2></div><span className="new-indicator">LOCAL</span></div>
+                    <div className="panel-heading"><div><span className="section-kicker">NEW FINDING</span><h2>Create incident</h2></div><span className="new-indicator">TEST</span></div>
                     <label>Scenario<select value={incidentForm.scenario} onChange={(event) => setIncidentForm({ ...incidentForm, scenario: event.target.value })}><option value="search_sqli">Search injection</option><option value="path_traversal">File path traversal</option></select></label>
                     <label>Evidence summary<textarea value={incidentForm.evidence_summary} onChange={(event) => setIncidentForm({ ...incidentForm, evidence_summary: event.target.value })} maxLength={500} rows={3} /></label>
-                    <button className="button button-primary button-wide" disabled={busy}>Create synthetic finding <span>＋</span></button>
+                    <button className="button button-primary button-wide" disabled={busy}>Add test finding <span>＋</span></button>
                   </form>
                 </div>
 
@@ -509,9 +542,9 @@ function App() {
                       <div className="incident-meta"><span>INCIDENT ID</span><code>{detail.id}</code><button className="text-button" onClick={() => navigator.clipboard?.writeText(detail.id)}>Copy</button></div>
                       <p className="evidence-copy">{detail.evidence_summary}</p>
                       {detail.finding && <div className="finding-facts"><span>Category <b>{humanize(detail.finding.category || detail.scenario)}</b></span><span>Severity <b>{humanize(detail.finding.severity || "unknown")}</b></span><span>Source <b>{humanize(detail.finding.reporter || detail.reporter)}</b></span>{detail.finding.evidence_ids?.length > 0 && <span>Evidence IDs <b>{detail.finding.evidence_ids.join(", ")}</b></span>}</div>}
-                      <div className="advisory-panel"><div><span className="section-kicker">ADVISORY ENRICHMENT</span><StatusPill value="not_connected" /></div><p>No external CVE or threat-intelligence source is connected. This view uses only the finding details supplied to the local demo.</p></div>
+                      <div className="advisory-panel"><div><span className="section-kicker">ADVISORY ENRICHMENT</span><StatusPill value="not_connected" /></div><p>External advisories are not connected. This proposal uses the supplied finding evidence.</p></div>
                       {!(["search_sqli", "path_traversal"].includes(detail.scenario)) && <div className="advisory-note"><b>No safe action is mapped for this finding type yet.</b><small>The finding is saved for review. Veto-Switch will not invent a flag change or advisory result.</small></div>}
-                      {preChangeCheck && <div className={`precheck-card precheck-${preChangeCheck.status}`}><div className="precheck-head"><span>BEFORE CHANGE</span><b>{preChangeCheck.status === "vulnerability_observed" ? "Attack reproduced" : preChangeCheck.status === "attack_not_observed" ? "Attack not observed" : "Observation unknown"}</b></div><small>{preChangeCheck.route || "Demo route"} · {preChangeCheck.variant || "no variant observed"} · {formatTime(preChangeCheck.observed_at)}</small>{preChangeCheck.checks && <div className="check-list">{Object.entries(preChangeCheck.checks).map(([name, passed]) => { const issue = name.includes("returned_synthetic") ? passed : !passed; return <div key={name}><span className={issue ? "check-fail" : "check-pass"}>{issue ? "!" : "✓"}</span>{humanize(name)}</div>; })}</div>}</div>}
+                      {preChangeCheck && <div className={`precheck-card precheck-${preChangeCheck.status}`}><div className="precheck-head"><span>BEFORE CHANGE</span><b>{preChangeCheck.status === "vulnerability_observed" ? "Attack reproduced" : preChangeCheck.status === "attack_not_observed" ? "Attack not observed" : "Observation unknown"}</b></div><small>{preChangeCheck.route || "Route"} · {preChangeCheck.variant || "no variant observed"} · {formatTime(preChangeCheck.observed_at)}</small>{preChangeCheck.checks && <div className="check-list">{Object.entries(preChangeCheck.checks).map(([name, passed]) => { const issue = name.includes("returned_synthetic") ? passed : !passed; return <div key={name}><span className={issue ? "check-fail" : "check-pass"}>{issue ? "!" : "✓"}</span>{humanize(name)}</div>; })}</div>}</div>}
                       <ImpactComparison incident={detail} routes={coverage?.routes || []} preChangeCheck={preChangeCheck} />
                       <div className="flow-steps">
                         {[{ id: "finding", label: "Finding" }, { id: "approval", label: "Approval" }, { id: "change", label: "Flag change" }, { id: "verify", label: "Verify" }].map((step, index) => <div className={`flow-step ${stepState(step.id)}`} key={step.id}><span className="step-node">{stepState(step.id) === "done" ? "✓" : `0${index + 1}`}</span><span>{step.label}</span></div>)}
@@ -526,7 +559,7 @@ function App() {
                           {["applied", "verification_pending", "verification_failed", "verification_unavailable"].includes(detail.status) && <button className="button button-primary" disabled={busy} onClick={verify}>Run verification <span>→</span></button>}
                           {detail.status === "verified" && <><button className="button button-quiet" disabled={busy} onClick={viewPatch}>View patch option</button><button className="button button-quiet" disabled={busy || patchCandidate?.incident_id !== detail.id} onClick={runPatchTest}>Run patch tests</button><label className="rollout-select"><span>STAGE</span><select value={rolloutStage} onChange={(event) => setRolloutStage(Number(event.target.value))}><option value={5}>5%</option><option value={25}>25%</option><option value={50}>50%</option><option value={100}>100%</option></select></label><button className="button button-quiet" disabled={busy || latestPatchTest?.status !== "passed"} onClick={previewStage}>Prepare stage</button></>}
                         </div>
-                      {detail.status === "verified" && <p className="rollout-note">A stage needs passing patch tests, separate approval, and a separate Apply. It changes only the fixed synthetic identities.</p>}
+                      {detail.status === "verified" && <p className="rollout-note">A stage needs passing patch tests, separate approval, and a separate Apply. It changes only the seeded test identities.</p>}
                       {verification && <div className={`verification-card ${verification.status === "verified" ? "verification-good" : "verification-bad"}`}><div className="verification-head"><span>{verification.status === "verified" ? "✓" : "!"}</span><div><b>Post-change verification: {humanize(verification.status)}</b><small>{formatTime(verification.observed_at)}</small></div></div>{verification.checks && <div className="check-list">{Object.entries(verification.checks).map(([name, passed]) => <div key={name}><span className={passed ? "check-pass" : "check-fail"}>{passed ? "✓" : "×"}</span>{humanize(name)}</div>)}</div>}</div>}
                       {detail.operation_receipt && <div className="receipt-card"><div className="receipt-title"><div><span className="section-kicker">CHANGE RECEIPT</span><b>{humanize(detail.operation_receipt.adapter)}</b></div><StatusPill value={detail.operation_receipt.readback_verified ? "readback_verified" : "apply_failed"} /></div><div className="receipt-states">{Object.keys(detail.operation_receipt.after || {}).map((flag) => <div key={flag}><code>{flag}</code><span>{humanize(detail.operation_receipt.before?.[flag] || "unknown")} <i>→</i> <b>{humanize(detail.operation_receipt.after[flag])}</b></span></div>)}</div>{detail.operation_receipt.error_code && <small>Change not confirmed: {humanize(detail.operation_receipt.error_code)}{detail.operation_receipt.error_status_code ? ` (HTTP ${detail.operation_receipt.error_status_code})` : ""}. The before and after states above are the current readback.</small>}<small>Actor: {detail.decision?.actor || "unknown"} · {formatTime(detail.operation_receipt.executed_at)}</small></div>}
                       {patchCandidate?.incident_id === detail.id && <div className="patch-preview"><div className="patch-preview-heading"><div><span className="section-kicker">PATCH OPTION</span><b>{humanize(patchCandidate.safe_variant)} safe variant</b></div><StatusPill value="not_deployed" /></div><p>{patchCandidate.note}</p><div className="patch-file-pair"><code>{patchCandidate.before_file}</code><span>→</span><code>{patchCandidate.after_file}</code></div><div className="patch-test-status"><span>PATCH TEST</span><b>{humanize(latestPatchTest?.status || "not run")}</b></div>{latestPatchTest?.checks && <div className="check-list">{Object.entries(latestPatchTest.checks).map(([name, passed]) => <div key={name}><span className={passed ? "check-pass" : "check-fail"}>{passed ? "✓" : "×"}</span>{humanize(name)}</div>)}</div>}<pre aria-label="Code difference">{patchCandidate.diff}</pre></div>}
@@ -535,12 +568,12 @@ function App() {
                       <div className="export-actions"><button className="export-button" onClick={exportReport}>⇩ Export evidence report <span>JSON</span></button><button className="export-button" onClick={exportReportMarkdown}>⇩ Export evidence report <span>Markdown</span></button></div>
                     </div>
                     <div className="panel timeline-panel"><div className="panel-heading"><div><span className="section-kicker">PERSISTED ACTIVITY</span><h2>Incident timeline</h2></div><span className="timeline-count">{events.length} events</span></div>{events.length ? <ol className="timeline">{[...events].reverse().map((event) => <li key={event.id}><span className="timeline-dot" /><div><b>{humanize(event.event_type)}</b><small>{humanize(event.actor)} · {formatTime(event.created_at)}</small>{event.payload?.status && <p>{humanize(event.payload.status)}</p>}</div></li>)}</ol> : <div className="empty-timeline">The event log will appear here and remain after refresh.</div>}</div>
-                  </> : <div className="panel empty-detail"><div className="empty-detail-art">⌁</div><h2>Select an incident</h2><p>Choose a finding in the queue or create a synthetic one to begin.</p></div>}
+                  </> : <div className="panel empty-detail"><div className="empty-detail-art">⌁</div><h2>Select a finding</h2><p>Choose a finding or add a controlled test case to begin.</p></div>}
                 </div>
               </section>
             </>
           )}
-          <footer className="page-footer"><span>VETO SWITCH <i>·</i> LOCAL DEMO BUILD</span><span>Never treat a change as contained until verification passes.</span></footer>
+          <footer className="page-footer"><span>VETO-SWITCH <i>·</i> FLAGSMITH</span><span>Verify before treating a change as contained.</span><a href="https://github.com/pulkitsinghdev" target="_blank" rel="noreferrer">Made with ❤️ by Pulkit Singh</a></footer>
         </div>
       </main>
     </div>
@@ -569,14 +602,14 @@ function ImpactComparison({ incident, routes, preChangeCheck }) {
 
   return (
     <section className="impact-panel" aria-label="Containment impact comparison">
-      <div className="impact-heading"><div><span className="section-kicker">BLAST RADIUS · LOCAL DEMO</span><h3>Containment impact</h3></div><span className="impact-readonly">Comparison only</span></div>
+      <div className="impact-heading"><div><span className="section-kicker">CHANGE SCOPE</span><h3>Containment impact</h3></div><span className="impact-readonly">Comparison only</span></div>
       <div className="impact-route"><div><span>AFFECTED ROUTE</span><code>{scenario.path}</code></div><div><span>FLAG STATES NOW</span><code>{scenario.vulnerableFlag}: {humanize(vulnerableState)} · {scenario.safeFlag}: {humanize(safeState)}</code></div></div>
       <div className="impact-options">
         <article className="impact-option impact-recommended"><span>PREPARED PROPOSAL</span><b>{incident.proposal ? `${incident.proposal.vulnerable_flag} off` : `${scenario.vulnerableFlag} off`}</b><p>Disables the vulnerable path. The predeployed safe variant stays separately controlled; the route uses its safe fallback until targeted rollout. {preChangeCheck?.status === "vulnerability_observed" ? "The before-change check reproduced the issue." : ""}</p></article>
-        <article className="impact-option"><span>SAFE FALLBACK</span><b>{scenario.vulnerableFlag} off</b><p>The demo route uses its safe fallback if the safe-variant flag is not enabled. This is not a separate prepared approval.</p></article>
+        <article className="impact-option"><span>SAFE FALLBACK</span><b>{scenario.vulnerableFlag} off</b><p>Turning off the vulnerable flag returns the route to its safe fallback. Enabling the safe variant needs separate approval.</p></article>
         <article className="impact-option"><span>HOLD</span><b>Leave flags unchanged</b><p>No change is applied; the vulnerable variant remains available when its flag is enabled.</p></article>
       </div>
-      <div className="impact-footer"><span>Unaffected routes</span><b>{unrelatedRoutes.length ? unrelatedRoutes.map((item) => item.path).join(", ") : "None identified"}</b><small>Local code evidence only. No production traffic or customer cohort counts are connected.</small></div>
+      <div className="impact-footer"><span>Unaffected routes</span><b>{unrelatedRoutes.length ? unrelatedRoutes.map((item) => item.path).join(", ") : "None identified"}</b><small>Scope comes from route and flag mappings; no customer traffic is connected.</small></div>
     </section>
   );
 }
@@ -589,7 +622,7 @@ function ReleaseCard({ release, isLatestRecoverable, busy, onDecision, onApply, 
       <div className="release-identities">{selected.length ? selected.join(", ") : "No identities enabled in the restored state"}</div>
       <div className="hash-line"><span>APPROVAL HASH</span><code>{release.proposal_hash}</code></div>
       <div className="proposal-meta"><span>Environment <b>{humanize(release.target_environment)}</b></span><span>Expires <b>{formatTime(release.expires_at)}</b></span>{release.release_actor && <span>Decision by <b>{release.release_actor}</b></span>}</div>
-      {release.receipt && <div className="release-receipt"><span>Management readback <b>{release.receipt.readback_verified ? "confirmed" : "not confirmed"}</b></span><span>Demo identity evaluation <b>{release.receipt.app_evaluation_verified ? "confirmed" : "not confirmed"}</b></span>{release.receipt.guardrail_status && <span>Guardrail <StatusPill value={release.receipt.guardrail_status} /></span>}{release.receipt.guardrail_violations?.length > 0 && <small>Failed identities: {release.receipt.guardrail_violations.join(", ")}</small>}{release.receipt.recommendation && <small>Next step: {humanize(release.receipt.recommendation)}</small>}{release.receipt.error_code && <small>Failure code: {humanize(release.receipt.error_code)}</small>}</div>}
+      {release.receipt && <div className="release-receipt"><span>Management readback <b>{release.receipt.readback_verified ? "confirmed" : "not confirmed"}</b></span><span>Test identity evaluation <b>{release.receipt.app_evaluation_verified ? "confirmed" : "not confirmed"}</b></span>{release.receipt.guardrail_status && <span>Guardrail <StatusPill value={release.receipt.guardrail_status} /></span>}{release.receipt.guardrail_violations?.length > 0 && <small>Failed identities: {release.receipt.guardrail_violations.join(", ")}</small>}{release.receipt.recommendation && <small>Next step: {humanize(release.receipt.recommendation)}</small>}{release.receipt.error_code && <small>Failure code: {humanize(release.receipt.error_code)}</small>}</div>}
       <div className="action-row release-actions">
         {release.status === "pending_approval" && <><button className="button button-danger" disabled={busy} onClick={() => onDecision(release, "reject")}>Reject stage</button><button className="button button-primary" disabled={busy} onClick={() => onDecision(release, "approve")}>Approve exact stage</button></>}
         {release.status === "approved" && <button className="button button-primary" disabled={busy} onClick={() => onApply(release)}>Apply stage</button>}
@@ -601,21 +634,21 @@ function ReleaseCard({ release, isLatestRecoverable, busy, onDecision, onApply, 
 }
 
 function TelemetryView({ telemetry, busy, count, setCount, onGenerate }) {
-  if (!telemetry) return <div className="panel loading-card">Loading synthetic telemetry…</div>;
+  if (!telemetry) return <div className="panel loading-card"><Loader label="Loading telemetry..." /></div>;
   return (
     <section className="telemetry-layout">
       <div className="panel telemetry-control">
-        <div className="panel-heading"><div><span className="section-kicker">SIMULATED TRAFFIC</span><h2>Generate bounded demo requests</h2></div><span className="new-indicator">SYNTHETIC</span></div>
-        <p>Requests use the fixed demo identities and safe sample queries. They never represent real users or customer traffic.</p>
-        <div className="traffic-form"><label>Requests<input type="number" min="1" max="500" value={count} onChange={(event) => setCount(Math.min(500, Math.max(1, Number(event.target.value) || 1)))} /></label><button className="button button-primary" disabled={busy} onClick={onGenerate}>Run synthetic traffic <span>→</span></button></div>
+        <div className="panel-heading"><div><span className="section-kicker">TEST TRAFFIC</span><h2>Generate sample requests</h2></div><span className="new-indicator">SYNTHETIC</span></div>
+        <p>Uses seeded test identities and safe sample queries. No customer traffic is recorded.</p>
+        <div className="traffic-form"><label>Requests<input type="number" min="1" max="500" value={count} onChange={(event) => setCount(Math.min(500, Math.max(1, Number(event.target.value) || 1)))} /></label><button className="button button-primary" disabled={busy} onClick={onGenerate}>Send test requests <span>→</span></button></div>
       </div>
       <div className="panel telemetry-table-panel">
         <div className="panel-heading"><div><span className="section-kicker">OBSERVED ROUTES AND FLAGS</span><h2>Request outcomes</h2></div><span className="timeline-count">{telemetry.simulation ? "DEMO ONLY" : "UNKNOWN"}</span></div>
-        {telemetry.summary?.length ? <div className="coverage-table"><div className="coverage-row telemetry-head"><span>ROUTE / VARIANT</span><span>OUTCOME</span><span>REQUESTS</span></div>{telemetry.summary.map((item) => <div className="coverage-row telemetry-row" key={`${item.route}-${item.variant}-${item.outcome}-${item.status_code}`}><span><code>{item.route}</code><small>{humanize(item.variant)}</small></span><span>{humanize(item.outcome)} · {item.status_code}</span><b>{item.requests}</b></div>)}</div> : <div className="empty-timeline">No synthetic requests recorded yet. Run a bounded sample above.</div>}
+        {telemetry.summary?.length ? <div className="coverage-table"><div className="coverage-row telemetry-head"><span>ROUTE / VARIANT</span><span>OUTCOME</span><span>REQUESTS</span></div>{telemetry.summary.map((item) => <div className="coverage-row telemetry-row" key={`${item.route}-${item.variant}-${item.outcome}-${item.status_code}`}><span><code>{item.route}</code><small>{humanize(item.variant)}</small></span><span>{humanize(item.outcome)} · {item.status_code}</span><b>{item.requests}</b></div>)}</div> : <div className="empty-timeline">No test requests yet. Send a sample above.</div>}
       </div>
       <div className="panel telemetry-table-panel">
         <div className="panel-heading"><div><span className="section-kicker">MOST RECENT</span><h2>Identity observations</h2></div><span className="timeline-count">up to 100 rows</span></div>
-        {telemetry.recent?.length ? <div className="coverage-table"><div className="coverage-row telemetry-head"><span>IDENTITY / ROUTE</span><span>VARIANT / OUTCOME</span><span>TIME</span></div>{telemetry.recent.map((item) => <div className="coverage-row telemetry-row" key={item.id}><span><code>{item.identity || "system check"}</code><small>{item.route}</small></span><span>{humanize(item.variant)} · {humanize(item.outcome)}</span><small>{formatTime(item.created_at)}</small></div>)}</div> : <div className="empty-timeline">Telemetry remains empty until the app receives a request.</div>}
+        {telemetry.recent?.length ? <div className="coverage-table"><div className="coverage-row telemetry-head"><span>IDENTITY / ROUTE</span><span>VARIANT / OUTCOME</span><span>TIME</span></div>{telemetry.recent.map((item) => <div className="coverage-row telemetry-row" key={item.id}><span><code>{item.identity || "system check"}</code><small>{item.route}</small></span><span>{humanize(item.variant)} · {humanize(item.outcome)}</span><small>{formatTime(item.created_at)}</small></div>)}</div> : <div className="empty-timeline">No telemetry yet. Send a sample request to the app.</div>}
         <p className="coverage-copy">No request query strings, file contents, or personal data are saved in telemetry.</p>
       </div>
     </section>
@@ -623,8 +656,26 @@ function TelemetryView({ telemetry, busy, count, setCount, onGenerate }) {
 }
 
 function CoverageView({ coverage, counts }) {
-  if (!coverage) return <div className="panel loading-card">Loading route coverage…</div>;
+  if (!coverage) return <div className="panel loading-card"><Loader label="Loading coverage..." /></div>;
   return <section className="panel coverage-panel"><div className="panel-heading"><div><span className="section-kicker">ROUTE → FLAG MAP</span><h2>Coverage overview</h2></div><StatusPill value={coverage.status} /></div><p className="coverage-copy">A route is marked covered only when every referenced flag has a known state. Unknown or missing Flagsmith values remain visible as gaps.</p>{coverage.error && <div className="coverage-warning"><span>!</span><div><b>Flagsmith state could not be read</b><small>{humanize(coverage.error)}. Coverage remains unknown until the service responds.</small></div></div>}<div className="coverage-summary"><div><span>KNOWN STATES</span><b>{counts.known}<small> / {counts.total}</small></b></div><div><span>OPEN GAPS</span><b className={counts.gaps ? "orange-text" : ""}>{counts.gaps}</b></div><div><span>FLAG ADAPTER</span><b>{humanize(coverage.adapter)}</b></div></div><div className="coverage-table"><div className="coverage-row coverage-head"><span>ROUTE</span><span>FEATURE FLAGS</span><span>STATUS</span></div>{coverage.routes.map((route) => <div className="coverage-row" key={route.path}><span><code>{route.path}</code><small>{route.method}</small></span><span className="flag-tags">{Object.entries(route.flag_states || {}).length ? Object.entries(route.flag_states).map(([name, state]) => <span className={`flag-tag flag-${state}`} key={name}><b>{name}</b><i>{humanize(state)}</i></span>) : <span className="muted">No feature flag required</span>}</span><span><StatusPill value={route.covered ? "complete" : "incomplete"} /></span></div>)}</div>{coverage.gaps?.length > 0 && <div className="coverage-warning"><span>!</span><div><b>Coverage needs attention</b><small>{coverage.gaps.map((gap) => `${gap.route} · ${gap.flag}`).join("; ")}</small></div></div>}</section>;
+}
+
+function App() {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("veto-theme") === "light" ? "light" : "dark"; }
+    catch { return "light"; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try { localStorage.setItem("veto-theme", theme); } catch {}
+    const page = window.location.pathname.replace(/\/+$/, "") || "/";
+    document.title = page === "/dashboard" ? "Dashboard · Veto-Switch" : "Veto-Switch · " + (page === "/team" ? "Team" : page === "/guide" ? "Guide" : page === "/about" ? "About" : "Containment controls");
+  }, [theme]);
+  const route = window.location.pathname.replace(/\/+$/, "") || "/";
+  return route === "/dashboard"
+    ? <Dashboard theme={theme} setTheme={setTheme} />
+    : <MarketingSite route={route} theme={theme} setTheme={setTheme} />;
 }
 
 createRoot(document.getElementById("root")).render(<App />);
