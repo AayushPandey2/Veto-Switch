@@ -147,3 +147,11 @@ This demo uses Flask, FastAPI, Flagsmith, React, Vite, SQLite and nginx. Their n
 - External advisories, team-agent services, production authentication and deployment to a hosted environment are not connected here.
 - The final UI screenshots, 90–150 second hackathon video and submission link must be captured, playback-checked and supplied by the team; the local smoke script provides a repeatable sequence to record.
 - The other agent lanes' GraphQL/advisory services are not connected here. This platform publishes a normalized `POST /findings` contract; the team must map their live service output to it after that endpoint/schema is available.
+
+## Team
+
+- [Aayush Pandey (@aayushpandey)](https://github.com/aayushpandey) — agent foundation, investigation, and orchestration.
+- [Pulkit Singh (@pulkitsinghdev)](https://github.com/pulkitsinghdev) — platform API, Flagsmith adapter, approvals, and dashboard.
+- [Dhruv Dumra (@dhruvdumra)](https://github.com/dhruvdumra) — controlled security checks, target allowlist, and evidence.
+- [Debashis Das (@valenbloodhunter)](https://github.com/valenbloodhunter) — flag coverage, staged rollout, rollback, and incident reports.
+

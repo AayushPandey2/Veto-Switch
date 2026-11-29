@@ -98,3 +98,27 @@ docker compose up --build
 - **Containment & Remediation:** [Flag Mapping](docs/flag_mapping.md) · [Flag Coverage](docs/flag_coverage.md) · [Blast Radius Intelligence](docs/blast_radius_intelligence.md) · [Patch Engineer](docs/patch_engineer.md) · [Patch Verification](docs/patch_verification.md)
 - **Recovery & Reporting:** [Progressive Rollout](docs/progressive_rollout.md) · [Rollback Intelligence](docs/rollback_intelligence.md) · [Evidence Reporting](docs/evidence_reporting.md)
 - **Subsystems:** [Security Service](security/README.md) · [Platform Control Plane](platform/README.md) · [Development Guide](docs/development_guide.md)
+
+## Frontend Development
+
+
+
+Run the following commands from `platform/frontend`:
+
+
+
+```bash
+
+npm install
+
+npm run dev
+
+```
+
+
+
+The Vite development server proxies `/api` to `127.0.0.1:8000`. Keep the backend running while developing the dashboard.
+
+
+
+See [Platform Documentation](platform/README.md) for additional details.
