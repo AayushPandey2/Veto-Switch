@@ -7,13 +7,13 @@ from typing import Any, Literal
 
 from pydantic import Field, StrictInt
 from shared.enums import AIProviderErrorCategory
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 
 from agent_core.llm.error_mapping import NormalizedLLMError
 from agent_core.llm.provider import GatewayLLMProvider
 
 
-class TokenCountResult(KillswitchModel):
+class TokenCountResult(VetoSwitchModel):
     """Token count paired with explicit provenance (``measured`` vs ``estimated``)."""
 
     tokens: StrictInt = Field(ge=0)
@@ -21,7 +21,7 @@ class TokenCountResult(KillswitchModel):
     char_count: StrictInt = Field(ge=0)
 
 
-class TokenBudgetPolicy(KillswitchModel):
+class TokenBudgetPolicy(VetoSwitchModel):
     """Per-request token limits and headroom reservations."""
 
     max_input_tokens: StrictInt = Field(default=6000, ge=256, le=200_000)

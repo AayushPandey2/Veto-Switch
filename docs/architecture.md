@@ -1,11 +1,11 @@
-# Killswitch X — System Architecture
+# vetoSwitch — System Architecture
 
 > [!NOTE]
 > **Specification Audit Notice:** During Phase 01 repository inspection, the external specification documents `00_MASTER_ROADMAP.md`, `01_AI_ML_ENGINEER_1.md`, and `02_AI_ML_ENGINEER_2.md` were **not present** in the repository. This architecture and its shared contracts were established directly from Prompt 01/12 while preserving explicit extension hooks for all four engineering tracks.
 
 ## 1. Project Objective
 
-Killswitch X is an AI-assisted, evidence-driven cybersecurity incident containment, remediation, and recovery platform. It coordinates authorized vulnerability verification, deterministic feature-flag containment via Flagsmith (with mandatory human approval), isolated source-patch verification, and progressive guardrail-governed recovery, culminating in an auditable `EvidenceReport`.
+vetoSwitch is an AI-assisted, evidence-driven cybersecurity incident containment, remediation, and recovery platform. It coordinates authorized vulnerability verification, deterministic feature-flag containment via Flagsmith (with mandatory human approval), isolated source-patch verification, and progressive guardrail-governed recovery, culminating in an auditable `EvidenceReport`.
 
 Operational safety, deterministic state control, and verifiable evidence strictly outrank AI autonomy.
 
@@ -87,7 +87,7 @@ flowchart LR
 
 ### 5.1 AI Reasoning Boundary
 - LLM outputs (`InvestigationSummary`, `PatchProposal`) are untrusted until parsed into strict Pydantic models (`extra="forbid"`) and checked by deterministic policies.
-- `AIServiceSettings` (`KILLSWITCH_*`) contains zero database credentials, zero approval signing secrets, and zero Flagsmith management tokens.
+- `AIServiceSettings` (`VETOSWITCH_*`) contains zero database credentials, zero approval signing secrets, and zero Flagsmith management tokens.
 
 ### 5.2 Authorization Boundary
 - AI modules only hold `FeatureStateReader` (4 read-only methods).

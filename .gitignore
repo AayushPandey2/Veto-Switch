@@ -56,3 +56,19 @@ platform/frontend/dist/
 # Platform runtime artifacts
 
 platform/artifacts/
+
+# vetoSwitch runtime files
+.vetoswitch-fixture/
+vetoswitch_local.db
+vetoswitch_local.db-*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# vetoSwitch runtime files
+.vetoswitch-fixture/
+vetoswitch_local.db
+vetoswitch_local.db-*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

@@ -1,4 +1,4 @@
-"""Central deterministic IncidentOrchestrator coordinating Killswitch X workflows.
+"""Central deterministic IncidentOrchestrator coordinating vetoSwitch workflows.
 
 Coordinates state-machine validation, transition guards, idempotency, optimistic
 concurrency, atomic persistence, event handlers, and future AI agent interfaces
@@ -107,7 +107,7 @@ from agent_core.state_machine import apply_transition, validate_transition
 
 
 class IncidentOrchestrator:
-    """Deterministic workflow controller for Killswitch X security incidents."""
+    """Deterministic workflow controller for vetoSwitch security incidents."""
 
     def __init__(
         self,

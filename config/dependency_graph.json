@@ -8,7 +8,7 @@
     {
       "node_id": "app_demo",
       "node_type": "application",
-      "label": "Killswitch Demo Flask App",
+      "label": "VetoSwitch Demo Flask App",
       "metadata": {"fixture_assumption": true}
     },
     {

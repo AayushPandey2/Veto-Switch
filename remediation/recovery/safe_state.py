@@ -21,13 +21,13 @@ from shared.schemas import (
     ApprovalDecision,
     DeploymentEvidence,
     FeatureState,
-    KillswitchModel,
     MetricSnapshot,
     OperationReceipt,
     RollbackPolicyConfig,
     RolloutDecision,
     VerificationResult,
     VerifiedSafeState,
+    VetoSwitchModel,
 )
 from shared.serialization import sha256_canonical
 
@@ -38,7 +38,7 @@ from remediation.recovery.models import (
 )
 
 
-class SafeStateCheckpointInput(KillswitchModel):
+class SafeStateCheckpointInput(VetoSwitchModel):
     """Trusted evidence bundle required to record a VerifiedSafeState checkpoint."""
 
     incident_id: str = Field(min_length=1)

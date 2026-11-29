@@ -19,14 +19,14 @@ from shared.schemas import (
     CoverageFinding,
     DependencyGraph,
     FeatureState,
-    KillswitchModel,
     RouteFlagRegistry,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 
-class SourceReference(KillswitchModel):
+class SourceReference(VetoSwitchModel):
     """Exact bounded reference into an audited source file."""
 
     relative_path: str = Field(min_length=1)
@@ -37,7 +37,7 @@ class SourceReference(KillswitchModel):
     snippet_summary: str = ""
 
 
-class SourceFileEntry(KillswitchModel):
+class SourceFileEntry(VetoSwitchModel):
     """In-memory representation of an authorized read-only source file."""
 
     relative_path: str = Field(min_length=1)
@@ -46,7 +46,7 @@ class SourceFileEntry(KillswitchModel):
     size_bytes: StrictInt = Field(ge=0)
 
 
-class SnapshotLimits(KillswitchModel):
+class SnapshotLimits(VetoSwitchModel):
     """Bounded resource limits enforced during static snapshot loading and AST analysis."""
 
     max_files: StrictInt = Field(default=32, ge=1)
@@ -57,7 +57,7 @@ class SnapshotLimits(KillswitchModel):
     max_worklist_iterations: StrictInt = Field(default=256, ge=1)
 
 
-class SourceSnapshot(KillswitchModel):
+class SourceSnapshot(VetoSwitchModel):
     """Authorized, bounded read-only source snapshot for a target application."""
 
     application_id: str = Field(min_length=1)
@@ -74,7 +74,7 @@ class SourceSnapshot(KillswitchModel):
     limits: SnapshotLimits = Field(default_factory=SnapshotLimits)
 
 
-class RouteIdentity(KillswitchModel):
+class RouteIdentity(VetoSwitchModel):
     """Canonical identity of a discovered route or entry point."""
 
     application_id: str = Field(min_length=1)
@@ -89,7 +89,7 @@ class RouteIdentity(KillswitchModel):
     applicability: CoverageApplicability = CoverageApplicability.APPLICABLE
 
 
-class GuardCondition(KillswitchModel):
+class GuardCondition(VetoSwitchModel):
     """Typed representation of a static feature-flag guard condition."""
 
     expression_summary: str = Field(min_length=1)
@@ -111,7 +111,7 @@ class GuardCondition(KillswitchModel):
     source_ref: SourceReference | None = None
 
 
-class ExecutionPathAssessment(KillswitchModel):
+class ExecutionPathAssessment(VetoSwitchModel):
     """Path-level control-flow and guard assessment for a sensitive implementation."""
 
     path_id: str = Field(min_length=1)
@@ -130,7 +130,7 @@ class ExecutionPathAssessment(KillswitchModel):
     notes: list[str] = Field(default_factory=list)
 
 
-class SensitiveImplementation(KillswitchModel):
+class SensitiveImplementation(VetoSwitchModel):
     """Implementation-wide aggregation of all entry points reaching a sensitive sink."""
 
     implementation_id: str = Field(min_length=1)
@@ -144,7 +144,7 @@ class SensitiveImplementation(KillswitchModel):
     reason_codes: list[CoverageReasonCode] = Field(default_factory=list)
 
 
-class ReconciliationDiscrepancy(KillswitchModel):
+class ReconciliationDiscrepancy(VetoSwitchModel):
     """Mismatch across source routes, registry, dependency graph, and app manifest."""
 
     discrepancy_type: Literal[
@@ -165,7 +165,7 @@ class ReconciliationDiscrepancy(KillswitchModel):
     proposed_registry_update: dict[str, Any] | None = None
 
 
-class RuntimeCorroborationSummary(KillswitchModel):
+class RuntimeCorroborationSummary(VetoSwitchModel):
     """Bounded corroboration against trusted feature state & verification evidence."""
 
     evidence_support: CoverageEvidenceSupport = CoverageEvidenceSupport.UNAVAILABLE
@@ -177,7 +177,7 @@ class RuntimeCorroborationSummary(KillswitchModel):
     notes: list[str] = Field(default_factory=list)
 
 
-class CoverageRecommendation(KillswitchModel):
+class CoverageRecommendation(VetoSwitchModel):
     """Review-only engineering recommendation for a concrete coverage gap."""
 
     recommendation_id: str = Field(min_length=1)
@@ -196,7 +196,7 @@ class CoverageRecommendation(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class CoverageAuditContext(KillswitchModel):
+class CoverageAuditContext(VetoSwitchModel):
     """Inputs for running a deterministic, read-only Phase 06 coverage audit."""
 
     application_id: str = Field(default="platform_demo_app", min_length=1)
@@ -215,7 +215,7 @@ class CoverageAuditContext(KillswitchModel):
     is_fixture: StrictBool = False
 
 
-class CoverageAuditSummary(KillswitchModel):
+class CoverageAuditSummary(VetoSwitchModel):
     """Denominator-explicit route coverage counts (exempt routes excluded from denominator)."""
 
     sensitive_routes: StrictInt = Field(ge=0)
@@ -227,7 +227,7 @@ class CoverageAuditSummary(KillswitchModel):
     inventory_complete: StrictBool = True
 
 
-class CoverageAuditResult(KillswitchModel):
+class CoverageAuditResult(VetoSwitchModel):
     """Complete deterministic, source-grounded Phase 06 coverage audit output."""
 
     audit_id: str = Field(min_length=1)

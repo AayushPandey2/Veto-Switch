@@ -25,7 +25,7 @@ from pydantic import Field, SecretStr
 from shared.enums import AIProviderErrorCategory, AITaskType, DataClassification
 from shared.exceptions import UnauthorizedOperationError
 from shared.identifiers import utc_now
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 
 
 def _minimal_context() -> dict[str, Any]:
@@ -199,7 +199,7 @@ async def test_gateway_gemini_adapter_over_mock_http_transport() -> None:
 
 @pytest.mark.unit
 async def test_gateway_reusable_for_future_candidate_patch_generation() -> None:
-    class DummyPatchDraft(KillswitchModel):
+    class DummyPatchDraft(VetoSwitchModel):
         summary: str = Field(min_length=1)
 
     def custom_patch_payload(_req: Any) -> dict[str, Any]:

@@ -33,8 +33,8 @@ export function ThemeToggle({ theme, onToggle }) {
 function SiteHeader({ route, theme, setTheme }) {
   return (
     <header className="site-header">
-      <a className="site-brand" href="/" aria-label="Veto-Switch home">
-        <span className="site-mark">V</span><span>VETO<span className="brand-dash">·</span>SWITCH</span>
+      <a className="site-brand" href="/" aria-label="vetoSwitch home">
+        <span className="site-mark">V</span><span>vetoSwitch</span>
       </a>
       <nav className="site-nav" aria-label="Main navigation">
         {links.map(([href, label]) => (
@@ -52,7 +52,7 @@ function SiteHeader({ route, theme, setTheme }) {
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <a className="site-brand" href="/"><span className="site-mark">V</span><span>VETO<span className="brand-dash">·</span>SWITCH</span></a>
+      <a className="site-brand" href="/"><span className="site-mark">V</span><span>vetoSwitch</span></a>
       <nav aria-label="Footer navigation">
         {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
         <a href="/dashboard">Platform</a>
@@ -73,8 +73,8 @@ function HomePage() {
           <div className="hero-actions"><a className="site-button site-button-primary" href="/dashboard">Open platform <span>↗</span></a><a className="site-button" href="/guide">How it works <span>→</span></a></div>
           <div className="hero-note"><span>HUMAN APPROVAL</span><span>·</span><span>VERIFIED CHANGE</span></div>
         </div>
-        <div className="terminal-card" aria-label="Veto-Switch response flow">
-          <div className="terminal-top"><div className="window-dots"><i /><i /><i /></div><span>VETO / RESPONSE FLOW</span><span className="terminal-live">FLOW</span></div>
+        <div className="terminal-card" aria-label="vetoSwitch response flow">
+          <div className="terminal-top"><div className="window-dots"><i /><i /><i /></div><span>vetoSwitch / RESPONSE FLOW</span><span className="terminal-live">FLOW</span></div>
           <div className="terminal-body">
             <p><b>01</b><span>finding checked</span><i>evidence</i></p>
             <p><b>02</b><span>flag change reviewed</span><i>scoped</i></p>
@@ -94,7 +94,7 @@ function HomePage() {
           <article className="signal-card"><span className="signal-index">03 / VERIFICATION</span><h3>Check the app</h3><p>Read back the flag state and confirm the route’s behavior.</p></article>
         </div>
       </section>
-      <section className="home-cta"><span className="site-eyebrow">VETO-SWITCH · FLAGSMITH</span><h2>Review a containment change.</h2><a className="site-button site-button-dark" href="/dashboard">Open the platform <span>↗</span></a></section>
+      <section className="home-cta"><span className="site-eyebrow">vetoSwitch · FLAGSMITH</span><h2>Review a containment change.</h2><a className="site-button site-button-dark" href="/dashboard">Open the platform <span>↗</span></a></section>
     </>
   );
 }
@@ -102,7 +102,7 @@ function HomePage() {
 function AboutPage() {
   return (
     <section className="subpage">
-      <div className="subpage-intro"><span className="site-eyebrow">ABOUT VETO-SWITCH</span><h1>Security response<br /><em>through feature flags.</em></h1><p>We connect security evidence to a scoped Flagsmith change. You review the proposal, approve the exact action, and check the app after it runs.</p></div>
+      <div className="subpage-intro"><span className="site-eyebrow">ABOUT vetoSwitch</span><h1>Security response<br /><em>through feature flags.</em></h1><p>We connect security evidence to a scoped Flagsmith change. You review the proposal, approve the exact action, and check the app after it runs.</p></div>
       <div className="about-layout">
         <article className="about-card"><span className="site-eyebrow">WHAT THE PLATFORM DOES</span><h2>Evidence before action.</h2><p>We map supported findings to a route and its feature flag. You review and approve each change; we check Flagsmith and the app afterward.</p><a href="/guide" className="text-link">Follow the guide <span>→</span></a></article>
         <article className="about-card about-highlight"><span className="site-eyebrow">CURRENT SCOPE</span><h2>Controlled test data.</h2><p>Our checks cover SQL injection on <code>/search</code> and path traversal on <code>/files</code>. We use synthetic identities and sample traffic; no customer traffic is connected.</p><a href="/dashboard" className="text-link">Open the platform <span>↗</span></a></article>
@@ -114,7 +114,7 @@ function AboutPage() {
 function TeamPage() {
   return (
     <section className="subpage">
-      <div className="subpage-intro team-intro"><span className="site-eyebrow">THE TEAM</span><h1>Four people.<br /><em>One response flow.</em></h1><p>We built the agent, security, recovery, and platform lanes behind Veto-Switch.</p></div>
+      <div className="subpage-intro team-intro"><span className="site-eyebrow">THE TEAM</span><h1>Four people.<br /><em>One response flow.</em></h1><p>We built the agent, security, recovery, and platform lanes behind vetoSwitch.</p></div>
       <div className="team-grid">
         {contributors.map(({ login, name, work }, index) => (
           <a className="team-card" href={"https://github.com/" + login} target="_blank" rel="noreferrer" key={login}>
@@ -153,7 +153,7 @@ export default function MarketingSite({ route, theme, setTheme }) {
   return (
     <div className="marketing-shell" data-theme={theme}>
       <SiteHeader route={route} theme={theme} setTheme={setTheme} />
-      <main className="site-main"><div className="site-page-label"><span>VETO-SWITCH</span><span> / </span><b>{title.toUpperCase()}</b></div>{page}</main>
+      <main className="site-main"><div className="site-page-label"><span>vetoSwitch</span><span> / </span><b>{title.toUpperCase()}</b></div>{page}</main>
       <SiteFooter />
     </div>
   );

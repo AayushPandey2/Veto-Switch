@@ -1,4 +1,4 @@
-# Killswitch X — Incident Orchestration Architecture
+# vetoSwitch — Incident Orchestration Architecture
 
 ## 1. Overview
 

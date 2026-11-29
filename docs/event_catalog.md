@@ -1,4 +1,4 @@
-# Killswitch X — Event Catalog
+# vetoSwitch — Event Catalog
 
 `shared/enums.py::EventType` preserves all 23 Prompt 01 event names and adds granular Prompt 02 lifecycle events. Every event is classified by `agent_core/events.py::classify_event()` into `DOMAIN_EVENT`, `COMMAND`, `EXTERNAL_NOTIFICATION`, `INTERNAL_DECISION`, or `REJECTED_DIAGNOSTIC`.
 

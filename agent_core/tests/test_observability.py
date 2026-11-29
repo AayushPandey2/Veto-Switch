@@ -34,7 +34,7 @@ from shared.schemas import ArtifactReference, Finding
 async def test_observability_records_hashes_tokens_and_unknown_tokens_remain_none(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    caplog.set_level(logging.INFO, logger="killswitch.ai.observability")
+    caplog.set_level(logging.INFO, logger="vetoswitch.ai.observability")
     metrics = AIMetricsCollector()
     fix = FixtureLLMProvider(default_mode=FixtureBehaviorMode.MISSING_USAGE)
     reg = ProviderRegistry()

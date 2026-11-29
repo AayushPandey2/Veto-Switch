@@ -9,9 +9,9 @@ REDACTED = "[REDACTED]"
 
 _PATTERNS = [
     re.compile(r"\bser\.[A-Za-z0-9_\-]{8,}"),                      # Flagsmith server-side env keys
-    re.compile(r"\bKSX_DUMMY_TOKEN_[A-Za-z0-9_\-]+"),             # injected dummy tokens in fixtures
+    re.compile(r"\b(?:VETOSWITCH|KSX)_DUMMY_TOKEN_[A-Za-z0-9_\-]+"),             # injected dummy tokens in fixtures
     re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._\-~+/]{8,}=*"),
-    re.compile(r"(?i)\b(token|api[_-]?key|secret|password|passwd|authorization|x-ksx-token)"
+    re.compile(r"(?i)\b(token|api[_-]?key|secret|password|passwd|authorization|x-vetoswitch-token|x-ksx-token)"
                r"(\s*[:=]\s*|\"\s*:\s*\")[^\s\"',&]{4,}"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),                          # AWS access key id shape
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),                # GitHub token shape
@@ -19,7 +19,7 @@ _PATTERNS = [
 ]
 
 _SENSITIVE_KEYS = {"token", "api_key", "apikey", "secret", "password", "authorization",
-                   "x-ksx-token", "cookie", "set-cookie", "session"}
+                   "x-vetoswitch-token", "x-ksx-token", "cookie", "set-cookie", "session"}
 
 
 def redact_text(text: str) -> str:

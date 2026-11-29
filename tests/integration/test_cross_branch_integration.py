@@ -84,11 +84,11 @@ async def test_platform_demo_app_audited_by_phase06_and_served_by_backend(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Audit real platform/demo_app/app.py via Phase 06 and verify backend /flags/coverage."""
-    monkeypatch.setenv("KILLSWITCH_DEMO_ENV", "local")
-    monkeypatch.setenv("KILLSWITCH_DEMO_MODE", "true")
-    monkeypatch.setenv("KILLSWITCH_FLAG_ADAPTER", "local")
+    monkeypatch.setenv("VETOSWITCH_DEMO_ENV", "local")
+    monkeypatch.setenv("VETOSWITCH_DEMO_MODE", "true")
+    monkeypatch.setenv("VETOSWITCH_FLAG_ADAPTER", "local")
     db_path = tmp_path / "backend.db"
-    monkeypatch.setenv("KILLSWITCH_DEMO_DATABASE", str(db_path))
+    monkeypatch.setenv("VETOSWITCH_DEMO_DATABASE", str(db_path))
     demo_root = REPO_ROOT / "platform" / "demo_app"
     snap = load_authorized_source_snapshot(
         root_dir=demo_root,

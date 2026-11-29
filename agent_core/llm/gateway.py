@@ -97,7 +97,7 @@ class GatewayStructuredResult(Generic[SchemaT]):
 
 
 class LLMGateway:
-    """Single centralized gateway for all AI reasoning tasks in Killswitch X."""
+    """Single centralized gateway for all AI reasoning tasks in vetoSwitch."""
 
     def __init__(
         self,

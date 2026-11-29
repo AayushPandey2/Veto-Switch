@@ -28,7 +28,7 @@ def store(tmp_path) -> ArtifactStore:
 
 @pytest.fixture
 def local_sandbox(monkeypatch):
-    monkeypatch.setenv("KSX_ALLOW_LOCAL_SANDBOX", "1")
+    monkeypatch.setenv("VETOSWITCH_ALLOW_LOCAL_SANDBOX", "1")
 
 
 @pytest.fixture

@@ -1,4 +1,4 @@
-﻿"""Configuration for the isolated Veto-Switch demonstration app."""
+﻿"""Configuration for the isolated vetoSwitch demonstration app."""
 
 import os
 from dataclasses import dataclass
@@ -52,7 +52,7 @@ class DemoSettings:
             raise ValueError("Vulnerable routes require explicit demo mode.")
 
         if self.flag_adapter not in {"local", "flagsmith"}:
-            raise ValueError("KILLSWITCH_FLAG_ADAPTER must be local or flagsmith.")
+            raise ValueError("VETOSWITCH_FLAG_ADAPTER must be local or flagsmith.")
 
         if self.flag_adapter == "flagsmith":
             if not self.flagsmith_environment_key:
@@ -72,10 +72,10 @@ class DemoSettings:
         # Local runs can load private credentials from an ignored .env file.
         # Existing process variables (including Docker configuration) win.
         load_dotenv(override=False)
-        environment = os.getenv("KILLSWITCH_DEMO_ENV", "local").strip().lower()
-        demo_mode = _read_bool("KILLSWITCH_DEMO_MODE")
+        environment = os.getenv("VETOSWITCH_DEMO_ENV", "local").strip().lower()
+        demo_mode = _read_bool("VETOSWITCH_DEMO_MODE")
         allow_vulnerable_routes = _read_bool(
-            "KILLSWITCH_ALLOW_VULNERABLE_ROUTES"
+            "VETOSWITCH_ALLOW_VULNERABLE_ROUTES"
         )
 
         default_db = (
@@ -85,23 +85,23 @@ class DemoSettings:
         )
         database_path = Path(
             os.getenv(
-                "KILLSWITCH_DEMO_DATABASE",
+                "VETOSWITCH_DEMO_DATABASE",
                 default_db,
             )
         )
 
-        flag_adapter = os.getenv("KILLSWITCH_FLAG_ADAPTER", "local").strip().lower()
+        flag_adapter = os.getenv("VETOSWITCH_FLAG_ADAPTER", "local").strip().lower()
         flagsmith_environment_key = os.getenv(
-            "KILLSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY"
+            "VETOSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY"
         )
         flagsmith_server_environment_key = os.getenv(
-            "KILLSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY"
+            "VETOSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY"
         )
         flagsmith_management_token = os.getenv(
-            "KILLSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN"
+            "VETOSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN"
         )
         flagsmith_api_url = os.getenv(
-            "KILLSWITCH_PLATFORM_FLAGSMITH_API_URL",
+            "VETOSWITCH_PLATFORM_FLAGSMITH_API_URL",
             "https://api.flagsmith.com/api/v1",
         ).rstrip("/")
 

@@ -1,4 +1,4 @@
-"""Killswitch X — Remediation and Recovery Intelligence package boundary."""
+"""vetoSwitch — Remediation and Recovery Intelligence package boundary."""
 
 from remediation.patch_agent import EvidenceGroundedPatchEngineer
 from remediation.patching import (

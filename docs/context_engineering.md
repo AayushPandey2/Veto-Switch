@@ -1,4 +1,4 @@
-# Killswitch X — Context Engineering & Token Budgeting
+# vetoSwitch — Context Engineering & Token Budgeting
 
 ## 1. 10-Stage Context Pipeline (`InvestigationContextBuilder`)
 1. **Collect**: Gather normalized `Finding`, `VerificationResult` records, `ArtifactReference` items, authorized `SourceExcerpt` items, dependencies, advisories, and optional feature/manifest metadata.

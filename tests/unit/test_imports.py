@@ -41,4 +41,4 @@ def test_stdlib_platform_not_shadowed() -> None:
     """Top-level platform/ directory must never shadow Python's built-in platform module."""
     assert hasattr(platform, "python_version")
     assert callable(platform.python_version)
-    assert "Veto-Switch/platform/__init__.py" not in (getattr(platform, "__file__", "") or "")
+    assert "vetoSwitch/platform/__init__.py" not in (getattr(platform, "__file__", "") or "")

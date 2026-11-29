@@ -10,7 +10,7 @@
           "type": "service",
           "service": "stand_in_app",
           "format": "url",
-          "env": "KSX_TARGET_DEMO_URL"
+          "env": "VETOSWITCH_TARGET_DEMO_URL"
         }
       ]
     },
@@ -23,7 +23,7 @@
           "type": "service",
           "service": "demo_app",
           "format": "url",
-          "env": "KILLSWITCH_DEMO_APP_URL"
+          "env": "VETOSWITCH_DEMO_APP_URL"
         }
       ]
     },

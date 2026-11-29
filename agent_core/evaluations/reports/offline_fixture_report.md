@@ -1,4 +1,4 @@
-# Killswitch X AI Evaluation Report (`eval_a6f6c7c1bac5`)
+# vetoSwitch AI Evaluation Report (`eval_a6f6c7c1bac5`)
 
 - **Evaluation Mode:** `offline_fixture`
 - **Dataset Version:** `1.0.0` (`synthetic_dataset=True`)

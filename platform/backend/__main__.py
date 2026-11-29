@@ -8,9 +8,9 @@ from backend.app import create_app
 
 
 def main() -> None:
-    host = os.getenv("KILLSWITCH_BACKEND_BIND_HOST", "127.0.0.1")
+    host = os.getenv("VETOSWITCH_BACKEND_BIND_HOST", "127.0.0.1")
     if host != "127.0.0.1" and not (
-        host == "0.0.0.0" and os.getenv("KILLSWITCH_CONTAINERIZED") == "true"
+        host == "0.0.0.0" and os.getenv("VETOSWITCH_CONTAINERIZED") == "true"
     ):
         raise ValueError("The API may bind publicly only inside its isolated container.")
     uvicorn.run(create_app(), host=host, port=8000)

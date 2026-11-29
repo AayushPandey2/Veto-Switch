@@ -19,16 +19,16 @@ from demo_app.database import get_connection
 def platform(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     database_path = tmp_path / "demo.sqlite3"
     env = {
-        "KILLSWITCH_DEMO_ENV": "local",
-        "KILLSWITCH_DEMO_MODE": "true",
-        "KILLSWITCH_ALLOW_VULNERABLE_ROUTES": "true",
-        "KILLSWITCH_DEMO_DATABASE": str(database_path),
-        "KILLSWITCH_FLAG_ADAPTER": "local",
-        "KILLSWITCH_FLAG_SEARCH_V1": "true",
-        "KILLSWITCH_FLAG_SEARCH_V2": "false",
-        "KILLSWITCH_FLAG_FILES_V1": "true",
-        "KILLSWITCH_FLAG_FILES_V2": "false",
-        "KILLSWITCH_OPERATOR_PASSPHRASE": "test-operator-passphrase",
+        "VETOSWITCH_DEMO_ENV": "local",
+        "VETOSWITCH_DEMO_MODE": "true",
+        "VETOSWITCH_ALLOW_VULNERABLE_ROUTES": "true",
+        "VETOSWITCH_DEMO_DATABASE": str(database_path),
+        "VETOSWITCH_FLAG_ADAPTER": "local",
+        "VETOSWITCH_FLAG_SEARCH_V1": "true",
+        "VETOSWITCH_FLAG_SEARCH_V2": "false",
+        "VETOSWITCH_FLAG_FILES_V1": "true",
+        "VETOSWITCH_FLAG_FILES_V2": "false",
+        "VETOSWITCH_OPERATOR_PASSPHRASE": "test-operator-passphrase",
     }
     for name, value in env.items():
         monkeypatch.setenv(name, value)
@@ -45,7 +45,7 @@ def platform(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     demo_url = f"http://127.0.0.1:{server.server_port}"
-    monkeypatch.setenv("KILLSWITCH_DEMO_APP_URL", demo_url)
+    monkeypatch.setenv("VETOSWITCH_DEMO_APP_URL", demo_url)
     api = create_app(
         database_path=database_path,
         operator_passphrase="test-operator-passphrase",
@@ -469,14 +469,14 @@ def test_expired_approved_rollout_is_closed_and_does_not_block_replacement(platf
 
 
 def test_flagsmith_mode_never_allows_local_demo_reset(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("KILLSWITCH_DEMO_ENV", "local")
-    monkeypatch.setenv("KILLSWITCH_DEMO_MODE", "false")
-    monkeypatch.setenv("KILLSWITCH_ALLOW_VULNERABLE_ROUTES", "false")
-    monkeypatch.setenv("KILLSWITCH_DEMO_DATABASE", str(tmp_path / "flagsmith.sqlite3"))
-    monkeypatch.setenv("KILLSWITCH_FLAG_ADAPTER", "flagsmith")
-    monkeypatch.setenv("KILLSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY", "fake-environment")
-    monkeypatch.setenv("KILLSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY", "fake-sdk-key")
-    monkeypatch.setenv("KILLSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN", "fake-management-token")
+    monkeypatch.setenv("VETOSWITCH_DEMO_ENV", "local")
+    monkeypatch.setenv("VETOSWITCH_DEMO_MODE", "false")
+    monkeypatch.setenv("VETOSWITCH_ALLOW_VULNERABLE_ROUTES", "false")
+    monkeypatch.setenv("VETOSWITCH_DEMO_DATABASE", str(tmp_path / "flagsmith.sqlite3"))
+    monkeypatch.setenv("VETOSWITCH_FLAG_ADAPTER", "flagsmith")
+    monkeypatch.setenv("VETOSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY", "fake-environment")
+    monkeypatch.setenv("VETOSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY", "fake-sdk-key")
+    monkeypatch.setenv("VETOSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN", "fake-management-token")
     app = create_app(database_path=tmp_path / "flagsmith.sqlite3", operator_passphrase="test-operator-passphrase")
     with TestClient(app) as client:
         response = client.post("/demo/reset", headers=_headers())

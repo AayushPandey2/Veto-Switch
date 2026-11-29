@@ -51,7 +51,7 @@ def test_traversal_baseline_and_containment(target, store):
 
 
 def test_flag_cache_lag_is_not_reported_as_contained(make_target, store):
-    t = make_target(KSX_FLAG_CACHE_SECONDS=60)
+    t = make_target(VETOSWITCH_FLAG_CACHE_SECONDS=60)
     assert allowlist.get(t.target_id, "/health").json()["flags"]["search_v1"] is True  # warm the cache
     t.fixture.set_flags(search_v1=False)  # "Flagsmith write succeeded"
     res = run_phase("after_containment", "inc-t5", "sqli_search", t.target_id, ctx=t.ctx, store=store)
@@ -61,7 +61,7 @@ def test_flag_cache_lag_is_not_reported_as_contained(make_target, store):
 
 
 def test_alias_route_bypassing_flag_is_caught(make_target, store):
-    t = make_target(KSX_BUG_ALIAS_BYPASS=1)
+    t = make_target(VETOSWITCH_BUG_ALIAS_BYPASS=1)
     t.fixture.set_flags(search_v1=False)
     res = run_phase("after_containment", "inc-t6", "sqli_search", t.target_id, ctx=t.ctx, store=store)
     assert res.outcome == "containment_failed" and res.passed is False

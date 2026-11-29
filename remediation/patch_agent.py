@@ -28,7 +28,7 @@ from shared.enums import (
     VerificationPhase,
     VulnerabilityCategory,
 )
-from shared.exceptions import ContractValidationError, KillswitchError, PatchValidationError
+from shared.exceptions import ContractValidationError, PatchValidationError, VetoSwitchError
 from shared.identifiers import generate_artifact_id, generate_patch_id
 from shared.schemas import (
     ArtifactReference,
@@ -296,7 +296,7 @@ class EvidenceGroundedPatchEngineer(PatchEngineerAgent):
                         system_prompt_override=sys_prompt,
                         user_message_override=current_user_msg,
                     )
-                except KillswitchError as exc:
+                except VetoSwitchError as exc:
                     last_reasons = [PatchRejectionReason.MODEL_PROVIDER_UNAVAILABLE]
                     limitations.append(f"LLM generation failed: {exc.message}")
                     break

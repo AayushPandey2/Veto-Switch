@@ -1,24 +1,24 @@
-# Killswitch X — LLM Integration Guide
+# vetoSwitch — LLM Integration Guide
 
 ## 1. Supported & Configured Providers
 - **`offline_fixture` (`FixtureLLMProvider`)**: Default zero-credential deterministic provider for local development, CI tests, offline demos, and offline evaluations. Outputs always carry `synthetic_origin=True` and `provider="offline_fixture"`.
-- **`gemini` (`GeminiLLMProvider`)**: Configurable REST adapter over `httpx.AsyncClient` targeting Gemini `:generateContent` and `:countTokens`. Model identifiers are NEVER hardcoded; operators must configure `KILLSWITCH_LLM_MODEL` explicitly.
+- **`gemini` (`GeminiLLMProvider`)**: Configurable REST adapter over `httpx.AsyncClient` targeting Gemini `:generateContent` and `:countTokens`. Model identifiers are NEVER hardcoded; operators must configure `VETOSWITCH_LLM_MODEL` explicitly.
 
-## 2. Environment Variables (`AIServiceSettings`, prefix `KILLSWITCH_`)
+## 2. Environment Variables (`AIServiceSettings`, prefix `VETOSWITCH_`)
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `KILLSWITCH_LLM_PROVIDER` | `offline_fixture` | Provider identifier (`offline_fixture` or `gemini`). |
-| `KILLSWITCH_LLM_MODEL` | `unconfigured` | Explicit model identifier required for live providers. |
-| `KILLSWITCH_LLM_API_KEY` | `None` | `SecretStr` credential passed only via HTTP transport header (`x-goog-api-key`), never logged or placed in `GatewayLLMRequest`. |
-| `KILLSWITCH_LLM_API_BASE_URL` | `None` | Optional override base URL for compatible Gemini endpoints. |
-| `KILLSWITCH_LLM_TIMEOUT_SECONDS` | `30.0` | Per-attempt timeout ceiling (`(0, 300]`). |
-| `KILLSWITCH_LLM_MAX_RETRIES` | `2` | Bounded retry count for retryable transport failures (`0..10`). |
-| `KILLSWITCH_LLM_MAX_INPUT_TOKENS` | `6000` | Maximum input token ceiling before truncation / budget failure. |
-| `KILLSWITCH_LLM_MAX_OUTPUT_TOKENS` | `1500` | Maximum generated response tokens. |
-| `KILLSWITCH_LLM_FALLBACK_ENABLED` | `true` | Enables transparent `DETERMINISTIC_FALLBACK` when LLM fails or is unconfigured. |
-| `KILLSWITCH_LLM_ALLOW_FAILOVER` | `false` | Disables silent failover across providers unless explicitly configured and permitted by `DataClassification`. |
+| `VETOSWITCH_LLM_PROVIDER` | `offline_fixture` | Provider identifier (`offline_fixture` or `gemini`). |
+| `VETOSWITCH_LLM_MODEL` | `unconfigured` | Explicit model identifier required for live providers. |
+| `VETOSWITCH_LLM_API_KEY` | `None` | `SecretStr` credential passed only via HTTP transport header (`x-goog-api-key`), never logged or placed in `GatewayLLMRequest`. |
+| `VETOSWITCH_LLM_API_BASE_URL` | `None` | Optional override base URL for compatible Gemini endpoints. |
+| `VETOSWITCH_LLM_TIMEOUT_SECONDS` | `30.0` | Per-attempt timeout ceiling (`(0, 300]`). |
+| `VETOSWITCH_LLM_MAX_RETRIES` | `2` | Bounded retry count for retryable transport failures (`0..10`). |
+| `VETOSWITCH_LLM_MAX_INPUT_TOKENS` | `6000` | Maximum input token ceiling before truncation / budget failure. |
+| `VETOSWITCH_LLM_MAX_OUTPUT_TOKENS` | `1500` | Maximum generated response tokens. |
+| `VETOSWITCH_LLM_FALLBACK_ENABLED` | `true` | Enables transparent `DETERMINISTIC_FALLBACK` when LLM fails or is unconfigured. |
+| `VETOSWITCH_LLM_ALLOW_FAILOVER` | `false` | Disables silent failover across providers unless explicitly configured and permitted by `DataClassification`. |
 
-Privileged platform keys (`KILLSWITCH_PLATFORM_*`) live strictly in `PlatformPrivilegedSettings` and remain inaccessible to `agent_core`.
+Privileged platform keys (`VETOSWITCH_PLATFORM_*`) live strictly in `PlatformPrivilegedSettings` and remain inaccessible to `agent_core`.
 
 ## 3. Retry, Timeout & Repair Policies
 - **Reused Infrastructure**: Transport retries reuse `agent_core/retry_policy.py` (`execute_with_retry`), obeying `overall_deadline_seconds`.

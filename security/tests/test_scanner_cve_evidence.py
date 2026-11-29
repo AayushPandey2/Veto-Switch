@@ -77,8 +77,8 @@ def test_fixture_matches_live_osv():
 # -- redaction and evidence ----------------------------------------------------------
 
 def test_redaction():
-    s = redact_text("key ser.abcdefgh12345 and KSX_DUMMY_TOKEN_xyz and Authorization: Bearer abc.def.ghi123")
-    assert "ser.abcdefgh" not in s and "KSX_DUMMY_TOKEN_xyz" not in s and "abc.def.ghi123" not in s
+    s = redact_text("key ser.abcdefgh12345 and VETOSWITCH_DUMMY_TOKEN_xyz and Authorization: Bearer abc.def.ghi123")
+    assert "ser.abcdefgh" not in s and "VETOSWITCH_DUMMY_TOKEN_xyz" not in s and "abc.def.ghi123" not in s
     assert redact({"api_key": "x", "nested": {"password": "y"}, "ok": "fine"}) == \
         {"api_key": "[REDACTED]", "nested": {"password": "[REDACTED]"}, "ok": "fine"}
 
@@ -86,10 +86,10 @@ def test_redaction():
 def test_artifacts_are_redacted_stable_and_tamper_evident(tmp_path):
     store = ArtifactStore(tmp_path)
     ident = {"obs": 1}
-    ref = store.write("inc-e", "verify-x", ident, {"log": "token=KSX_DUMMY_TOKEN_secret123"})
+    ref = store.write("inc-e", "verify-x", ident, {"log": "token=VETOSWITCH_DUMMY_TOKEN_secret123"})
     again = store.write("inc-e", "verify-x", ident, {"log": "different payload, same observations"})
     assert again == ref and ref.evidence_id == evidence_id("verify-x", ident)
-    assert "KSX_DUMMY_TOKEN_secret123" not in (tmp_path / ref.path).read_text()
+    assert "VETOSWITCH_DUMMY_TOKEN_secret123" not in (tmp_path / ref.path).read_text()
     assert store.verify_integrity("inc-e") == [{"evidence_id": ref.evidence_id, "path": ref.path, "intact": True}]
     (tmp_path / ref.path).write_text("{}")
     assert store.verify_integrity("inc-e")[0]["intact"] is False

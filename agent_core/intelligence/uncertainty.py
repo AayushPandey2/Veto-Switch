@@ -10,7 +10,7 @@ from shared.enums import (
     InvestigationStatus,
     VulnerabilityCategory,
 )
-from shared.schemas import GroundingValidationReport, KillswitchModel
+from shared.schemas import GroundingValidationReport, VetoSwitchModel
 
 from agent_core.intelligence.confidence import (
     QualitativeConfidenceAssessment,
@@ -19,7 +19,7 @@ from agent_core.intelligence.confidence import (
 from agent_core.intelligence.investigation_context import InvestigationContext
 
 
-class UncertaintyAssessment(KillswitchModel):
+class UncertaintyAssessment(VetoSwitchModel):
     """Separates distinct epistemic dimensions cleanly without conflating them."""
 
     evidence_completeness: EvidenceCompleteness

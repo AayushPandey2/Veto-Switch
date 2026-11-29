@@ -18,8 +18,8 @@ from shared.enums import (
 from shared.exceptions import (
     ExpiredApprovalError,
     InvalidApprovalError,
-    KillswitchError,
     LLMTimeoutError,
+    VetoSwitchError,
 )
 from shared.schemas import Finding
 
@@ -82,5 +82,5 @@ def test_exception_hierarchy_redacts_sensitive_context() -> None:
 
     timeout_err = LLMTimeoutError("Timed out")
     assert timeout_err.retryable is True
-    assert isinstance(timeout_err, KillswitchError)
-    assert isinstance(ExpiredApprovalError("Expired"), KillswitchError)
+    assert isinstance(timeout_err, VetoSwitchError)
+    assert isinstance(ExpiredApprovalError("Expired"), VetoSwitchError)

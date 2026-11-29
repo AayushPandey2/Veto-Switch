@@ -14,14 +14,14 @@ from shared.identifiers import utc_now
 from shared.schemas import (
     ArtifactReference,
     Finding,
-    KillswitchModel,
     PatchProposal,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 
-class PatchLimitsConfig(KillswitchModel):
+class PatchLimitsConfig(VetoSwitchModel):
     """Configurable bounds preventing oversized context or runaway patches."""
 
     maximum_source_files: StrictInt = Field(default=5, ge=1, le=50)
@@ -38,7 +38,7 @@ class PatchLimitsConfig(KillswitchModel):
     provider_timeout_seconds: float = Field(default=30.0, gt=0.0, le=300.0)
 
 
-class PatchTargetDescriptor(KillswitchModel):
+class PatchTargetDescriptor(VetoSwitchModel):
     """Authoritative descriptor distinguishing registered demonstration applications."""
 
     target_id: str = Field(min_length=1)
@@ -54,7 +54,7 @@ class PatchTargetDescriptor(KillswitchModel):
     environment: str = Field(default="demo-staging", min_length=1)
 
 
-class SourceSnapshot(KillswitchModel):
+class SourceSnapshot(VetoSwitchModel):
     """Immutable, revision-bound read-only snapshot of authorized source files."""
 
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=False)
@@ -67,7 +67,7 @@ class SourceSnapshot(KillswitchModel):
     file_hashes: dict[str, str] = Field(default_factory=dict)
 
 
-class SourceExcerpt(KillswitchModel):
+class SourceExcerpt(VetoSwitchModel):
     """Bounded source excerpt with deterministic provenance and inclusion rationale."""
 
     file_path: str = Field(min_length=1)
@@ -78,7 +78,7 @@ class SourceExcerpt(KillswitchModel):
     inclusion_reason: str = Field(min_length=1)
 
 
-class LocalizationResult(KillswitchModel):
+class LocalizationResult(VetoSwitchModel):
     """Outcome of bounded static AST source localization."""
 
     outcome: Literal[
@@ -96,7 +96,7 @@ class LocalizationResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class PatchGenerationContext(KillswitchModel):
+class PatchGenerationContext(VetoSwitchModel):
     """Typed context separating trusted metadata from untrusted source/finding text."""
 
     finding: Finding
@@ -117,7 +117,7 @@ class PatchGenerationContext(KillswitchModel):
     evaluation_timestamp: UtcDatetime = Field(default_factory=utc_now)
 
 
-class LLMGeneratedPatchCandidate(KillswitchModel):
+class LLMGeneratedPatchCandidate(VetoSwitchModel):
     """Strictly validated intermediate structured response from LLM (never authoritative)."""
 
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=False)
@@ -133,7 +133,7 @@ class LLMGeneratedPatchCandidate(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class ParsedHunk(KillswitchModel):
+class ParsedHunk(VetoSwitchModel):
     """Single parsed unified-diff hunk."""
 
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=False)
@@ -145,7 +145,7 @@ class ParsedHunk(KillswitchModel):
     lines: list[str] = Field(default_factory=list)
 
 
-class ParsedFileDiff(KillswitchModel):
+class ParsedFileDiff(VetoSwitchModel):
     """Parsed unified diff for a single relative file."""
 
     old_path: str = Field(min_length=1)
@@ -153,7 +153,7 @@ class ParsedFileDiff(KillswitchModel):
     hunks: list[ParsedHunk] = Field(min_length=1)
 
 
-class ParsedUnifiedDiff(KillswitchModel):
+class ParsedUnifiedDiff(VetoSwitchModel):
     """Complete parsed unified diff with derived touched files."""
 
     files: list[ParsedFileDiff] = Field(min_length=1)
@@ -163,7 +163,7 @@ class ParsedUnifiedDiff(KillswitchModel):
     total_hunks: StrictInt = Field(ge=1)
 
 
-class MinimalityMetrics(KillswitchModel):
+class MinimalityMetrics(VetoSwitchModel):
     """Explainable minimality metrics for a validated candidate patch."""
 
     modified_file_count: StrictInt = Field(ge=1)
@@ -174,7 +174,7 @@ class MinimalityMetrics(KillswitchModel):
     affected_function_count: StrictInt = Field(ge=0)
 
 
-class TestPlan(KillswitchModel):
+class TestPlan(VetoSwitchModel):
     """Required Phase 08 verification plan derived from trusted test registry."""
 
     mandatory_registered_tests: list[str] = Field(default_factory=list)
@@ -183,7 +183,7 @@ class TestPlan(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class ReviewerChecklist(KillswitchModel):
+class ReviewerChecklist(VetoSwitchModel):
     """Structured human-review checklist for every accepted candidate patch."""
 
     security_review: list[str] = Field(default_factory=list)
@@ -193,7 +193,7 @@ class ReviewerChecklist(KillswitchModel):
     recovery_review: list[str] = Field(default_factory=list)
 
 
-class PatchGenerationOutcome(KillswitchModel):
+class PatchGenerationOutcome(VetoSwitchModel):
     """Complete deterministic outcome of Phase 07 candidate patch generation."""
 
     accepted: StrictBool

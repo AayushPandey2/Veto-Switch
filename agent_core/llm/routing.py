@@ -6,13 +6,13 @@ from pydantic import Field, StrictBool, StrictInt
 from shared.config import AIServiceSettings
 from shared.enums import AITaskType, DataClassification
 from shared.exceptions import ConfigurationError, UnauthorizedOperationError
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 
 from agent_core.llm.provider import ProviderCapabilities
 from agent_core.llm.provider_registry import ProviderRegistry
 
 
-class TaskRouteTarget(KillswitchModel):
+class TaskRouteTarget(VetoSwitchModel):
     """Single configured provider + model target for a task."""
 
     provider_name: str = Field(min_length=1)
@@ -29,7 +29,7 @@ class TaskRouteTarget(KillswitchModel):
     require_tool_calling: StrictBool = False
 
 
-class TaskRouteConfig(KillswitchModel):
+class TaskRouteConfig(VetoSwitchModel):
     """Primary and optional explicitly authorized failover targets for an AI task."""
 
     task_type: AITaskType

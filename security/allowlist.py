@@ -24,9 +24,9 @@ MAX_BODY_BYTES = 256 * 1024
 DEFAULT_TIMEOUT_S = 5.0
 
 STATIC_TARGETS = {
-    "demo": {"env": "KSX_TARGET_DEMO_URL", "default": "http://127.0.0.1:5001",
+    "demo": {"env": "VETOSWITCH_TARGET_DEMO_URL", "default": "http://127.0.0.1:5001",
              "role": "vulnerable demo instance"},
-    "patch": {"env": "KSX_TARGET_PATCH_URL", "default": "http://127.0.0.1:5002",
+    "patch": {"env": "VETOSWITCH_TARGET_PATCH_URL", "default": "http://127.0.0.1:5002",
               "role": "candidate-patch test instance"},
 }
 
@@ -128,7 +128,7 @@ class Response:
 
     @property
     def variant(self) -> str | None:
-        return self.headers.get("x-ksx-variant")
+        return self.headers.get("x-vetoswitch-variant")
 
     def json(self) -> dict | None:
         import json

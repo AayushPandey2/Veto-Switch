@@ -26,7 +26,7 @@ from shared.schemas import (
     Finding,
     GroundingValidationReport,
     InvestigationSummary,
-    KillswitchModel,
+    VetoSwitchModel,
 )
 from shared.serialization import sha256_canonical
 
@@ -59,7 +59,7 @@ InvestigationOutcomeCategory = Literal[
 ]
 
 
-class InvestigationExecutionResult(KillswitchModel):
+class InvestigationExecutionResult(VetoSwitchModel):
     """Complete auditable Investigator result including timing, grounding, and dashboard view."""
 
     summary: InvestigationSummary

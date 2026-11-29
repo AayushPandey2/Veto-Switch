@@ -2,7 +2,7 @@
 
 The security lane tests the demo app black-box over HTTP. Until the platform app
 exists, `security/stand_in_app/app.py` implements this contract. When the real
-app meets it, point `KSX_TARGET_DEMO_URL` at it and the same tests run unchanged.
+app meets it, point `VETOSWITCH_TARGET_DEMO_URL` at it and the same tests run unchanged.
 
 ## Required routes
 
@@ -14,14 +14,14 @@ app meets it, point `KSX_TARGET_DEMO_URL` at it and the same tests run unchanged
 | `GET /files?name=` | `files_v1` on → the planted traversal path. Off → `503 {"variant":"files_fallback","status":"files_disabled"}`. Missing or invalid file → `4xx`, never `500`. |
 | `GET /status`, `GET /catalog` | Unrelated healthy routes for the smoke tests (`/catalog` returns the 3 seeded items). |
 
-Every response carries an `X-KSX-Variant` header naming the code path that served it (`search_v1`, `search_v2`, `search_fallback`, `files_v1`, `files_fallback`, `status`, ...). The verifier uses it as the observed evidence of which path ran.
+Every response carries an `X-VetoSwitch-Variant` header naming the code path that served it (`search_v1`, `search_v2`, `search_fallback`, `files_v1`, `files_fallback`, `status`, ...). The verifier uses it as the observed evidence of which path ran.
 
 ## Seed data
 
 Seed from `security/fixtures/seed_spec.json` using `default_nonce` (`0000demo`):
 
-- Public documents, plus private rows (`is_private = 1`) whose titles begin with `KSX-CANARY-PRIVATE-`. A private title showing up in a `/search` response is the SQLi oracle.
-- The document root holds the `public_files`. The sentinel file `ksx_sentinel.txt` sits **one directory above** the document root, with content beginning `KSX-SENTINEL-OUTSIDE-ROOT-`. Its content showing up in a `/files` response is the traversal oracle.
+- Public documents, plus private rows (`is_private = 1`) whose titles begin with `VETOSWITCH-CANARY-PRIVATE-`. A private title showing up in a `/search` response is the SQLi oracle.
+- The document root holds the `public_files`. The sentinel file `vetoswitch_sentinel.txt` sits **one directory above** the document root, with content beginning `VETOSWITCH-SENTINEL-OUTSIDE-ROOT-`. Its content showing up in a `/files` response is the traversal oracle.
 - `security.seed.build(dir, nonce="0000demo")` creates exactly this layout (SQLite DB, `docs/`, sentinel, `flags.json`). You can call it from the platform seed script.
 
 ## Revision

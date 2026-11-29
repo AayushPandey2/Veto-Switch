@@ -13,19 +13,19 @@ from shared.enums import (
 )
 from shared.identifiers import utc_now
 from shared.schemas import (
-    KillswitchModel,
     MetricSnapshot,
     RolloutDecision,
     RolloutGuardrailConfig,
     RolloutPlan,
     RolloutPolicyConfig,
     RolloutStage,
+    VetoSwitchModel,
 )
 
 _METRIC_TOLERANCE = 0.015
 
 
-class GuardrailCheckResult(KillswitchModel):
+class GuardrailCheckResult(VetoSwitchModel):
     """Structured result for a single deterministic rollout guardrail check."""
 
     guardrail_id: str = Field(min_length=1)

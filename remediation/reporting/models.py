@@ -19,7 +19,6 @@ from shared.schemas import (
     Finding,
     IncidentEvent,
     InvestigationSummary,
-    KillswitchModel,
     MetricSnapshot,
     OperationReceipt,
     PatchProposal,
@@ -29,6 +28,7 @@ from shared.schemas import (
     RolloutPlan,
     VerificationResult,
     VerifiedSafeState,
+    VetoSwitchModel,
 )
 
 
@@ -46,7 +46,7 @@ class ArtifactIntegrityStatus(StrEnum):
     ACCESS_DENIED = "access_denied"
 
 
-class ArtifactIntegrityResult(KillswitchModel):
+class ArtifactIntegrityResult(VetoSwitchModel):
     """Integrity verification outcome for a single ArtifactReference."""
 
     artifact_id: str = Field(min_length=1)
@@ -62,7 +62,7 @@ class ArtifactIntegrityResult(KillswitchModel):
     message: str = Field(min_length=1)
 
 
-class ClaimEvidenceLink(KillswitchModel):
+class ClaimEvidenceLink(VetoSwitchModel):
     """Structured association between a consequential claim and its supporting evidence."""
 
     claim_id: str = Field(min_length=1)
@@ -79,7 +79,7 @@ class ClaimEvidenceLink(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class MissingEvidenceItem(KillswitchModel):
+class MissingEvidenceItem(VetoSwitchModel):
     """Structured entry for the UNVERIFIED / INCOMPLETE EVIDENCE section."""
 
     missing_evidence_type: str = Field(min_length=1)
@@ -90,7 +90,7 @@ class MissingEvidenceItem(KillswitchModel):
     recommended_follow_up: str = Field(min_length=1)
 
 
-class SnapshotBoundary(KillswitchModel):
+class SnapshotBoundary(VetoSwitchModel):
     """Consistent snapshot boundary for deterministic report reconstruction."""
 
     incident_version: StrictInt = Field(ge=1)
@@ -100,7 +100,7 @@ class SnapshotBoundary(KillswitchModel):
     snapshot_captured_at: datetime = Field(default_factory=utc_now)
 
 
-class EvidenceReportContext(KillswitchModel):
+class EvidenceReportContext(VetoSwitchModel):
     """Complete typed input context for IncidentEvidenceReporter."""
 
     incident_id: str = Field(min_length=1)
@@ -138,7 +138,7 @@ class EvidenceReportContext(KillswitchModel):
     redaction_policy_version: str = Field(default="1.0.0", min_length=1)
 
 
-class BundleFileEntry(KillswitchModel):
+class BundleFileEntry(VetoSwitchModel):
     """File entry in an exported evidence bundle manifest."""
 
     relative_path: str = Field(min_length=1)
@@ -147,7 +147,7 @@ class BundleFileEntry(KillswitchModel):
     sha256: str = Field(min_length=64, max_length=64)
 
 
-class ExportManifest(KillswitchModel):
+class ExportManifest(VetoSwitchModel):
     """Deterministic manifest for an exported Markdown/JSON evidence bundle."""
 
     bundle_id: str = Field(min_length=1)
@@ -163,7 +163,7 @@ class ExportManifest(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class BundleVerificationResult(KillswitchModel):
+class BundleVerificationResult(VetoSwitchModel):
     """Result of verifying an exported incident evidence bundle on disk."""
 
     valid: StrictBool

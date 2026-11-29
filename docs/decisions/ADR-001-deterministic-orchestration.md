@@ -1,7 +1,7 @@
 # ADR-001: Deterministic Orchestration Over Unrestricted Autonomous Agents
 
 ## Context
-Killswitch X coordinates high-stakes cybersecurity containment, feature-flag changes, source patching, and progressive rollout decisions. Unrestricted autonomous agent loops risk hallucinated transitions, skipped approvals, or unsafe flag toggles.
+vetoSwitch coordinates high-stakes cybersecurity containment, feature-flag changes, source patching, and progressive rollout decisions. Unrestricted autonomous agent loops risk hallucinated transitions, skipped approvals, or unsafe flag toggles.
 
 ## Decision
 Use an explicit deterministic state machine (`IncidentState`) and deterministic policy evaluators to govern all state transitions, authorization gates, and rollout eligibility, while confining LLMs strictly to bounded investigation, explanation, and candidate patch drafting.

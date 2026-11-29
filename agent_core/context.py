@@ -28,7 +28,6 @@ from shared.schemas import (
     Finding,
     IncidentEvent,
     InvestigationSummary,
-    KillswitchModel,
     MappingResult,
     MetricSnapshot,
     OperationReceipt,
@@ -40,6 +39,7 @@ from shared.schemas import (
     RouteFlagRegistry,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 if TYPE_CHECKING:
@@ -81,7 +81,7 @@ class FixedClock:
         return self._current
 
 
-class ProducerContext(KillswitchModel):
+class ProducerContext(VetoSwitchModel):
     """Trusted integration identity describing who submitted an incoming event.
 
     Security boundary:
@@ -111,7 +111,7 @@ class ProducerContext(KillswitchModel):
     )
 
 
-class DownstreamRequest(KillswitchModel):
+class DownstreamRequest(VetoSwitchModel):
     """Non-executing request emitted by the orchestrator for an external subsystem.
 
     Invariant:
@@ -141,7 +141,7 @@ class DownstreamRequest(KillswitchModel):
         return self
 
 
-class GuardResult(KillswitchModel):
+class GuardResult(VetoSwitchModel):
     """Structured outcome from evaluating a deterministic transition guard."""
 
     allowed: StrictBool
@@ -153,7 +153,7 @@ class GuardResult(KillswitchModel):
     retryable: StrictBool = False
 
 
-class EventProcessingResult(KillswitchModel):
+class EventProcessingResult(VetoSwitchModel):
     """Structured deterministic outcome returned by ``IncidentOrchestrator.process_event``."""
 
     accepted: StrictBool
@@ -170,7 +170,7 @@ class EventProcessingResult(KillswitchModel):
     retryable: StrictBool = False
 
 
-class RolloutStageRecord(KillswitchModel):
+class RolloutStageRecord(VetoSwitchModel):
     """Subordinate workflow state tracking a single progressive rollout stage."""
 
     stage_id: str = Field(min_length=1)

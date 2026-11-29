@@ -13,7 +13,7 @@ PATCH = (Path(__file__).resolve().parents[1] / "fixtures" / "patches" / "sqli_fi
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    monkeypatch.setenv("KSX_ARTIFACT_DIR", str(tmp_path / "artifacts"))
+    monkeypatch.setenv("VETOSWITCH_SECURITY_ARTIFACT_DIR", str(tmp_path / "artifacts"))
     return TestClient(app)
 
 
@@ -22,16 +22,16 @@ def _body(pid="p-svc"):
 
 
 def test_patch_endpoints_fail_closed_without_configured_token(client, monkeypatch):
-    monkeypatch.delenv("KSX_SECURITY_SERVICE_TOKEN", raising=False)
+    monkeypatch.delenv("VETOSWITCH_SECURITY_SERVICE_TOKEN", raising=False)
     assert client.post("/patches", json=_body()).status_code == 503
-    monkeypatch.setenv("KSX_SECURITY_SERVICE_TOKEN", "change-me")  # the placeholder never works
-    assert client.post("/patches", json=_body(), headers={"X-KSX-Token": "change-me"}).status_code == 503
+    monkeypatch.setenv("VETOSWITCH_SECURITY_SERVICE_TOKEN", "change-me")  # the placeholder never works
+    assert client.post("/patches", json=_body(), headers={"X-VetoSwitch-Token": "change-me"}).status_code == 503
 
 
 def test_patch_endpoints_require_matching_token(client, monkeypatch):
-    monkeypatch.setenv("KSX_SECURITY_SERVICE_TOKEN", "s3cret-test-token")
-    assert client.post("/patches", json=_body(), headers={"X-KSX-Token": "wrong"}).status_code == 401
-    r = client.post("/patches", json=_body(), headers={"X-KSX-Token": "s3cret-test-token"})
+    monkeypatch.setenv("VETOSWITCH_SECURITY_SERVICE_TOKEN", "s3cret-test-token")
+    assert client.post("/patches", json=_body(), headers={"X-VetoSwitch-Token": "wrong"}).status_code == 401
+    r = client.post("/patches", json=_body(), headers={"X-VetoSwitch-Token": "s3cret-test-token"})
     assert r.status_code == 200 and "diff" not in r.json()
 
 

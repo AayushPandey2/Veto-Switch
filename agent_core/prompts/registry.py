@@ -9,13 +9,13 @@ from typing import Any
 from pydantic import Field
 from shared.enums import AITaskType
 from shared.exceptions import ConfigurationError
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 from shared.serialization import sha256_text
 
 _DEFAULT_PROMPTS_DIR = Path(__file__).resolve().parent
 
 
-class PromptMetadata(KillswitchModel):
+class PromptMetadata(VetoSwitchModel):
     """Metadata and traceable content hash for a registered prompt version."""
 
     prompt_id: str = Field(min_length=1)
@@ -35,7 +35,7 @@ class PromptMetadata(KillswitchModel):
     content_hash: str = Field(min_length=64, max_length=64)
 
 
-class LoadedPrompt(KillswitchModel):
+class LoadedPrompt(VetoSwitchModel):
     """Loaded prompt templates keeping system instructions separate from untrusted data."""
 
     metadata: PromptMetadata

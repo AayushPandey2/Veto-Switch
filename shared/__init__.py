@@ -1,4 +1,4 @@
-"""Killswitch X shared foundation package.
+"""vetoSwitch shared foundation package.
 
 Exposes centralized enums, Pydantic schemas, service protocols, configuration,
 exceptions, identifier/hash utilities, validation helpers, and structured logging.
@@ -70,7 +70,6 @@ from shared.exceptions import (
     IntegrationUnavailableError,
     InvalidApprovalError,
     InvalidTransitionError,
-    KillswitchError,
     LLMProviderError,
     LLMResponseValidationError,
     LLMTimeoutError,
@@ -81,6 +80,7 @@ from shared.exceptions import (
     TestRunnerError,
     UnauthorizedOperationError,
     UnknownFeatureError,
+    VetoSwitchError,
 )
 from shared.schemas import (
     ApprovalDecision,
@@ -170,7 +170,6 @@ __all__ = [
     "InvalidApprovalError",
     "InvalidTransitionError",
     "InvestigationSummary",
-    "KillswitchError",
     "LLMProvider",
     "LLMProviderError",
     "LLMRequest",
@@ -213,6 +212,7 @@ __all__ = [
     "UnknownFeatureError",
     "VerificationPhase",
     "VerificationResult",
+    "VetoSwitchError",
     "VulnerabilityCategory",
     "VulnerabilitySeverity",
     "load_ai_settings",

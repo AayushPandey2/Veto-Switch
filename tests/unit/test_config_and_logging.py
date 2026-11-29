@@ -35,9 +35,9 @@ def test_settings_mask_synthetic_secrets_in_summaries(
     """Scenario 20: SecretStr credentials are never exposed by safe_summary()."""
     synthetic_llm_key = "sk-synthetic-demo-key-99999999"
     synthetic_flagsmith_token = "fs_synthetic_mgmt_token_888888"
-    monkeypatch.setenv("KILLSWITCH_LLM_API_KEY", synthetic_llm_key)
+    monkeypatch.setenv("VETOSWITCH_LLM_API_KEY", synthetic_llm_key)
     monkeypatch.setenv(
-        "KILLSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN", synthetic_flagsmith_token
+        "VETOSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN", synthetic_flagsmith_token
     )
 
     ai_cfg = AIServiceSettings()
@@ -79,7 +79,7 @@ def test_secret_redaction_removes_synthetic_credentials() -> None:
 def test_structured_logging_does_not_leak_synthetic_credentials() -> None:
     """Scenario 20: Structured JSON log output redacts embedded synthetic credentials."""
     stream = io.StringIO()
-    logger = configure_logging(level="INFO", log_format="json", logger_name="killswitch.test")
+    logger = configure_logging(level="INFO", log_format="json", logger_name="vetoswitch.test")
     logger.handlers[0].stream = stream  # type: ignore[attr-defined]
     logger.handlers[0].setFormatter(StructuredJsonFormatter())
 

@@ -1,4 +1,4 @@
-# Killswitch X — Replay, Persistence & Idempotency
+# vetoSwitch — Replay, Persistence & Idempotency
 
 ## 1. Optimistic Concurrency & Incident Versioning
 

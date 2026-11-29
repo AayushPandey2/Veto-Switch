@@ -1,4 +1,4 @@
-# Killswitch X — Versioned Prompt Engineering
+# vetoSwitch — Versioned Prompt Engineering
 
 ## 1. Prompt Registry (`agent_core/prompts/`)
 Prompts are managed externally in versioned template files indexed by `agent_core/prompts/versions.json` and loaded through `PromptRegistry`:

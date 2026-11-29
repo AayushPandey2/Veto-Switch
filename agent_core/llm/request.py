@@ -8,7 +8,7 @@ from typing import Any
 
 from pydantic import Field, StrictInt, field_validator
 from shared.enums import AITaskType, DataClassification
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 
 _FORBIDDEN_CREDENTIAL_KEYS: frozenset[str] = frozenset(
     {
@@ -58,7 +58,7 @@ def _assert_no_embedded_secrets(value: Any, *, path: str) -> None:
         )
 
 
-class GatewayLLMRequest(KillswitchModel):
+class GatewayLLMRequest(VetoSwitchModel):
     """Typed, secret-free model request passed from ``LLMGateway`` to a provider adapter."""
 
     request_id: str = Field(default_factory=_new_request_id, min_length=4, max_length=128)

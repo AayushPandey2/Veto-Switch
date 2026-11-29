@@ -13,9 +13,9 @@ from shared.identifiers import utc_now
 from shared.schemas import (
     ArtifactReference,
     Finding,
-    KillswitchModel,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 from agent_core.evaluations.metrics import (
@@ -46,7 +46,7 @@ from agent_core.tools.registry import build_default_investigation_tool_registry
 DEFAULT_DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "investigation_cases.json"
 
 
-class EvaluationRunReport(KillswitchModel):
+class EvaluationRunReport(VetoSwitchModel):
     """Complete JSON-serializable evaluation run report with provenance & limitations."""
 
     run_id: str

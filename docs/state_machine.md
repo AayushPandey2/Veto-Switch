@@ -1,10 +1,10 @@
-# Killswitch X — Incident State Machine
+# vetoSwitch — Incident State Machine
 
 The authoritative transition table and non-transition event rules live in [`agent_core/transitions.py`](../agent_core/transitions.py) and are evaluated by [`agent_core/state_machine.py`](../agent_core/state_machine.py).
 
 ## 1. Status Separation
 
-Killswitch X strictly separates eight distinct status concepts rather than collapsing them into one field:
+vetoSwitch strictly separates eight distinct status concepts rather than collapsing them into one field:
 1. **Incident Lifecycle State (`IncidentState`):** Top-level orchestration state (`RECEIVED` .. `RECOVERED` / failure states).
 2. **Vulnerability Finding Status (`FindingStatus`):** `suspected` vs. `reproduced`.
 3. **Approval Status (`ApprovalStatus`):** `pending`, `approved`, `rejected`, `expired`, `invalidated`.

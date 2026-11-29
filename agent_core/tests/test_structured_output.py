@@ -45,7 +45,7 @@ def test_validate_structured_response_rejects_missing_bad_enum_and_extra_fields(
             RawInvestigationOutput,
         )
 
-    # Extra unexpected field rejected under strict KillswitchModel (extra='forbid')
+    # Extra unexpected field rejected under strict VetoSwitchModel (extra='forbid')
     valid_minimal = {
         "executive_summary": "SQLi summary",
         "technical_explanation": "Details",

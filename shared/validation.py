@@ -1,4 +1,4 @@
-"""Reusable validation rules for Killswitch X domain models and cross-model checks.
+"""Reusable validation rules for vetoSwitch domain models and cross-model checks.
 
 Security note on local vs. cross-service validation:
     Pydantic field validators verify local structural constraints (identifier format,
@@ -59,7 +59,7 @@ def validate_non_empty_str(value: str, *, field_name: str) -> str:
 
 
 def validate_identifier(value: str, *, field_name: str = "identifier") -> str:
-    """Validate format and length bounds of a Killswitch X identifier."""
+    """Validate format and length bounds of a vetoSwitch identifier."""
     cleaned = validate_non_empty_str(value, field_name=field_name)
     if not (IDENTIFIER_MIN_LENGTH <= len(cleaned) <= IDENTIFIER_MAX_LENGTH):
         raise ContractValidationError(

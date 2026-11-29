@@ -1,4 +1,4 @@
-"""Provider-independent LLM infrastructure for Killswitch X."""
+"""Provider-independent LLM infrastructure for vetoSwitch."""
 
 from agent_core.llm.cache import CacheKeyInput, SafeAIResultCache
 from agent_core.llm.error_mapping import (

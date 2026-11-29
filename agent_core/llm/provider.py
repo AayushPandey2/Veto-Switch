@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 from pydantic import Field, StrictBool, StrictInt
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 
 from agent_core.llm.request import GatewayLLMRequest
 from agent_core.llm.response import GatewayLLMResponse
 
 
-class ProviderCapabilities(KillswitchModel):
+class ProviderCapabilities(VetoSwitchModel):
     """Explicit capability matrix declared by an LLM provider adapter."""
 
     supports_structured_json: StrictBool = True

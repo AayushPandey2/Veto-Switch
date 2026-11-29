@@ -1,6 +1,6 @@
 {
-  "_ksx_fixture": {
-    "note": "Saved reference copy of a public advisory in OSV format, trimmed to the fields Killswitch X uses. Source: OSV.dev / GitHub Advisory Database. Re-check against the live record before the demo with `python -m security cve --refresh`.",
+  "_vetoswitch_fixture": {
+    "note": "Saved reference copy of a public advisory in OSV format, trimmed to the fields vetoSwitch uses. Source: OSV.dev / GitHub Advisory Database. Re-check against the live record before the demo with `python -m security cve --refresh`.",
     "source_url": "https://osv.dev/vulnerability/GHSA-2g68-c3qc-8985",
     "demo_only": true,
     "exploit_preconditions": "Requires the Werkzeug interactive debugger to be enabled and reachable. The demo app runs with debug=False, so relevance is a dependency-hygiene issue, not a demonstrated exploit."

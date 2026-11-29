@@ -109,7 +109,7 @@ def render_report_markdown(
 ) -> str:
     """Render deterministic, escaped, redacted Markdown report from canonical EvidenceReport."""
     lines: list[str] = [
-        "# Killswitch X — Incident Evidence Report",
+        "# vetoSwitch — Incident Evidence Report",
         "",
         "## 1. Executive Summary",
         f"- **Incident ID:** `{_esc(report.incident_id)}`",

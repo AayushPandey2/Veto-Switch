@@ -1,4 +1,4 @@
-# Killswitch X — Integration Contracts
+# vetoSwitch — Integration Contracts
 
 This document specifies all cross-team service boundaries defined in [`shared/contracts.py`](../shared/contracts.py) and [`shared/schemas.py`](../shared/schemas.py).
 

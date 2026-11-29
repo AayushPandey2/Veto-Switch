@@ -21,10 +21,10 @@ class FeatureFlagProvider:
     """Evaluate local demo flags or server-side Flagsmith flags."""
 
     ENVIRONMENT_VARIABLES: ClassVar[dict[str, str]] = {
-        "search_v1": "KILLSWITCH_FLAG_SEARCH_V1",
-        "search_v2": "KILLSWITCH_FLAG_SEARCH_V2",
-        "files_v1": "KILLSWITCH_FLAG_FILES_V1",
-        "files_v2": "KILLSWITCH_FLAG_FILES_V2",
+        "search_v1": "VETOSWITCH_FLAG_SEARCH_V1",
+        "search_v2": "VETOSWITCH_FLAG_SEARCH_V2",
+        "files_v1": "VETOSWITCH_FLAG_FILES_V1",
+        "files_v2": "VETOSWITCH_FLAG_FILES_V2",
     }
 
     def __init__(

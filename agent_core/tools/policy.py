@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import Field, StrictInt
 from shared.enums import AITaskType
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 from shared.serialization import sha256_canonical
 from shared.validation import validate_relative_safe_path
 
@@ -16,7 +16,7 @@ from agent_core.tools.registry import ToolRegistry, is_forbidden_tool_name
 from agent_core.tools.schemas import ToolAvailability, ToolSideEffectClass
 
 
-class ToolPolicyConfig(KillswitchModel):
+class ToolPolicyConfig(VetoSwitchModel):
     """Strict call, round, duplicate, byte, and time caps preventing unbounded agent loops."""
 
     max_calls_per_investigation: StrictInt = Field(default=5, ge=0, le=20)
@@ -27,7 +27,7 @@ class ToolPolicyConfig(KillswitchModel):
     max_total_output_bytes: StrictInt = Field(default=24_576, ge=256, le=200_000)
 
 
-class ToolPolicyDecision(KillswitchModel):
+class ToolPolicyDecision(VetoSwitchModel):
     """Structured authorization decision produced outside the LLM."""
 
     allowed: bool

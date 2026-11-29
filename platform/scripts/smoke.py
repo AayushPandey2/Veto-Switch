@@ -62,9 +62,9 @@ def main() -> int:
         help="Permit the script to use Flagsmith only after typed approval prompts.",
     )
     args = parser.parse_args()
-    passphrase = os.getenv("KILLSWITCH_OPERATOR_PASSPHRASE", "")
+    passphrase = os.getenv("VETOSWITCH_OPERATOR_PASSPHRASE", "")
     if not passphrase:
-        print("Set KILLSWITCH_OPERATOR_PASSPHRASE in your private .env first.", file=sys.stderr)
+        print("Set VETOSWITCH_OPERATOR_PASSPHRASE in your private .env first.", file=sys.stderr)
         return 2
 
     with httpx.Client(

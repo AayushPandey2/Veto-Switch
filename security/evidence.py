@@ -40,7 +40,7 @@ def evidence_id(kind: str, identity: dict) -> str:
 
 class ArtifactStore:
     def __init__(self, root: str | Path | None = None):
-        self.root = Path(root or os.environ.get("KSX_ARTIFACT_DIR", "artifacts")).resolve()
+        self.root = Path(root or os.environ.get("VETOSWITCH_SECURITY_ARTIFACT_DIR", "artifacts")).resolve()
 
     def _dir(self, incident_id: str) -> Path:
         d = self.root / safe_id(incident_id, "incident_id")

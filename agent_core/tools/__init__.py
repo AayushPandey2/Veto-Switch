@@ -1,4 +1,4 @@
-"""Bounded, strictly read-only tool subsystem for Killswitch X AI tasks."""
+"""Bounded, strictly read-only tool subsystem for vetoSwitch AI tasks."""
 
 from agent_core.tools.executor import BoundedToolExecutor
 from agent_core.tools.policy import ToolPolicyConfig, ToolPolicyDecision, ToolPolicyEnforcer

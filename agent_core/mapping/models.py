@@ -21,15 +21,15 @@ from shared.schemas import (
     FeatureState,
     Finding,
     InvestigationSummary,
-    KillswitchModel,
     MappingResult,
     RouteFlagEntry,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 
-class MappingContext(KillswitchModel):
+class MappingContext(VetoSwitchModel):
     """Typed context carrying all inputs for deterministic flag mapping."""
 
     finding: Finding
@@ -48,7 +48,7 @@ class MappingContext(KillswitchModel):
     evaluation_timestamp: UtcDatetime = Field(default_factory=utc_now)
 
 
-class CandidateDetail(KillswitchModel):
+class CandidateDetail(VetoSwitchModel):
     """Structured explanation of a candidate feature flag considered during mapping."""
 
     flag_name: str = Field(min_length=1)
@@ -63,7 +63,7 @@ class CandidateDetail(KillswitchModel):
     reason_codes: list[MappingReasonCode] = Field(default_factory=list)
 
 
-class RejectedCandidate(KillswitchModel):
+class RejectedCandidate(VetoSwitchModel):
     """Candidate flag excluded during deterministic filtering or validation."""
 
     flag_name: str = Field(min_length=1)
@@ -71,7 +71,7 @@ class RejectedCandidate(KillswitchModel):
     reason: str = Field(min_length=1)
 
 
-class RegistryValidationReport(KillswitchModel):
+class RegistryValidationReport(VetoSwitchModel):
     """Outcome of validating a ``RouteFlagRegistry`` for integrity and consistency."""
 
     valid: StrictBool
@@ -84,7 +84,7 @@ class RegistryValidationReport(KillswitchModel):
     warnings: list[str] = Field(default_factory=list)
 
 
-class RouteResolutionResult(KillswitchModel):
+class RouteResolutionResult(VetoSwitchModel):
     """Deterministic route and alias resolution result."""
 
     matched: StrictBool
@@ -99,7 +99,7 @@ class RouteResolutionResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class ComponentResolutionResult(KillswitchModel):
+class ComponentResolutionResult(VetoSwitchModel):
     """Deterministic component and component-alias resolution result."""
 
     matched: StrictBool
@@ -112,7 +112,7 @@ class ComponentResolutionResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class ImplementationResolutionResult(KillswitchModel):
+class ImplementationResolutionResult(VetoSwitchModel):
     """Deterministic implementation/variant resolution from trusted signals."""
 
     resolved: StrictBool
@@ -131,7 +131,7 @@ class ImplementationResolutionResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class StateValidationResult(KillswitchModel):
+class StateValidationResult(VetoSwitchModel):
     """Outcome of validating runtime ``FeatureState`` observations for a flag."""
 
     feature_name: str = Field(min_length=1)
@@ -150,7 +150,7 @@ class StateValidationResult(KillswitchModel):
     provenance: EvidenceProvenance | None = None
 
 
-class EvidenceValidationOutcome(KillswitchModel):
+class EvidenceValidationOutcome(VetoSwitchModel):
     """Outcome of validating finding and artifact evidence for mapping."""
 
     actionable: StrictBool
@@ -163,7 +163,7 @@ class EvidenceValidationOutcome(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class FreshnessPolicy(KillswitchModel):
+class FreshnessPolicy(VetoSwitchModel):
     """Configurable engineering policy for feature-state observation freshness.
 
     Note:
@@ -176,7 +176,7 @@ class FreshnessPolicy(KillswitchModel):
     require_observed_in_live: StrictBool = True
 
 
-class MappingDiagnostics(KillswitchModel):
+class MappingDiagnostics(VetoSwitchModel):
     """Rich diagnostic payload supporting orchestration, Phase 05, Phase 06, and UI."""
 
     canonical_route: str | None = None
@@ -204,7 +204,7 @@ class MappingDiagnostics(KillswitchModel):
     evaluation_timestamp: UtcDatetime = Field(default_factory=utc_now)
 
 
-class MappingOutcome(KillswitchModel):
+class MappingOutcome(VetoSwitchModel):
     """Combined canonical ``MappingResult`` and structured ``MappingDiagnostics``."""
 
     mapping_result: MappingResult

@@ -1,4 +1,4 @@
-"""Structured logging configuration and secret-redaction utilities for Killswitch X.
+"""Structured logging configuration and secret-redaction utilities for vetoSwitch.
 
 Security note:
     Redaction is defense-in-depth and NEVER a substitute for avoiding unnecessary
@@ -146,9 +146,9 @@ def configure_logging(
     *,
     level: str = "INFO",
     log_format: str = "json",
-    logger_name: str = "killswitch",
+    logger_name: str = "vetoswitch",
 ) -> logging.Logger:
-    """Configure a namespaced Killswitch X logger with redacting structured output."""
+    """Configure a namespaced vetoSwitch logger with redacting structured output."""
     logger = logging.getLogger(logger_name)
     numeric_level = getattr(logging, level.upper(), logging.INFO)
     logger.setLevel(numeric_level)
@@ -167,11 +167,11 @@ def configure_logging(
     return logger
 
 
-def get_logger(name: str = "killswitch") -> logging.Logger:
-    """Return a child logger under the configured ``killswitch`` namespace."""
-    if name == "killswitch" or name.startswith("killswitch."):
+def get_logger(name: str = "vetoswitch") -> logging.Logger:
+    """Return a child logger under the configured ``vetoswitch`` namespace."""
+    if name == "vetoswitch" or name.startswith("vetoswitch."):
         return logging.getLogger(name)
-    return logging.getLogger(f"killswitch.{name}")
+    return logging.getLogger(f"vetoswitch.{name}")
 
 
 def log_structured(

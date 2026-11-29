@@ -23,7 +23,7 @@ def render_markdown_report(report: EvaluationRunReport) -> str:
     """Render human-readable Markdown summary explicitly separating fixture vs live runs."""
     m = report.metrics
     lines: list[str] = [
-        f"# Killswitch X AI Evaluation Report (`{report.run_id}`)",
+        f"# vetoSwitch AI Evaluation Report (`{report.run_id}`)",
         "",
         f"- **Evaluation Mode:** `{report.evaluation_mode}`",
         (
@@ -97,7 +97,7 @@ async def run_and_write_reports(
     settings = load_ai_settings()
     if live and settings.llm_api_key is None:
         print(
-            "[EVALUATION] Live evaluation requested but KILLSWITCH_LLM_API_KEY is unset; "
+            "[EVALUATION] Live evaluation requested but VETOSWITCH_LLM_API_KEY is unset; "
             "live model quality cannot be measured offline."
         )
     mode: Literal["offline_fixture", "live_provider"] = (
@@ -121,7 +121,7 @@ async def run_and_write_reports(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run Killswitch X AI evaluation suite.")
+    parser = argparse.ArgumentParser(description="Run vetoSwitch AI evaluation suite.")
     parser.add_argument("--live", action="store_true", help="Run against live configured LLM.")
     parser.add_argument("--output-dir", default=str(DEFAULT_REPORTS_DIR))
     args = parser.parse_args(argv)

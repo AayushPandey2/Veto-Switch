@@ -4,7 +4,7 @@ Run:  uvicorn security.service:app --host 127.0.0.1 --port 8100
 
 It only runs registered tests against allowlisted targets. There is no endpoint
 that accepts a URL, a shell command or arbitrary code. Patch submission and patch
-test runs require the shared X-KSX-Token (KSX_SECURITY_SERVICE_TOKEN); if the
+test runs require the shared X-VetoSwitch-Token (VETOSWITCH_SECURITY_SERVICE_TOKEN); if the
 token is not configured those endpoints refuse every request (fail closed).
 """
 
@@ -39,16 +39,16 @@ class _StripPrefixMiddleware:
         await self.app(scope, receive, send)
 
 
-app = FastAPI(title="Killswitch X security test service", version="1.0.0")
+app = FastAPI(title="vetoSwitch security test service", version="1.0.0")
 app.add_middleware(_StripPrefixMiddleware, prefix="/security")
 
 
-def require_token(x_ksx_token: str | None = Header(default=None)) -> None:
-    expected = os.environ.get("KSX_SECURITY_SERVICE_TOKEN", "")
+def require_token(x_vetoswitch_token: str | None = Header(default=None)) -> None:
+    expected = os.environ.get("VETOSWITCH_SECURITY_SERVICE_TOKEN", "")
     if not expected or expected == "change-me":
         raise HTTPException(503, "service token not configured; patch endpoints are disabled")
-    if not x_ksx_token or not hmac.compare_digest(x_ksx_token, expected):
-        raise HTTPException(401, "missing or invalid X-KSX-Token")
+    if not x_vetoswitch_token or not hmac.compare_digest(x_vetoswitch_token, expected):
+        raise HTTPException(401, "missing or invalid X-VetoSwitch-Token")
 
 
 class VerifyRequest(BaseModel):

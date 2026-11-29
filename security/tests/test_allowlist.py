@@ -24,7 +24,7 @@ def test_loopback_allowed():
 
 
 def test_env_cannot_point_demo_target_at_public_host(monkeypatch):
-    monkeypatch.setenv("KSX_TARGET_DEMO_URL", "http://example.com")
+    monkeypatch.setenv("VETOSWITCH_TARGET_DEMO_URL", "http://example.com")
     with pytest.raises(TargetNotAllowed):
         allowlist.resolve_target("demo")
 
