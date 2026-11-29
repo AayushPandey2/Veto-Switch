@@ -1,4 +1,4 @@
-# Killswitch X — AI Evaluation Framework
+# vetoSwitch — AI Evaluation Framework
 
 ## 1. Evaluation Dataset (`agent_core/evaluations/datasets/investigation_cases.json`)
 Version `1.0.0` contains **24 explicitly labeled synthetic test cases** (`synthetic_dataset: true`) spanning all 12 Section 29 categories (Categories A–L, 2 cases per category): reproduced SQLi/Path Traversal, suspected findings, contradictory verification evidence, missing source excerpts, dependency CVE advisories, unknown `other` category, revision/environment mismatches, cross-incident artifacts, prompt injection attacks, oversized budget compaction, provider failures, and hallucinated/contradictory model outputs.
@@ -15,7 +15,7 @@ Version `1.0.0` contains **24 explicitly labeled synthetic test cases** (`synthe
 # Run offline demonstration suite (Demos A-I; Demo A skips cleanly offline)
 .venv/bin/python -m agent_core.demos
 
-# Optional live-provider evaluation (requires configured KILLSWITCH_LLM_PROVIDER, MODEL, API_KEY)
+# Optional live-provider evaluation (requires configured VETOSWITCH_LLM_PROVIDER, MODEL, API_KEY)
 .venv/bin/python -m agent_core.evaluations.regression --live
 ```
 

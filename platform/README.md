@@ -1,4 +1,4 @@
-# Veto-Switch platform demo
+# vetoSwitch platform demo
 
 This local-only demonstration connects the synthetic Flask application, an authenticated FastAPI operator service, SQLite evidence storage, Flagsmith, and the React dashboard. It demonstrates **security containment and safe feature rollout**; it does not protect production traffic.
 
@@ -28,7 +28,7 @@ The local SQLite adapter works without a Flagsmith account. The real adapter req
 | `files_v1` | Demonstration-only traversal example | Enabled only when intentionally demonstrating the issue |
 | `files_v2` | Safe synthetic file reader | Disabled by default; enabled only for approved identity stages |
 
-In the private, ignored `.env`, set `KILLSWITCH_FLAG_ADAPTER=flagsmith` and fill in `KILLSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY`, `KILLSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY`, and `KILLSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN`. The Management API token is server-only and must never be pasted into chat, put in frontend files, or committed. The SDK environment key is also kept on the server for this demo.
+In the private, ignored `.env`, set `VETOSWITCH_FLAG_ADAPTER=flagsmith` and fill in `VETOSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY`, `VETOSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY`, and `VETOSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN`. The Management API token is server-only and must never be pasted into chat, put in frontend files, or committed. The SDK environment key is also kept on the server for this demo.
 
 If a required flag is missing or ambiguous, the API returns a capability error and coverage shows an unknown state. Create or correct the flag in Flagsmith, then refresh the dashboard. Flag evaluation is confirmed by calling the running demo app after Management API readback; if the SDK has not observed the change, the result stays failed or unknown. Management requests use bounded retries for transient errors.
 
@@ -46,7 +46,7 @@ The management adapter uses Flagsmith's private Management API; it detects versi
 
 ## Demo safety settings
 
-Vulnerable examples require both `KILLSWITCH_DEMO_MODE=true` and `KILLSWITCH_ALLOW_VULNERABLE_ROUTES=true`, and each vulnerable flag must be enabled. These gates allow only synthetic examples. Do not use them outside the local demo.
+Vulnerable examples require both `VETOSWITCH_DEMO_MODE=true` and `VETOSWITCH_ALLOW_VULNERABLE_ROUTES=true`, and each vulnerable flag must be enabled. These gates allow only synthetic examples. Do not use them outside the local demo.
 
 The normal `/search` and `/files` routes use the currently enabled safe variant, or a safe fallback. The `/demo/search-v1` and `/demo/files-v1` routes are hidden unless the vulnerable gates and corresponding flags are enabled. The file demonstration reads only a fixed in-memory synthetic file set; it never reads arbitrary disk paths.
 

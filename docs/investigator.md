@@ -1,4 +1,4 @@
-# Killswitch X — AI Security Investigator
+# vetoSwitch — AI Security Investigator
 
 ## 1. Overview
 `Investigator` (`agent_core/investigator.py`) implements `agent_core.context.InvestigatorAgent` and executes a deterministic 12-step investigation pipeline:

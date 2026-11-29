@@ -1,4 +1,4 @@
-# Killswitch X — Approval Lifecycle & Executor Boundary
+# vetoSwitch — Approval Lifecycle & Executor Boundary
 
 ## 1. Proposal Identity & Canonical Hashing
 

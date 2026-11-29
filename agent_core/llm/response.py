@@ -6,10 +6,10 @@ from typing import Any, Literal
 
 from pydantic import Field, StrictBool, StrictInt
 from shared.identifiers import utc_now
-from shared.schemas import KillswitchModel, UtcDatetime
+from shared.schemas import UtcDatetime, VetoSwitchModel
 
 
-class ToolCallRequest(KillswitchModel):
+class ToolCallRequest(VetoSwitchModel):
     """Unvalidated tool call requested by an LLM (must pass policy outside the model)."""
 
     call_id: str = Field(min_length=1)
@@ -17,7 +17,7 @@ class ToolCallRequest(KillswitchModel):
     arguments: dict[str, Any] = Field(default_factory=dict)
 
 
-class GatewayLLMResponse(KillswitchModel):
+class GatewayLLMResponse(VetoSwitchModel):
     """Normalized provider response preserving unknown token usage as ``None``."""
 
     request_id: str = Field(min_length=4, max_length=128)

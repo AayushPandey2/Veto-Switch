@@ -21,10 +21,10 @@ from shared.schemas import ApprovalDecision, ContainmentProposal
 def _isolated_offline_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Ensure tests run strictly offline without relying on external credentials."""
     for var in (
-        "KILLSWITCH_LLM_API_KEY",
-        "KILLSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY",
-        "KILLSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN",
-        "KILLSWITCH_PLATFORM_APPROVAL_SIGNING_SECRET",
+        "VETOSWITCH_LLM_API_KEY",
+        "VETOSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY",
+        "VETOSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN",
+        "VETOSWITCH_PLATFORM_APPROVAL_SIGNING_SECRET",
     ):
         monkeypatch.delenv(var, raising=False)
 

@@ -1,4 +1,4 @@
-﻿"""Flask application factory for the Veto-Switch demo."""
+﻿"""Flask application factory for the vetoSwitch demo."""
 
 import logging
 
@@ -122,7 +122,7 @@ def create_app(settings: DemoSettings | None = None) -> Flask:
         return jsonify(
             {
                 "status": "healthy",
-                "service": "veto-switch-demo",
+                "service": "vetoswitch-demo",
                 "environment": settings.environment,
                 "data_label": "DEMO / SYNTHETIC DATA",
                 "flag_adapter": settings.flag_adapter,
@@ -138,7 +138,7 @@ def create_app(settings: DemoSettings | None = None) -> Flask:
             identity=None,
             variant="status",
             outcome="healthy",
-            payload={"status": "operational", "service": "veto-switch-demo"},
+            payload={"status": "operational", "service": "vetoswitch-demo"},
         )
 
     @app.get("/manifest")

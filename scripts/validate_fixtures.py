@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 
 from pydantic import ValidationError
 from shared.config import load_dependency_graph, load_rollout_policy, load_route_registry
-from shared.exceptions import ExpiredApprovalError, InvalidApprovalError, KillswitchError
+from shared.exceptions import ExpiredApprovalError, InvalidApprovalError, VetoSwitchError
 from shared.fixtures.loader import load_fixture_file
 from shared.schemas import (
     ApprovalDecision,
@@ -124,7 +124,7 @@ def main() -> int:
     ]
     try:
         validate_unique_ids([a.approval_id for a in dup_apprs], field_name="approval_id")
-    except KillswitchError:
+    except VetoSwitchError:
         print(
             "[OK] approvals.negative_cross_checks.duplicate_approval_request rejected as expected"
         )
@@ -160,7 +160,7 @@ def main() -> int:
         print(f"[OK] patches.valid.{key}")
     try:
         PatchProposal.model_validate(patches["invalid"]["path_outside_allowlist"])
-    except (ValidationError, KillswitchError):
+    except (ValidationError, VetoSwitchError):
         print("[OK] patches.invalid.path_outside_allowlist rejected as expected")
     else:
         raise AssertionError("Expected path_outside_allowlist to fail")
@@ -205,7 +205,7 @@ def main() -> int:
     ArtifactReference.model_validate(evidence["valid"]["redacted_artifact_metadata"])
     try:
         ArtifactReference.model_validate(evidence["invalid"]["invalid_artifact_hash"])
-    except (ValidationError, KillswitchError):
+    except (ValidationError, VetoSwitchError):
         print("[OK] evidence.invalid.invalid_artifact_hash rejected as expected")
     else:
         raise AssertionError("Expected invalid_artifact_hash to fail")

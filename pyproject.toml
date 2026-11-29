@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "killswitch-x"
+name = "vetoswitch"
 version = "0.1.0"
-description = "Killswitch X — AI-assisted, evidence-driven cybersecurity incident containment, remediation and recovery platform foundation."
+description = "vetoSwitch — AI-assisted, evidence-driven cybersecurity incident containment, remediation and recovery platform foundation."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

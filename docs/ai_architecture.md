@@ -1,7 +1,7 @@
-# Killswitch X — AI Subsystem Architecture
+# vetoSwitch — AI Subsystem Architecture
 
 ## 1. Design Philosophy
-Killswitch X follows a strict separation between **AI interpretation** and **deterministic operational authority**:
+vetoSwitch follows a strict separation between **AI interpretation** and **deterministic operational authority**:
 - The LLM interprets normalized findings and supplied evidence and recommends next workflow actions.
 - The LLM NEVER transitions incident state directly, approves actions, selects feature flags authoritatively, executes shell commands, or mutates Flagsmith.
 - Every model response undergoes deterministic schema validation, claim-level reference verification, factual consistency checks, and orchestrator guard enforcement.

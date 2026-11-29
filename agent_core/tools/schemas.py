@@ -8,7 +8,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, StrictBool, StrictInt
 from shared.enums import AITaskType, DataClassification
 from shared.identifiers import utc_now
-from shared.schemas import KillswitchModel, UtcDatetime
+from shared.schemas import UtcDatetime, VetoSwitchModel
 
 
 class ToolSideEffectClass(StrEnum):
@@ -25,7 +25,7 @@ class ToolAvailability(StrEnum):
     UNAVAILABLE = "unavailable"
 
 
-class ToolDefinition(KillswitchModel):
+class ToolDefinition(VetoSwitchModel):
     """Metadata, input/output schema, scope, and resource bounds for a read-only tool."""
 
     name: str = Field(min_length=2, max_length=64, pattern=r"^[a-z][a-z0-9_]*$")
@@ -49,7 +49,7 @@ class ToolDefinition(KillswitchModel):
         }
 
 
-class ToolInvocationAudit(KillswitchModel):
+class ToolInvocationAudit(VetoSwitchModel):
     """Immutable audit record emitted for every allowed or rejected tool call."""
 
     call_id: str = Field(min_length=1)
@@ -65,7 +65,7 @@ class ToolInvocationAudit(KillswitchModel):
     timestamp: UtcDatetime = Field(default_factory=utc_now)
 
 
-class ToolExecutionResult(KillswitchModel):
+class ToolExecutionResult(VetoSwitchModel):
     """Bounded sanitized output returned by ``BoundedToolExecutor``."""
 
     audit: ToolInvocationAudit

@@ -70,7 +70,7 @@ def _in_range(v: Version, events: list[dict]) -> bool | None:
 
 def enrich_dependency_finding(package: str, version: str | None, advisory: dict,
                               ecosystem: str = "PyPI") -> dict:
-    ctx = advisory.get("_ksx_fixture", {})
+    ctx = advisory.get("_vetoswitch_fixture", {})
     base = {
         "package": package, "version": version, "ecosystem": ecosystem,
         "advisory_id": advisory.get("id"), "aliases": advisory.get("aliases", []),

@@ -1,4 +1,4 @@
-"""Standardized exception hierarchy for Killswitch X.
+"""Standardized exception hierarchy for vetoSwitch.
 
 Every exception carries:
 - ``error_code``: stable machine-readable identifier.
@@ -30,10 +30,10 @@ def _sanitize_context(context: dict[str, Any] | None) -> dict[str, Any]:
     return sanitized
 
 
-class KillswitchError(Exception):
-    """Base exception for all Killswitch X domain and integration errors."""
+class VetoSwitchError(Exception):
+    """Base exception for all vetoSwitch domain and integration errors."""
 
-    default_error_code: str = "KILLSWITCH_ERROR"
+    default_error_code: str = "VETOSWITCH_ERROR"
     default_retryable: bool = False
 
     def __init__(
@@ -60,67 +60,67 @@ class KillswitchError(Exception):
         }
 
 
-class ConfigurationError(KillswitchError):
+class ConfigurationError(VetoSwitchError):
     """Invalid, missing, or inconsistent configuration."""
 
     default_error_code = "CONFIGURATION_ERROR"
 
 
-class ContractValidationError(KillswitchError):
+class ContractValidationError(VetoSwitchError):
     """Data contract or schema invariant violation."""
 
     default_error_code = "CONTRACT_VALIDATION_ERROR"
 
 
-class EvidenceValidationError(KillswitchError):
+class EvidenceValidationError(VetoSwitchError):
     """Evidence payload, provenance, or cross-reference validation failed."""
 
     default_error_code = "EVIDENCE_VALIDATION_ERROR"
 
 
-class EvidenceNotFoundError(KillswitchError):
+class EvidenceNotFoundError(VetoSwitchError):
     """Referenced evidence artifact or record could not be located."""
 
     default_error_code = "EVIDENCE_NOT_FOUND"
 
 
-class UnauthorizedOperationError(KillswitchError):
+class UnauthorizedOperationError(VetoSwitchError):
     """Attempted privileged or unapproved operation outside trust boundary."""
 
     default_error_code = "UNAUTHORIZED_OPERATION"
 
 
-class InvalidApprovalError(KillswitchError):
+class InvalidApprovalError(VetoSwitchError):
     """Approval does not match proposal identity, hash, decision, or actor trust."""
 
     default_error_code = "INVALID_APPROVAL"
 
 
-class ExpiredApprovalError(KillswitchError):
+class ExpiredApprovalError(VetoSwitchError):
     """Approval has passed its expiration timestamp or was invalidated."""
 
     default_error_code = "EXPIRED_APPROVAL"
 
 
-class InvalidTransitionError(KillswitchError):
+class InvalidTransitionError(VetoSwitchError):
     """Requested incident state transition violates deterministic state rules."""
 
     default_error_code = "INVALID_STATE_TRANSITION"
 
 
-class UnknownFeatureError(KillswitchError):
+class UnknownFeatureError(VetoSwitchError):
     """Target feature flag is unknown or undeclared in the active registry."""
 
     default_error_code = "UNKNOWN_FEATURE"
 
 
-class AmbiguousMappingError(KillswitchError):
+class AmbiguousMappingError(VetoSwitchError):
     """Affected route/component maps to multiple flags and requires manual review."""
 
     default_error_code = "AMBIGUOUS_MAPPING"
 
 
-class LLMProviderError(KillswitchError):
+class LLMProviderError(VetoSwitchError):
     """External or configured LLM provider request failed."""
 
     default_error_code = "LLM_PROVIDER_ERROR"
@@ -134,72 +134,72 @@ class LLMTimeoutError(LLMProviderError):
     default_retryable = True
 
 
-class LLMResponseValidationError(KillswitchError):
+class LLMResponseValidationError(VetoSwitchError):
     """LLM output failed structured schema validation or safety checks."""
 
     default_error_code = "LLM_RESPONSE_VALIDATION_ERROR"
 
 
-class ArtifactValidationError(KillswitchError):
+class ArtifactValidationError(VetoSwitchError):
     """Artifact metadata, path, or SHA-256 integrity verification failed."""
 
     default_error_code = "ARTIFACT_VALIDATION_ERROR"
 
 
-class RevisionMismatchError(KillswitchError):
+class RevisionMismatchError(VetoSwitchError):
     """Tested or deployed source revision does not match the expected revision."""
 
     default_error_code = "REVISION_MISMATCH"
 
 
-class PatchValidationError(KillswitchError):
+class PatchValidationError(VetoSwitchError):
     """Candidate patch violates file allowlist, diff bounds, or safety constraints."""
 
     default_error_code = "PATCH_VALIDATION_ERROR"
 
 
-class TestRunnerError(KillswitchError):
+class TestRunnerError(VetoSwitchError):
     """Isolated verification or patch test runner encountered an execution error."""
 
     default_error_code = "TEST_RUNNER_ERROR"
     default_retryable = True
 
 
-class TelemetryUnavailableError(KillswitchError):
+class TelemetryUnavailableError(VetoSwitchError):
     """Required rollout telemetry or baseline reference is missing or unavailable."""
 
     default_error_code = "TELEMETRY_UNAVAILABLE"
     default_retryable = True
 
 
-class DeploymentVerificationError(KillswitchError):
+class DeploymentVerificationError(VetoSwitchError):
     """Deployment revision or implementation addressability could not be verified."""
 
     default_error_code = "DEPLOYMENT_VERIFICATION_ERROR"
 
 
-class IntegrationUnavailableError(KillswitchError):
+class IntegrationUnavailableError(VetoSwitchError):
     """Dependent external service or repository backend is temporarily unreachable."""
 
     default_error_code = "INTEGRATION_UNAVAILABLE"
     default_retryable = True
 
 
-class ConcurrencyConflictError(KillswitchError):
+class ConcurrencyConflictError(VetoSwitchError):
     """Optimistic concurrency version mismatch during incident commit."""
 
     default_error_code = "CONCURRENCY_CONFLICT"
     default_retryable = True
 
 
-class IdempotencyConflictError(KillswitchError):
+class IdempotencyConflictError(VetoSwitchError):
     """Same event or idempotency identifier submitted with conflicting payload."""
 
     default_error_code = "IDEMPOTENCY_CONFLICT"
     default_retryable = False
 
 
-class ReplayIntegrityError(KillswitchError):
+class ReplayIntegrityError(VetoSwitchError):
     """Recorded incident event history failed ordering, identity, or transition replay."""
 
     default_error_code = "REPLAY_INTEGRITY_ERROR"

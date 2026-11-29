@@ -15,7 +15,7 @@ Phase 08 (`remediation/patch_tests.py`, `remediation/verification/`, `remediatio
 
 ## Security Runner Integration
 
-`SecurityServicePatchRunner` (`remediation/adapters/security_runner.py`) integrates with `security.service` (`POST /patches`, `POST /patch-tests`, `GET /health`, `GET /registry`, `GET /targets`, `GET /patches/base-revision`, `GET /artifacts/{incident_id}`) using `httpx.AsyncClient` with `X-KSX-Token` (`KSX_SECURITY_SERVICE_TOKEN`), `follow_redirects=False`, and bounded response sizes.
+`SecurityServicePatchRunner` (`remediation/adapters/security_runner.py`) integrates with `security.service` (`POST /patches`, `POST /patch-tests`, `GET /health`, `GET /registry`, `GET /targets`, `GET /patches/base-revision`, `GET /artifacts/{incident_id}`) using `httpx.AsyncClient` with `X-VetoSwitch-Token` (`VETOSWITCH_SECURITY_SERVICE_TOKEN`), `follow_redirects=False`, and bounded response sizes.
 
 `FixturePatchTestRunner` (`remediation/adapters/fixture_runner.py`) provides explicit offline simulation across 15 scenarios.
 

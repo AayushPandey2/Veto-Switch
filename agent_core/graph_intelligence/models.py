@@ -12,15 +12,15 @@ from shared.schemas import (
     DeploymentEvidence,
     FeatureState,
     Finding,
-    KillswitchModel,
     MappingResult,
     RouteFlagRegistry,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 
-class GraphValidationReport(KillswitchModel):
+class GraphValidationReport(VetoSwitchModel):
     """Outcome of validating a ``DependencyGraph`` against integrity and context rules."""
 
     valid: StrictBool
@@ -32,7 +32,7 @@ class GraphValidationReport(KillswitchModel):
     reason_codes: list[ContainmentReasonCode] = Field(default_factory=list)
 
 
-class BlastRadiusContext(KillswitchModel):
+class BlastRadiusContext(VetoSwitchModel):
     """Typed context carrying all inputs for deterministic blast-radius analysis."""
 
     finding: Finding
@@ -48,7 +48,7 @@ class BlastRadiusContext(KillswitchModel):
     evaluation_timestamp: UtcDatetime = Field(default_factory=utc_now)
 
 
-class BlastRadiusResult(KillswitchModel):
+class BlastRadiusResult(VetoSwitchModel):
     """Structured deterministic blast-radius analysis distinguishing exposure vs disruption."""
 
     graph_valid: StrictBool
@@ -79,7 +79,7 @@ class BlastRadiusResult(KillswitchModel):
     provenance: list[EvidenceProvenance] = Field(default_factory=list)
 
 
-class CounterfactualOutcome(KillswitchModel):
+class CounterfactualOutcome(VetoSwitchModel):
     """Non-mutating hypothetical evaluation of a candidate containment action."""
 
     strategy_id: str = Field(min_length=1)

@@ -1,10 +1,10 @@
 """Typed configuration management separating AI-readable settings from platform secrets.
 
 Security boundary:
-    - ``AIServiceSettings`` (prefix ``KILLSWITCH_``) exposes ONLY non-privileged
+    - ``AIServiceSettings`` (prefix ``VETOSWITCH_``) exposes ONLY non-privileged
       settings and read-only service endpoints needed by ``agent_core`` and
       ``remediation``.
-    - ``PlatformPrivilegedSettings`` (prefix ``KILLSWITCH_PLATFORM_``) holds
+    - ``PlatformPrivilegedSettings`` (prefix ``VETOSWITCH_PLATFORM_``) holds
       database URLs, Flagsmith management tokens, and approval signing secrets.
       AI modules must NEVER import or access ``PlatformPrivilegedSettings``.
     - Shared modules and unit tests import cleanly with zero live credentials.
@@ -45,9 +45,10 @@ class AIServiceSettings(BaseSettings):
     """Non-privileged configuration safe for AI orchestration and remediation modules."""
 
     model_config = SettingsConfigDict(
-        env_prefix="KILLSWITCH_",
+        env_prefix="VETOSWITCH_",
         env_file=".env",
         env_file_encoding="utf-8",
+        env_ignore_empty=True,
         extra="ignore",
         case_sensitive=False,
     )
@@ -131,14 +132,15 @@ class PlatformPrivilegedSettings(BaseSettings):
     """Privileged platform-only configuration (never exposed to AI modules)."""
 
     model_config = SettingsConfigDict(
-        env_prefix="KILLSWITCH_PLATFORM_",
+        env_prefix="VETOSWITCH_PLATFORM_",
         env_file=".env",
         env_file_encoding="utf-8",
+        env_ignore_empty=True,
         extra="ignore",
         case_sensitive=False,
     )
 
-    database_url: str = Field(default="sqlite:///./killswitch_local.db")
+    database_url: str = Field(default="sqlite:///./vetoswitch_local.db")
     flagsmith_environment_key: SecretStr | None = Field(default=None)
     flagsmith_management_token: SecretStr | None = Field(default=None)
     approval_signing_secret: SecretStr | None = Field(default=None)

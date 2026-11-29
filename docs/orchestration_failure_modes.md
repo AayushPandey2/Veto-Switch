@@ -1,4 +1,4 @@
-# Killswitch X — Orchestration Failure Modes & Retry Classification
+# vetoSwitch — Orchestration Failure Modes & Retry Classification
 
 ## 1. Explicit Failure States & Reason Codes
 

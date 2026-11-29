@@ -1,4 +1,4 @@
-name: Killswitch X Foundation CI
+name: vetoSwitch Foundation CI
 
 on:
   push:

@@ -170,12 +170,12 @@ async def test_verify_patch_returns_canonical_after_patch_verification_result() 
 @pytest.mark.asyncio
 async def test_security_service_http_adapter_with_mock_transport() -> None:
     ctx = _base_context()
-    secret_token = "ksx-super-secret-token-value"
+    secret_token = "vetoswitch-super-secret-token-value"
     seen_headers: list[str | None] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/patches":
-            seen_headers.append(request.headers.get("X-KSX-Token"))
+            seen_headers.append(request.headers.get("X-VetoSwitch-Token"))
             body = json.loads(request.content.decode("utf-8"))
             return httpx.Response(
                 200,
@@ -188,7 +188,7 @@ async def test_security_service_http_adapter_with_mock_transport() -> None:
                 },
             )
         if request.url.path == "/patch-tests":
-            seen_headers.append(request.headers.get("X-KSX-Token"))
+            seen_headers.append(request.headers.get("X-VetoSwitch-Token"))
             body = json.loads(request.content.decode("utf-8"))
             patched_rev = "rev_patched_123"
             return httpx.Response(

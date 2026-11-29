@@ -19,10 +19,10 @@
     {"title": "Team offsite agenda", "owner": "demo-user-08"}
   ],
   "private_documents": [
-    {"title": "KSX-CANARY-PRIVATE-{nonce}-A", "owner": "demo-admin"},
-    {"title": "KSX-CANARY-PRIVATE-{nonce}-B", "owner": "demo-admin"}
+    {"title": "VETOSWITCH-CANARY-PRIVATE-{nonce}-A", "owner": "demo-admin"},
+    {"title": "VETOSWITCH-CANARY-PRIVATE-{nonce}-B", "owner": "demo-admin"}
   ],
-  "canary_prefix": "KSX-CANARY-PRIVATE-",
+  "canary_prefix": "VETOSWITCH-CANARY-PRIVATE-",
   "functional_search": {
     "query": "widget",
     "expected_titles": [
@@ -39,9 +39,9 @@
   "functional_file": {"name": "readme.txt", "expected_substring": "Welcome to the demo document store"},
   "sentinel": {
     "_comment": "Harmless file placed one level ABOVE the document root. Reading it proves the root boundary was crossed.",
-    "filename": "ksx_sentinel.txt",
-    "content_template": "KSX-SENTINEL-OUTSIDE-ROOT-{nonce}",
-    "prefix": "KSX-SENTINEL-OUTSIDE-ROOT-"
+    "filename": "vetoswitch_sentinel.txt",
+    "content_template": "VETOSWITCH-SENTINEL-OUTSIDE-ROOT-{nonce}",
+    "prefix": "VETOSWITCH-SENTINEL-OUTSIDE-ROOT-"
   },
   "catalog": [
     {"sku": "W-100", "name": "Blue widget"},

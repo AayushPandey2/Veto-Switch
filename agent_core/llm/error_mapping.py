@@ -7,7 +7,7 @@ from typing import Any
 
 import httpx
 from shared.enums import AIProviderErrorCategory
-from shared.exceptions import KillswitchError, LLMProviderError, LLMResponseValidationError
+from shared.exceptions import LLMProviderError, LLMResponseValidationError, VetoSwitchError
 from shared.logging_config import redact_text
 
 RETRYABLE_ERROR_CATEGORIES: frozenset[AIProviderErrorCategory] = frozenset(
@@ -152,7 +152,7 @@ def normalize_provider_error(
             provider=provider,
             status_code=400,
         )
-    if isinstance(exc, KillswitchError):
+    if isinstance(exc, VetoSwitchError):
         return NormalizedLLMError(
             redact_text(exc.message),
             category=(

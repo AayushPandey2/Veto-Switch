@@ -9,13 +9,13 @@ from shared.enums import ContainmentReasonCode
 from shared.schemas import (
     ContainmentOption,
     ContainmentProposal,
-    KillswitchModel,
+    VetoSwitchModel,
 )
 
 from agent_core.graph_intelligence.models import BlastRadiusResult, CounterfactualOutcome
 
 
-class ScoreBreakdown(KillswitchModel):
+class ScoreBreakdown(VetoSwitchModel):
     """Reproducible deterministic multi-criteria policy score derivation."""
 
     policy_version: str = Field(min_length=1)
@@ -26,7 +26,7 @@ class ScoreBreakdown(KillswitchModel):
     relative_policy_score: float = Field(ge=0.0, le=1.0)
 
 
-class EvaluatedStrategy(KillswitchModel):
+class EvaluatedStrategy(VetoSwitchModel):
     """Single containment candidate with feasibility, counterfactual, and score."""
 
     strategy_id: str = Field(min_length=1)
@@ -43,7 +43,7 @@ class EvaluatedStrategy(KillswitchModel):
     ] = "infeasible"
 
 
-class SensitivityResult(KillswitchModel):
+class SensitivityResult(VetoSwitchModel):
     """Lightweight deterministic sensitivity check across policy weight profiles."""
 
     stable: StrictBool
@@ -52,7 +52,7 @@ class SensitivityResult(KillswitchModel):
     notes: list[str] = Field(default_factory=list)
 
 
-class ContainmentAnalysisResult(KillswitchModel):
+class ContainmentAnalysisResult(VetoSwitchModel):
     """Complete explainable containment analysis and optional approval-ready proposal."""
 
     incident_id: str = Field(min_length=1)

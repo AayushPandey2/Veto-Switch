@@ -1,4 +1,4 @@
-# Killswitch X — Evidence Grounding & Uncertainty Model
+# vetoSwitch — Evidence Grounding & Uncertainty Model
 
 ## 1. Claim Classification & Grounding Checks
 Claims in `InvestigationSummary` separate:

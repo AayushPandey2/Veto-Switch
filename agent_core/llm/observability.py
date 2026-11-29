@@ -9,12 +9,12 @@ from typing import Any, Literal
 from pydantic import Field, StrictBool, StrictInt
 from shared.enums import AITaskType
 from shared.logging_config import get_logger, log_structured, redact_mapping
-from shared.schemas import KillswitchModel, UtcDatetime
+from shared.schemas import UtcDatetime, VetoSwitchModel
 
-_LOGGER = get_logger("killswitch.ai.observability")
+_LOGGER = get_logger("vetoswitch.ai.observability")
 
 
-class ModelPricingConfig(KillswitchModel):
+class ModelPricingConfig(VetoSwitchModel):
     """Explicitly configured per-1K-token pricing (never invented by default)."""
 
     provider: str = Field(min_length=1)
@@ -23,7 +23,7 @@ class ModelPricingConfig(KillswitchModel):
     output_usd_per_1k: float = Field(ge=0.0)
 
 
-class AIExecutionRecord(KillswitchModel):
+class AIExecutionRecord(VetoSwitchModel):
     """Sanitized telemetry metadata captured per AI model or fallback execution."""
 
     request_id: str = Field(min_length=4, max_length=128)

@@ -1,4 +1,4 @@
-# Killswitch X — Development Guide
+# vetoSwitch — Development Guide
 
 ## 1. Local Environment Setup
 
@@ -42,14 +42,14 @@ cp .env.example .env
 3. Add unit tests verifying serialized string values and rejection of invalid values.
 
 ### Adding a New Shared Schema
-1. Subclass `KillswitchModel` in `shared/schemas.py` (inherits `extra="forbid"`, whitespace stripping, assignment validation).
+1. Subclass `VetoSwitchModel` in `shared/schemas.py` (inherits `extra="forbid"`, whitespace stripping, assignment validation).
 2. Use `IdentifierStr`, `UtcDatetime`, `StrictBool`, `StrictInt`, and explicit `Field(description=...)` documenting numeric units.
 3. Add `@model_validator(mode="after")` for fail-closed invariants.
 4. Export in `shared/__init__.py` and document in `docs/data_contracts.md`.
 
 ### Adding a New Event Type
 1. Add the enum member to `EventType` in `shared/enums.py`.
-2. If security-sensitive, create a typed payload subclass of `KillswitchModel` in `shared/schemas.py` and register it in `_EVENT_PAYLOAD_MODELS`.
+2. If security-sensitive, create a typed payload subclass of `VetoSwitchModel` in `shared/schemas.py` and register it in `_EVENT_PAYLOAD_MODELS`.
 3. Add a timeline test in `tests/unit/test_schemas_core.py`.
 
 ### Adding a Fixture

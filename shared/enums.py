@@ -1,4 +1,4 @@
-"""Centralized, strongly-typed enumerations for Killswitch X.
+"""Centralized, strongly-typed enumerations for vetoSwitch.
 
 All domain statuses, categories, lifecycle states, provenance labels, and event types
 are defined here as ``StrEnum`` values so arbitrary raw strings are never scattered
@@ -11,7 +11,7 @@ from enum import StrEnum
 
 
 class VulnerabilityCategory(StrEnum):
-    """Normalized security vulnerability categories supported by Killswitch X."""
+    """Normalized security vulnerability categories supported by vetoSwitch."""
 
     SQL_INJECTION = "sql_injection"
     PATH_TRAVERSAL = "path_traversal"
@@ -41,7 +41,7 @@ class FindingStatus(StrEnum):
 
 
 class IncidentState(StrEnum):
-    """Deterministic lifecycle states for a Killswitch X security incident.
+    """Deterministic lifecycle states for a vetoSwitch security incident.
 
     State transition rules are deferred to Phase 02 (`agent_core/orchestrator.py`).
     """

@@ -117,7 +117,7 @@ class GeminiLLMProvider(GatewayLLMProvider):
         normalized_model = model_name.strip()
         if not normalized_model or normalized_model.lower() == "unconfigured":
             raise NormalizedLLMError(
-                "Gemini model name is unconfigured; set KILLSWITCH_LLM_MODEL explicitly.",
+                "Gemini model name is unconfigured; set VETOSWITCH_LLM_MODEL explicitly.",
                 category=AIProviderErrorCategory.INVALID_MODEL_CONFIGURATION,
                 provider=self.provider_name,
             )

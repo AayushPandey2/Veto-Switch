@@ -1,4 +1,4 @@
-"""Offline development and contract-testing fixture library for Killswitch X."""
+"""Offline development and contract-testing fixture library for vetoSwitch."""
 
 from __future__ import annotations
 

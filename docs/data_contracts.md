@@ -1,4 +1,4 @@
-# Killswitch X — Shared Data Contracts
+# vetoSwitch — Shared Data Contracts
 
 All shared models live in [`shared/schemas.py`](../shared/schemas.py), backed by [`shared/enums.py`](../shared/enums.py) and [`shared/validation.py`](../shared/validation.py).
 

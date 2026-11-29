@@ -1,7 +1,7 @@
-# Killswitch X — AI Security Model & Threat Boundaries
+# vetoSwitch — AI Security Model & Threat Boundaries
 
 ## 1. Threat Model & Trust Boundaries
-Untrusted content processed by the Investigator includes source-code comments, scanner descriptions, application logs, dependency advisories, artifact text, and tool outputs. Killswitch X assumes adversarial prompt injections WILL appear in untrusted inputs and treats prompt instructions as defense-in-depth rather than an authorization mechanism.
+Untrusted content processed by the Investigator includes source-code comments, scanner descriptions, application logs, dependency advisories, artifact text, and tool outputs. vetoSwitch assumes adversarial prompt injections WILL appear in untrusted inputs and treats prompt instructions as defense-in-depth rather than an authorization mechanism.
 
 ## 2. Implemented Protections
 - **Credential & Privilege Isolation**: `AIServiceSettings` (`shared/config.py`) excludes all `PlatformPrivilegedSettings` fields (DB URLs, Flagsmith management tokens, approval signing secrets). `GatewayLLMRequest` rejects secret keys and Bearer/API-key patterns. Observability logs exclude raw prompts and source code by default.

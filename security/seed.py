@@ -33,8 +33,8 @@ class FixtureEnv:
     sentinel_token: str
 
     def env(self) -> dict[str, str]:
-        return {"KSX_DB": str(self.db_path), "KSX_DOC_ROOT": str(self.doc_root),
-                "KSX_FLAGS_FILE": str(self.flags_file)}
+        return {"VETOSWITCH_DB": str(self.db_path), "VETOSWITCH_DOC_ROOT": str(self.doc_root),
+                "VETOSWITCH_FLAGS_FILE": str(self.flags_file)}
 
     def set_flags(self, **flags: bool) -> None:
         current = json.loads(self.flags_file.read_text(encoding="utf-8"))
@@ -69,7 +69,7 @@ def build(base_dir: str | Path, *, nonce: str | None = None, flags: dict | None 
     conn.commit()
     conn.close()
 
-    # <base>/ksx_sentinel.txt sits one level above the document root <base>/docs.
+    # <base>/vetoswitch_sentinel.txt sits one level above the document root <base>/docs.
     doc_root = base / "docs"
     doc_root.mkdir(exist_ok=True)
     for name, content in spec["public_files"].items():

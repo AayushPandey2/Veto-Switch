@@ -156,7 +156,7 @@ def test_vulnerable_demo_requires_both_demo_gates(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("KILLSWITCH_FLAG_SEARCH_V1", "true")
+    monkeypatch.setenv("VETOSWITCH_FLAG_SEARCH_V1", "true")
 
     app = create_app(
         _settings(
@@ -175,7 +175,7 @@ def test_search_uses_safe_fallback_when_vulnerable_flag_is_off(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("KILLSWITCH_FLAG_SEARCH_V1", "false")
+    monkeypatch.setenv("VETOSWITCH_FLAG_SEARCH_V1", "false")
     app = create_app(
         _settings(
             tmp_path / "demo.sqlite3",
@@ -199,7 +199,7 @@ def test_enabled_demo_exposes_injection_only_in_synthetic_database(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("KILLSWITCH_FLAG_SEARCH_V1", "true")
+    monkeypatch.setenv("VETOSWITCH_FLAG_SEARCH_V1", "true")
     app = create_app(
         _settings(
             tmp_path / "demo.sqlite3",
@@ -224,8 +224,8 @@ def test_enabled_search_v2_takes_precedence_over_search_v1(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("KILLSWITCH_FLAG_SEARCH_V1", "true")
-    monkeypatch.setenv("KILLSWITCH_FLAG_SEARCH_V2", "true")
+    monkeypatch.setenv("VETOSWITCH_FLAG_SEARCH_V1", "true")
+    monkeypatch.setenv("VETOSWITCH_FLAG_SEARCH_V2", "true")
     app = create_app(
         _settings(
             tmp_path / "demo.sqlite3",
@@ -248,7 +248,7 @@ def test_identity_override_selects_only_the_named_synthetic_user(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("KILLSWITCH_FLAG_SEARCH_V1", "true")
+    monkeypatch.setenv("VETOSWITCH_FLAG_SEARCH_V1", "true")
     settings = _settings(
         tmp_path / "demo.sqlite3",
         demo_mode=True,

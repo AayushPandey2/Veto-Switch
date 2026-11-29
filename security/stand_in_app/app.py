@@ -22,13 +22,13 @@ from flask import Flask, g, jsonify, request
 
 HERE = Path(__file__).resolve().parent
 _DEFAULT_DB = "/tmp/stand_in_demo.sqlite3" if os.environ.get("VERCEL") else str(HERE / "demo.sqlite3")
-DB_PATH = os.environ.get("KSX_DB", _DEFAULT_DB)
-DOC_ROOT = os.environ.get("KSX_DOC_ROOT", str(HERE / "docs"))
-FLAGS_FILE = os.environ.get("KSX_FLAGS_FILE", str(HERE / "flags.json"))
-FLAG_CACHE_SECONDS = float(os.environ.get("KSX_FLAG_CACHE_SECONDS", "0"))
+DB_PATH = os.environ.get("VETOSWITCH_DB", _DEFAULT_DB)
+DOC_ROOT = os.environ.get("VETOSWITCH_DOC_ROOT", str(HERE / "docs"))
+FLAGS_FILE = os.environ.get("VETOSWITCH_FLAGS_FILE", str(HERE / "flags.json"))
+FLAG_CACHE_SECONDS = float(os.environ.get("VETOSWITCH_FLAG_CACHE_SECONDS", "0"))
 # Simulated misconfiguration used only by a negative test: the legacy alias
 # skips the flag check. Off unless explicitly set.
-BUG_ALIAS_BYPASS = os.environ.get("KSX_BUG_ALIAS_BYPASS") == "1"
+BUG_ALIAS_BYPASS = os.environ.get("VETOSWITCH_BUG_ALIAS_BYPASS") == "1"
 
 DEFAULT_FLAGS = {"search_v1": True, "search_v2": False, "files_v1": True}
 
@@ -86,8 +86,8 @@ def _close_db(_exc):
 @app.after_request
 def _log_and_tag(resp):
     variant = getattr(g, "variant", "none")
-    resp.headers["X-KSX-Variant"] = variant
-    resp.headers["X-KSX-Revision"] = REVISION
+    resp.headers["X-VetoSwitch-Variant"] = variant
+    resp.headers["X-VetoSwitch-Revision"] = REVISION
     # Route, variant and status only: no query strings or bodies.
     log.info("route=%s variant=%s status=%s", request.path, variant, resp.status_code)
     return resp
@@ -183,5 +183,5 @@ def files():
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
-    app.run(host=os.environ.get("KSX_HOST", "127.0.0.1"), port=int(os.environ.get("KSX_PORT", "5001")),
+    app.run(host=os.environ.get("VETOSWITCH_HOST", "127.0.0.1"), port=int(os.environ.get("VETOSWITCH_PORT", "5001")),
             debug=False, use_reloader=False)

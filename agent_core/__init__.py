@@ -1,4 +1,4 @@
-"""Killswitch X — Agent Core package (Phase 02 Orchestration & State Machine).
+"""vetoSwitch — Agent Core package (Phase 02 Orchestration & State Machine).
 
 Owned by AI/ML Engineer 1 (Agent Intelligence and Orchestration).
 

@@ -86,7 +86,7 @@ def test_unknown_test_id_not_run(store, patches):
 
 
 def test_no_sandbox_available_is_infrastructure_error(monkeypatch, store, patches):
-    monkeypatch.delenv("KSX_ALLOW_LOCAL_SANDBOX", raising=False)
+    monkeypatch.delenv("VETOSWITCH_ALLOW_LOCAL_SANDBOX", raising=False)
     monkeypatch.setattr(sandbox, "docker_available", lambda: False)
     rev = _submit(patches, "sqli_fix.diff", "p-nosbx")
     rep = sandbox.run_patch_tests_sync("p-nosbx", rev, SQLI_TESTS, store=store, patches=patches)

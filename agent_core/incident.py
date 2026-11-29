@@ -13,12 +13,12 @@ from typing import Any
 from pydantic import ConfigDict, Field, StrictBool, StrictInt
 from shared.enums import EvidenceProvenance, IncidentState
 from shared.identifiers import utc_now
-from shared.schemas import IdentifierStr, IncidentRecord, KillswitchModel, UtcDatetime
+from shared.schemas import IdentifierStr, IncidentRecord, UtcDatetime, VetoSwitchModel
 
 from agent_core.context import RolloutStageRecord
 
 
-class IncidentAggregate(KillswitchModel):
+class IncidentAggregate(VetoSwitchModel):
     """Authoritative in-domain aggregate representing an incident's lifecycle state."""
 
     model_config = ConfigDict(

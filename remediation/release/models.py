@@ -13,12 +13,12 @@ from shared.identifiers import utc_now
 from shared.schemas import (
     DeploymentEvidence,
     FeatureState,
-    KillswitchModel,
     MetricSnapshot,
     PatchTestResult,
     RolloutDecision,
     RolloutPlan,
     VerificationResult,
+    VetoSwitchModel,
 )
 from shared.serialization import sha256_canonical
 from shared.validation import validate_sha256_hex
@@ -51,7 +51,7 @@ class StageLifecycleState(StrEnum):
     ROLLBACK_RECOMMENDED = "rollback_recommended"
 
 
-class RecoveryEligibilityContext(KillswitchModel):
+class RecoveryEligibilityContext(VetoSwitchModel):
     """Trusted context for validating Phase 09 recovery eligibility."""
 
     incident_id: str = Field(min_length=1)
@@ -82,7 +82,7 @@ class RecoveryEligibilityContext(KillswitchModel):
     fixture_mode: StrictBool = False
 
 
-class EligibilityGateResult(KillswitchModel):
+class EligibilityGateResult(VetoSwitchModel):
     """Outcome of the 15-point deterministic recovery eligibility gate."""
 
     eligible: StrictBool
@@ -93,7 +93,7 @@ class EligibilityGateResult(KillswitchModel):
     deployment_chain_verified: StrictBool = False
 
 
-class CohortAssignment(KillswitchModel):
+class CohortAssignment(VetoSwitchModel):
     """Deterministic cohort bucket assignment for an identity."""
 
     cohort_namespace: str = Field(min_length=1)
@@ -104,7 +104,7 @@ class CohortAssignment(KillswitchModel):
     reason: str = Field(min_length=1)
 
 
-class StageActionProposal(KillswitchModel):
+class StageActionProposal(VetoSwitchModel):
     """Immutable, canonically hashed proposal for a single rollout stage change."""
 
     proposal_id: str = Field(min_length=1)
@@ -173,7 +173,7 @@ class StageActionProposal(KillswitchModel):
         return self
 
 
-class FinalRecoveryAssessment(KillswitchModel):
+class FinalRecoveryAssessment(VetoSwitchModel):
     """Final 100% stage assessment distinguishing completion from advancement."""
 
     incident_id: str = Field(min_length=1)
@@ -187,7 +187,7 @@ class FinalRecoveryAssessment(KillswitchModel):
     reason: str = Field(min_length=1)
 
 
-class RollbackHandoffContext(KillswitchModel):
+class RollbackHandoffContext(VetoSwitchModel):
     """Typed Phase 09 -> Phase 10 rollback recommendation handoff."""
 
     incident_id: str = Field(min_length=1)
@@ -210,7 +210,7 @@ class RollbackHandoffContext(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class RolloutEvaluationBundle(KillswitchModel):
+class RolloutEvaluationBundle(VetoSwitchModel):
     """Complete deterministic output from evaluating a rollout stage."""
 
     plan: RolloutPlan

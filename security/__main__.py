@@ -23,7 +23,7 @@ from security import cve_matcher, sandbox, scanner, seed
 from security.evidence import ArtifactStore
 from security.exploit_verifier import run_phase
 
-DEFAULT_FIXTURE_DIR = Path(".ksx-fixture")
+DEFAULT_FIXTURE_DIR = Path(".vetoswitch-fixture")
 
 
 def _print(obj) -> None:
@@ -32,7 +32,7 @@ def _print(obj) -> None:
 
 def cmd_serve_target(a) -> int:
     fx = seed.build(a.dir, nonce=a.nonce)
-    env = {**os.environ, **fx.env(), "KSX_PORT": str(a.port), "KSX_HOST": "127.0.0.1"}
+    env = {**os.environ, **fx.env(), "VETOSWITCH_PORT": str(a.port), "VETOSWITCH_HOST": "127.0.0.1"}
     print(f"stand-in target on http://127.0.0.1:{a.port}  (fixture dir {fx.base_dir}, nonce {fx.nonce})")
     print("DEMO / SYNTHETIC DATA. Deliberately vulnerable: keep it on 127.0.0.1.")
     return subprocess.call([sys.executable, str(sandbox.SOURCES["stand_in"]["source_dir"] / "app.py")], env=env)

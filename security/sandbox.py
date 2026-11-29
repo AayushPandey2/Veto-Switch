@@ -6,7 +6,7 @@ Two launch modes:
            port published on 127.0.0.1 only. No Docker socket is mounted.
   local  : dev fallback for machines without Docker. Runs the target as a host
            subprocess bound to 127.0.0.1 with a scrubbed environment. This is
-           NOT isolation, so it is refused unless KSX_ALLOW_LOCAL_SANDBOX=1.
+           NOT isolation, so it is refused unless VETOSWITCH_ALLOW_LOCAL_SANDBOX=1.
 
 Patched code is staged in an ephemeral directory; the original source is never
 modified. Results are trusted only when the revision the caller requested, the
@@ -41,9 +41,9 @@ HERE = Path(__file__).resolve().parent
 # Source trees the sandbox may launch, and the only files a patch may touch.
 SOURCES = {
     "stand_in": {"source_dir": HERE / "stand_in_app", "allowed_files": {"app.py"}, "entry": "app.py",
-                 "container_port": 5001, "image": "ksx-sandbox:latest", "dockerfile_dir": HERE / "stand_in_app"},
+                 "container_port": 5001, "image": "vetoswitch-sandbox:latest", "dockerfile_dir": HERE / "stand_in_app"},
 }
-DEFAULT_SOURCE = os.environ.get("KSX_PATCH_SOURCE", "stand_in")
+DEFAULT_SOURCE = os.environ.get("VETOSWITCH_PATCH_SOURCE", "stand_in")
 SANDBOX_TIMEOUT_S = 90
 HEALTH_TIMEOUT_S = 25
 
@@ -69,7 +69,7 @@ def docker_available() -> bool:
 
 
 def local_allowed() -> bool:
-    return os.environ.get("KSX_ALLOW_LOCAL_SANDBOX") == "1"
+    return os.environ.get("VETOSWITCH_ALLOW_LOCAL_SANDBOX") == "1"
 
 
 def choose_mode(mode: str = "auto") -> str:
@@ -79,7 +79,7 @@ def choose_mode(mode: str = "auto") -> str:
         return "local"
     if mode == "docker":
         raise SandboxUnavailable("Docker is not available")
-    raise SandboxUnavailable("no sandbox available: start Docker, or set KSX_ALLOW_LOCAL_SANDBOX=1 on a dev "
+    raise SandboxUnavailable("no sandbox available: start Docker, or set VETOSWITCH_ALLOW_LOCAL_SANDBOX=1 on a dev "
                              "machine to accept running the target as an unisolated local subprocess")
 
 
@@ -130,7 +130,7 @@ def launch(code_dir: Path, fixture: seed.FixtureEnv, *, mode: str = "auto", sour
 def _launch_local(code_dir: Path, fixture: seed.FixtureEnv, target_id: str, logs: dict, extra_env: dict):
     port = _free_port()
     keep = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "TEMP", "TMP", "PYTHONPATH") if k in os.environ}
-    env = {**keep, **fixture.env(), **extra_env, "KSX_HOST": "127.0.0.1", "KSX_PORT": str(port),
+    env = {**keep, **fixture.env(), **extra_env, "VETOSWITCH_HOST": "127.0.0.1", "VETOSWITCH_PORT": str(port),
            "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1"}
     out = tempfile.TemporaryFile()
     proc = subprocess.Popen([sys.executable, str(code_dir / "app.py")], cwd=str(code_dir), env=env,
@@ -165,9 +165,9 @@ def ensure_image(src: dict) -> None:
 def _launch_docker(code_dir: Path, fixture: seed.FixtureEnv, target_id: str, logs: dict, src: dict, extra_env: dict):
     ensure_image(src)
     env_args = []
-    for k, v in {"KSX_DB": "/fixture/demo.sqlite3", "KSX_DOC_ROOT": "/fixture/docs",
-                 "KSX_FLAGS_FILE": "/fixture/flags.json", "KSX_HOST": "0.0.0.0",
-                 "KSX_PORT": str(src["container_port"]), **extra_env}.items():
+    for k, v in {"VETOSWITCH_DB": "/fixture/demo.sqlite3", "VETOSWITCH_DOC_ROOT": "/fixture/docs",
+                 "VETOSWITCH_FLAGS_FILE": "/fixture/flags.json", "VETOSWITCH_HOST": "0.0.0.0",
+                 "VETOSWITCH_PORT": str(src["container_port"]), **extra_env}.items():
         env_args += ["-e", f"{k}={v}"]
     run = subprocess.run(
         ["docker", "run", "-d", "--rm", *DOCKER_LIMITS, "-p", f"127.0.0.1::{src['container_port']}",
@@ -285,7 +285,7 @@ def run_patch_tests_sync(patch_id: str, revision: str, test_ids: list[str], *, m
             "results would be untrusted so nothing ran")
         return _store_report(store, report)
 
-    with tempfile.TemporaryDirectory(prefix="ksx-patch-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="vetoswitch-patch-") as tmp:
         tmp = Path(tmp)
         code = stage_tree(src["source_dir"], tmp / "code")
         try:

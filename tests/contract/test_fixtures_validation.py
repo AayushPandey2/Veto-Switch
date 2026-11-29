@@ -10,7 +10,7 @@ from shared.exceptions import (
     ContractValidationError,
     ExpiredApprovalError,
     InvalidApprovalError,
-    KillswitchError,
+    VetoSwitchError,
 )
 from shared.fixtures.loader import load_fixture_file
 from shared.schemas import (
@@ -131,7 +131,7 @@ def test_verification_patch_recovery_and_evidence_fixtures() -> None:
             assert res.has_revision_mismatch is True
             assert res.is_trusted_pass is False
 
-    with pytest.raises((ValidationError, KillswitchError)):
+    with pytest.raises((ValidationError, VetoSwitchError)):
         PatchProposal.model_validate(patches["invalid"]["path_outside_allowlist"])
     with pytest.raises(ValidationError):
         PatchTestResult.model_validate(
@@ -161,7 +161,7 @@ def test_verification_patch_recovery_and_evidence_fixtures() -> None:
     EvidenceReport.model_validate(evidence["valid"]["incomplete_timeline_report"])
     ArtifactReference.model_validate(evidence["valid"]["redacted_artifact_metadata"])
 
-    with pytest.raises((ValidationError, KillswitchError)):
+    with pytest.raises((ValidationError, VetoSwitchError)):
         ArtifactReference.model_validate(evidence["invalid"]["invalid_artifact_hash"])
     with pytest.raises(ValidationError):
         EvidenceReport.model_validate(

@@ -299,14 +299,14 @@ def create_app(
     database_path = database_path or settings.database_path
     initialize_platform_database(database_path)
 
-    demo_app_url = os.getenv("KILLSWITCH_DEMO_APP_URL", demo_app_url)
+    demo_app_url = os.getenv("VETOSWITCH_DEMO_APP_URL", demo_app_url)
     parsed_url = urlparse(demo_app_url)
     if os.getenv("VERCEL"):
         if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
             raise ValueError("The demo app URL must be a valid HTTP(S) URL.")
     else:
         allowed_hosts = set(LOOPBACK_HOSTS)
-        if os.getenv("KILLSWITCH_CONTAINERIZED") == "true":
+        if os.getenv("VETOSWITCH_CONTAINERIZED") == "true":
             allowed_hosts.add("demo-app")
         if parsed_url.scheme != "http" or parsed_url.hostname not in allowed_hosts:
             raise ValueError("The demo app URL must use HTTP on the local machine.")
@@ -314,11 +314,11 @@ def create_app(
     expected_passphrase = (
         operator_passphrase
         if operator_passphrase is not None
-        else os.getenv("KILLSWITCH_OPERATOR_PASSPHRASE", "")
+        else os.getenv("VETOSWITCH_OPERATOR_PASSPHRASE", "")
     )
 
     app = FastAPI(
-        title="Standalone Platform Demo API",
+        title="vetoSwitch Platform API",
         version="0.1.0",
         description="Loopback incident, approval and feature-flag demonstration.",
     )

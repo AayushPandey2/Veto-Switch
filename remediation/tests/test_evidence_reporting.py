@@ -180,7 +180,7 @@ async def test_orchestrator_execute_evidence_reporting_non_mutating() -> None:
         EvidenceCompleteness.PARTIAL,
         EvidenceCompleteness.COMPLETE,
     )
-    assert "Killswitch X" in md
+    assert "vetoSwitch" in md
     assert js["incident_id"] == inc_id
 
 
@@ -192,7 +192,7 @@ def test_evidence_demos_evaluator_and_traceability_matrix() -> None:
     assert demos["demo_h_i_reproducibility_and_tampering"]["tampered_bundle_detected"] is True
 
     md, js = generate_report(_sample_events("inc_rm"), {"fixture_mode": True})
-    assert "Killswitch X" in md and js["incident_id"] == "inc_rm"
+    assert "vetoSwitch" in md and js["incident_id"] == "inc_rm"
 
     matrix = build_phase12_traceability_matrix()
     assert any(r["phase"] == "06" and r["status"] == "not_implemented" for r in matrix)

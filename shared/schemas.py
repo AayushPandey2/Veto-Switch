@@ -1,4 +1,4 @@
-"""Shared Pydantic data contracts for Killswitch X.
+"""Shared Pydantic data contracts for vetoSwitch.
 
 All models enforce strict validation (``extra="forbid"``), explicit UTC timestamps,
 collision-resistant identifiers, and fail-closed invariants so missing or unverified
@@ -74,7 +74,7 @@ from shared.enums import (
     VulnerabilityCategory,
     VulnerabilitySeverity,
 )
-from shared.exceptions import KillswitchError
+from shared.exceptions import VetoSwitchError
 from shared.identifiers import utc_now
 from shared.serialization import (
     compute_proposal_hash,
@@ -107,8 +107,8 @@ UtcDatetime = Annotated[datetime, AfterValidator(_validate_utc_ts)]
 IdentifierStr = Annotated[str, AfterValidator(_validate_id_field)]
 
 
-class KillswitchModel(BaseModel):
-    """Base Pydantic model for all Killswitch X shared data contracts."""
+class VetoSwitchModel(BaseModel):
+    """Base Pydantic model for all vetoSwitch shared data contracts."""
 
     model_config = ConfigDict(
         extra="forbid",
@@ -119,7 +119,7 @@ class KillswitchModel(BaseModel):
     )
 
 
-class ModelMetadata(KillswitchModel):
+class ModelMetadata(VetoSwitchModel):
     """Non-authoritative LLM invocation metadata attached to AI-assisted outputs."""
 
     provider: str = Field(min_length=1, description="Configured LLM provider identifier.")
@@ -166,7 +166,7 @@ class ModelMetadata(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.1 Finding
 # ------------------------------------------------------------------------------
-class Finding(KillswitchModel):
+class Finding(VetoSwitchModel):
     """Normalized security finding received from an authorized testing or scanning tool."""
 
     finding_id: IdentifierStr = Field(description="Unique finding identifier.")
@@ -235,7 +235,7 @@ class Finding(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.2 InvestigationSummary & Grounding Models
 # ------------------------------------------------------------------------------
-class GroundedClaim(KillswitchModel):
+class GroundedClaim(VetoSwitchModel):
     """Single factual, inferred, or assumption claim bound to explicit evidence references."""
 
     claim_id: IdentifierStr = Field(description="Stable claim identifier within investigation.")
@@ -263,7 +263,7 @@ class GroundedClaim(KillswitchModel):
         return validate_evidence_reference_ids(value)
 
 
-class PotentialImpact(KillswitchModel):
+class PotentialImpact(VetoSwitchModel):
     """Potential security implication explicitly marked as verified or unverified."""
 
     description: str = Field(min_length=1, description="Description of potential security impact.")
@@ -275,7 +275,7 @@ class PotentialImpact(KillswitchModel):
     )
 
 
-class GroundingValidationReport(KillswitchModel):
+class GroundingValidationReport(VetoSwitchModel):
     """Audit report summarizing reference grounding and deterministic contradiction checks."""
 
     total_claims: StrictInt = Field(ge=0)
@@ -293,7 +293,7 @@ class GroundingValidationReport(KillswitchModel):
     notes: list[str] = Field(default_factory=list)
 
 
-class InvestigationSummary(KillswitchModel):
+class InvestigationSummary(VetoSwitchModel):
     """Structured AI-assisted investigation distinguishing facts from inferences."""
 
     investigation_id: IdentifierStr = Field(description="Unique investigation identifier.")
@@ -404,7 +404,7 @@ class InvestigationSummary(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.3 MappingResult
 # ------------------------------------------------------------------------------
-class MappingResult(KillswitchModel):
+class MappingResult(VetoSwitchModel):
     """Result of mapping an affected route/component to feature flags."""
 
     finding_id: IdentifierStr = Field(description="Target finding identifier.")
@@ -470,7 +470,7 @@ class MappingResult(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.4 GraphNode, GraphEdge, and DependencyGraph
 # ------------------------------------------------------------------------------
-class GraphNode(KillswitchModel):
+class GraphNode(VetoSwitchModel):
     """Node in the illustrative application dependency graph."""
 
     node_id: IdentifierStr = Field(description="Stable unique node identifier.")
@@ -481,7 +481,7 @@ class GraphNode(KillswitchModel):
     )
 
 
-class GraphEdge(KillswitchModel):
+class GraphEdge(VetoSwitchModel):
     """Directed edge representing a dependency or control relationship."""
 
     source_id: IdentifierStr = Field(description="Origin node identifier.")
@@ -492,7 +492,7 @@ class GraphEdge(KillswitchModel):
     )
 
 
-class DependencyGraph(KillswitchModel):
+class DependencyGraph(VetoSwitchModel):
     """Serializable dependency graph container for blast-radius analysis and UI rendering."""
 
     graph_version: str = Field(min_length=1, description="Version of the dependency graph.")
@@ -515,7 +515,7 @@ class DependencyGraph(KillswitchModel):
     def _enforce_graph_integrity(self) -> DependencyGraph:
         try:
             validate_dependency_graph_integrity(self)
-        except KillswitchError as exc:
+        except VetoSwitchError as exc:
             raise ValueError(str(exc)) from exc
         return self
 
@@ -523,7 +523,7 @@ class DependencyGraph(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.5 ContainmentOption
 # ------------------------------------------------------------------------------
-class ContainmentOption(KillswitchModel):
+class ContainmentOption(VetoSwitchModel):
     """Candidate containment strategy evaluated before proposing an operational change."""
 
     option_id: IdentifierStr = Field(description="Unique containment option identifier.")
@@ -593,7 +593,7 @@ class ContainmentOption(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.6 ContainmentProposal
 # ------------------------------------------------------------------------------
-class ContainmentProposal(KillswitchModel):
+class ContainmentProposal(VetoSwitchModel):
     """Formal containment change proposal requiring explicit human approval."""
 
     proposal_id: IdentifierStr = Field(description="Unique containment proposal identifier.")
@@ -727,7 +727,7 @@ class ContainmentProposal(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.7 ApprovalDecision
 # ------------------------------------------------------------------------------
-class ApprovalDecision(KillswitchModel):
+class ApprovalDecision(VetoSwitchModel):
     """Human decision bound to an exact ContainmentProposal hash and identity.
 
     Security note:
@@ -775,7 +775,7 @@ class ApprovalDecision(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.8 FeatureState
 # ------------------------------------------------------------------------------
-class FeatureState(KillswitchModel):
+class FeatureState(VetoSwitchModel):
     """Read-only observation of a feature flag state in an environment.
 
     Unknown or unavailable states are represented explicitly via ``observation_status``
@@ -835,7 +835,7 @@ class FeatureState(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.9 OperationReceipt
 # ------------------------------------------------------------------------------
-class OperationReceipt(KillswitchModel):
+class OperationReceipt(VetoSwitchModel):
     """Authoritative receipt emitted by the privileged external Flagsmith executor.
 
     A model-generated proposal must never be accepted as an execution receipt.
@@ -898,7 +898,7 @@ class OperationReceipt(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.10 VerificationResult
 # ------------------------------------------------------------------------------
-class VerificationResult(KillswitchModel):
+class VerificationResult(VetoSwitchModel):
     """Security verification outcome across baseline, containment, and patch phases.
 
     Distinguishes:
@@ -1019,7 +1019,7 @@ class VerificationResult(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.11 PatchProposal
 # ------------------------------------------------------------------------------
-class PatchProposal(KillswitchModel):
+class PatchProposal(VetoSwitchModel):
     """Bounded candidate source-code remediation patch proposal."""
 
     patch_id: IdentifierStr = Field(description="Unique patch proposal identifier.")
@@ -1093,7 +1093,7 @@ class PatchProposal(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.12 IndividualTestOutcome and PatchTestResult
 # ------------------------------------------------------------------------------
-class IndividualTestOutcome(KillswitchModel):
+class IndividualTestOutcome(VetoSwitchModel):
     """Outcome of a single test suite or test case inside an isolated patch test run."""
 
     test_name: str = Field(min_length=1, description="Test case or suite name.")
@@ -1108,7 +1108,7 @@ class IndividualTestOutcome(KillswitchModel):
     message: str | None = Field(default=None, description="Sanitized failure or summary note.")
 
 
-class PatchTestResult(KillswitchModel):
+class PatchTestResult(VetoSwitchModel):
     """Isolated verification result for a candidate PatchProposal."""
 
     test_run_id: IdentifierStr = Field(description="Unique patch test-run identifier.")
@@ -1261,7 +1261,7 @@ class PatchTestResult(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.13 DeploymentEvidence
 # ------------------------------------------------------------------------------
-class DeploymentEvidence(KillswitchModel):
+class DeploymentEvidence(VetoSwitchModel):
     """Observed evidence that an implementation revision is deployed and addressable.
 
     Explicitly distinct from candidate patch testing and feature flag activation.
@@ -1320,7 +1320,7 @@ class DeploymentEvidence(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.14 RolloutStage and RolloutGuardrailConfig
 # ------------------------------------------------------------------------------
-class RolloutGuardrailConfig(KillswitchModel):
+class RolloutGuardrailConfig(VetoSwitchModel):
     """Deterministic threshold configuration for progressive release evaluation."""
 
     max_error_rate: float = Field(
@@ -1347,7 +1347,7 @@ class RolloutGuardrailConfig(KillswitchModel):
     )
 
 
-class RolloutStage(KillswitchModel):
+class RolloutStage(VetoSwitchModel):
     """Single stage in a progressive feature-flag recovery rollout."""
 
     stage_id: IdentifierStr = Field(description="Unique rollout stage identifier.")
@@ -1378,7 +1378,7 @@ class RolloutStage(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.15 RolloutPlan
 # ------------------------------------------------------------------------------
-class RolloutPlan(KillswitchModel):
+class RolloutPlan(VetoSwitchModel):
     """Ordered progressive recovery plan for re-enabling a patched feature."""
 
     plan_id: IdentifierStr = Field(description="Unique rollout plan identifier.")
@@ -1418,7 +1418,7 @@ class RolloutPlan(KillswitchModel):
     def _enforce_stage_ordering(self) -> RolloutPlan:
         try:
             validate_rollout_stages_ordering(self.stages)
-        except KillswitchError as exc:
+        except VetoSwitchError as exc:
             raise ValueError(str(exc)) from exc
         if self.current_stage_id is not None:
             valid_ids = {stage.stage_id for stage in self.stages}
@@ -1432,7 +1432,7 @@ class RolloutPlan(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.16 MetricSnapshot and LatencyStats
 # ------------------------------------------------------------------------------
-class LatencyStats(KillswitchModel):
+class LatencyStats(VetoSwitchModel):
     """Latency percentiles in milliseconds; None denotes unknown/unmeasured."""
 
     p50_ms: float | None = Field(
@@ -1454,7 +1454,7 @@ class LatencyStats(KillswitchModel):
         return self
 
 
-class MetricSnapshot(KillswitchModel):
+class MetricSnapshot(VetoSwitchModel):
     """Telemetry observation snapshot with explicit provenance and unknown!=zero semantics."""
 
     snapshot_id: IdentifierStr = Field(description="Unique metric snapshot identifier.")
@@ -1533,7 +1533,7 @@ class MetricSnapshot(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.17 RolloutDecision
 # ------------------------------------------------------------------------------
-class RolloutDecision(KillswitchModel):
+class RolloutDecision(VetoSwitchModel):
     """Deterministic rollout guardrail evaluation output."""
 
     decision_id: IdentifierStr = Field(description="Unique rollout decision identifier.")
@@ -1586,7 +1586,7 @@ class RolloutDecision(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.18 RollbackProposal & Typed Rollback Actions / VerifiedSafeState
 # ------------------------------------------------------------------------------
-class BooleanRollbackAction(KillswitchModel):
+class BooleanRollbackAction(VetoSwitchModel):
     """Typed Boolean feature-flag rollback action."""
 
     action_type: RollbackActionType = Field(default=RollbackActionType.BOOLEAN_STATE)
@@ -1608,7 +1608,7 @@ class BooleanRollbackAction(KillswitchModel):
         return self
 
 
-class TargetingRollbackAction(KillswitchModel):
+class TargetingRollbackAction(VetoSwitchModel):
     """Typed percentage / segment targeting rollback action."""
 
     action_type: RollbackActionType = Field(default=RollbackActionType.TARGETING_CONFIGURATION)
@@ -1632,7 +1632,7 @@ class TargetingRollbackAction(KillswitchModel):
 RollbackAction = BooleanRollbackAction | TargetingRollbackAction
 
 
-class VerifiedSafeState(KillswitchModel):
+class VerifiedSafeState(VetoSwitchModel):
     """Immutable, evidence-backed verified-safe checkpoint for a rollout stage."""
 
     safe_state_id: IdentifierStr = Field(description="Unique verified-safe checkpoint identifier.")
@@ -1678,7 +1678,7 @@ class VerifiedSafeState(KillswitchModel):
         return validate_evidence_reference_ids(value)
 
 
-class RollbackProposal(KillswitchModel):
+class RollbackProposal(VetoSwitchModel):
     """Human-reviewed rollback proposal when rollout guardrails fail.
 
     Never encodes a default assumption that a previously vulnerable implementation
@@ -1852,7 +1852,7 @@ class RollbackProposal(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.19 CoverageFinding
 # ------------------------------------------------------------------------------
-class CoverageFinding(KillswitchModel):
+class CoverageFinding(VetoSwitchModel):
     """Audit result describing whether a route is protected by a containment feature flag."""
 
     coverage_finding_id: IdentifierStr = Field(description="Unique coverage finding identifier.")
@@ -1889,7 +1889,7 @@ class CoverageFinding(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.20 ArtifactReference
 # ------------------------------------------------------------------------------
-class ArtifactReference(KillswitchModel):
+class ArtifactReference(VetoSwitchModel):
     """Integrity-checked metadata pointer to a stored evidence or patch artifact.
 
     Never stores raw credentials or unredacted sensitive payloads.
@@ -1940,7 +1940,7 @@ class ArtifactReference(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.21 Typed Event Payloads and IncidentEvent
 # ------------------------------------------------------------------------------
-class FindingReceivedPayload(KillswitchModel):
+class FindingReceivedPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.FINDING_RECEIVED``."""
 
     finding_id: IdentifierStr
@@ -1953,7 +1953,7 @@ class FindingReceivedPayload(KillswitchModel):
     provenance: EvidenceProvenance | None = None
 
 
-class StateTransitionPayload(KillswitchModel):
+class StateTransitionPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.INCIDENT_STATE_TRANSITION``."""
 
     from_state: IncidentState | None = None
@@ -1961,7 +1961,7 @@ class StateTransitionPayload(KillswitchModel):
     reason: str = Field(min_length=1)
 
 
-class ContainmentProposedPayload(KillswitchModel):
+class ContainmentProposedPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.CONTAINMENT_PROPOSED``."""
 
     proposal_id: IdentifierStr
@@ -1976,7 +1976,7 @@ class ContainmentProposedPayload(KillswitchModel):
         return validate_sha256_hex(value, field_name="proposal_hash")
 
 
-class ApprovalDecisionPayload(KillswitchModel):
+class ApprovalDecisionPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.APPROVAL_RECORDED``."""
 
     approval_id: IdentifierStr
@@ -1990,7 +1990,7 @@ class ApprovalDecisionPayload(KillswitchModel):
         return validate_sha256_hex(value, field_name="proposal_hash")
 
 
-class OperationReceiptPayload(KillswitchModel):
+class OperationReceiptPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.FLAG_CHANGE_EXECUTED``."""
 
     operation_id: IdentifierStr
@@ -2001,7 +2001,7 @@ class OperationReceiptPayload(KillswitchModel):
     observed_state: StrictBool | None = None
 
 
-class VerificationCompletedPayload(KillswitchModel):
+class VerificationCompletedPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.CONTAINMENT_VERIFIED``."""
 
     verification_id: IdentifierStr
@@ -2010,7 +2010,7 @@ class VerificationCompletedPayload(KillswitchModel):
     passed: StrictBool | None = None
 
 
-class RolloutDecisionPayload(KillswitchModel):
+class RolloutDecisionPayload(VetoSwitchModel):
     """Typed event payload for ``EventType.ROLLOUT_DECISION_RECORDED``."""
 
     decision_id: IdentifierStr
@@ -2030,7 +2030,7 @@ TypedEventPayload = (
     | dict[str, Any]
 )
 
-_EVENT_PAYLOAD_MODELS: dict[EventType, type[KillswitchModel]] = {
+_EVENT_PAYLOAD_MODELS: dict[EventType, type[VetoSwitchModel]] = {
     EventType.FINDING_RECEIVED: FindingReceivedPayload,
     EventType.INCIDENT_STATE_TRANSITION: StateTransitionPayload,
     EventType.CONTAINMENT_PROPOSED: ContainmentProposedPayload,
@@ -2041,7 +2041,7 @@ _EVENT_PAYLOAD_MODELS: dict[EventType, type[KillswitchModel]] = {
 }
 
 
-class IncidentEvent(KillswitchModel):
+class IncidentEvent(VetoSwitchModel):
     """Immutable, versioned audit event supporting deterministic incident replay."""
 
     event_id: IdentifierStr = Field(description="Unique event identifier.")
@@ -2104,7 +2104,7 @@ class IncidentEvent(KillswitchModel):
 # ------------------------------------------------------------------------------
 # 10.22 EvidenceReport & IncidentRecord
 # ------------------------------------------------------------------------------
-class EvidenceReport(KillswitchModel):
+class EvidenceReport(VetoSwitchModel):
     """Complete exportable audit bundle summarizing an incident's verified evidence."""
 
     report_id: IdentifierStr = Field(description="Unique evidence report identifier.")
@@ -2196,12 +2196,12 @@ class EvidenceReport(KillswitchModel):
                 [a.artifact_id for a in self.artifact_references],
                 field_name="artifact_references.artifact_id",
             )
-        except KillswitchError as exc:
+        except VetoSwitchError as exc:
             raise ValueError(str(exc)) from exc
         return self
 
 
-class IncidentRecord(KillswitchModel):
+class IncidentRecord(VetoSwitchModel):
     """Top-level persisted incident state envelope used by IncidentRepository."""
 
     incident_id: IdentifierStr = Field(description="Unique incident identifier.")
@@ -2223,7 +2223,7 @@ class IncidentRecord(KillswitchModel):
 # ------------------------------------------------------------------------------
 # Configuration Fixture Schemas (`config/*.json`)
 # ------------------------------------------------------------------------------
-class ImplementationBinding(KillswitchModel):
+class ImplementationBinding(VetoSwitchModel):
     """Explicit relationship between an application implementation and its controlling flag."""
 
     implementation_id: str = Field(min_length=1, description="Implementation or variant ID.")
@@ -2242,7 +2242,7 @@ class ImplementationBinding(KillswitchModel):
     )
 
 
-class RouteFlagEntry(KillswitchModel):
+class RouteFlagEntry(VetoSwitchModel):
     """Single route-to-flag declaration inside ``config/route_flag_map.json``."""
 
     route: str = Field(min_length=1, description="Canonical HTTP route path.")
@@ -2294,7 +2294,7 @@ class RouteFlagEntry(KillswitchModel):
     )
 
 
-class RouteFlagRegistry(KillswitchModel):
+class RouteFlagRegistry(VetoSwitchModel):
     """Schema for ``config/route_flag_map.json``."""
 
     schema_version: str = Field(default="1.0", min_length=1, description="Registry schema version.")
@@ -2326,7 +2326,7 @@ class RouteFlagRegistry(KillswitchModel):
     routes: list[RouteFlagEntry] = Field(min_length=1, description="Declared route mappings.")
 
 
-class RolloutPolicyConfig(KillswitchModel):
+class RolloutPolicyConfig(VetoSwitchModel):
     """Schema for ``config/rollout_policy.json``."""
 
     policy_version: str = Field(min_length=1, description="Rollout policy version.")
@@ -2367,7 +2367,7 @@ class RolloutPolicyConfig(KillswitchModel):
         return self
 
 
-class ContainmentPolicyWeights(KillswitchModel):
+class ContainmentPolicyWeights(VetoSwitchModel):
     """Normalized non-negative weights summing to 1.0 for containment policy scoring."""
 
     residual_exposure: float = Field(default=0.50, ge=0.0, le=1.0)
@@ -2388,7 +2388,7 @@ class ContainmentPolicyWeights(KillswitchModel):
         return self
 
 
-class ContainmentPolicyConfig(KillswitchModel):
+class ContainmentPolicyConfig(VetoSwitchModel):
     """Schema for ``config/containment_policy.json``."""
 
     policy_version: str = Field(min_length=1, description="Containment policy version.")
@@ -2400,7 +2400,7 @@ class ContainmentPolicyConfig(KillswitchModel):
     default_proposal_ttl_seconds: StrictInt = Field(default=900, ge=30, le=86_400)
 
 
-class RollbackPolicyConfig(KillswitchModel):
+class RollbackPolicyConfig(VetoSwitchModel):
     """Schema for ``config/rollback_policy.json``."""
 
     policy_version: str = Field(

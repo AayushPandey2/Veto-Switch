@@ -1,8 +1,8 @@
-# Killswitch X — Security Model & Threat Analysis
+# vetoSwitch — Security Model & Threat Analysis
 
 ## 1. Scope & Authorization Principle
 
-All security testing, vulnerability reproduction, feature-flag containment, and candidate patch verification in Killswitch X MUST operate exclusively against owned, authorized demonstration environments. Phase 02 adds deterministic state-machine guards, producer authentication checks, live-vs-fixture provenance enforcement, single-use approval binding, optimistic concurrency, and side-effect-free replay; no live scanning, exploit testing, Flagsmith mutation, or patch execution occurs yet.
+All security testing, vulnerability reproduction, feature-flag containment, and candidate patch verification in vetoSwitch MUST operate exclusively against owned, authorized demonstration environments. Phase 02 adds deterministic state-machine guards, producer authentication checks, live-vs-fixture provenance enforcement, single-use approval binding, optimistic concurrency, and side-effect-free replay; no live scanning, exploit testing, Flagsmith mutation, or patch execution occurs yet.
 
 ## 2. Threat Model & Mitigations
 
@@ -19,7 +19,7 @@ All security testing, vulnerability reproduction, feature-flag containment, and 
 | **Candidate Patch Path Violations** | Patch modifies `.env`, auth middleware, or traverses `../` | `validate_relative_safe_path` & `validate_touched_files_within_allowlist` reject `..`, `/`, `\`, and non-allowlisted paths | Read-only filesystem & chroot/container isolation in `PatchTestRunner` |
 | **Test-Result Manipulation** | Security test pass hides broken functionality or stale commit | `PatchTestResult` forbids `test_passed` if any `IndividualTestOutcome` failed/errored; `is_trusted_pass` checks `tested_source_revision == expected_source_revision` | Signed/hashed isolated runner logs in `EvidenceRepository` |
 | **Unsafe Recovery Recommendations** | Rollback re-enables vulnerable legacy implementation | `RollbackProposal` enforces `approval_required=True`, separates `last_verified_safe_state_known`, and mandates `manual_review_required=True` when unknown | Human operator sign-off in `platform` |
-| **Secret Leakage** | API keys, bearer tokens, or Flagsmith tokens logged or surfaced in errors | `SecretStr` in settings, `safe_summary()` masking, `_sanitize_context()` in `KillswitchError`, `redact_text`/`redact_mapping` in `logging_config.py` | CI secret scanning & runtime vault injection |
+| **Secret Leakage** | API keys, bearer tokens, or Flagsmith tokens logged or surfaced in errors | `SecretStr` in settings, `safe_summary()` masking, `_sanitize_context()` in `VetoSwitchError`, `redact_text`/`redact_mapping` in `logging_config.py` | CI secret scanning & runtime vault injection |
 | **Unverified Deployment Information** | Flag enabled before fixed code is deployed | `DeploymentEvidence` distinguishes `observed` from `missing`/`unknown` and blocks `addressable=True` unless `observed` | Live deployment manifest verification in `DeploymentStateReader` |
 | **Incorrectly Trusted Synthetic Telemetry** | Demo metrics mistaken for production health | `MetricSnapshot.provenance` explicitly marks `synthetic_telemetry`; `RolloutPolicyConfig.is_demo_default=True` | UI badges and production telemetry adapter differentiation |
 

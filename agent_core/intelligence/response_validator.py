@@ -17,9 +17,9 @@ from shared.schemas import (
     GroundedClaim,
     GroundingValidationReport,
     InvestigationSummary,
-    KillswitchModel,
     ModelMetadata,
     PotentialImpact,
+    VetoSwitchModel,
 )
 
 from agent_core.intelligence.evidence_grounding import validate_investigation_grounding
@@ -45,7 +45,7 @@ _FORBIDDEN_AUTH_PHRASES = (
 )
 
 
-class RawInvestigationOutput(KillswitchModel):
+class RawInvestigationOutput(VetoSwitchModel):
     """Strict structured schema requested directly from the LLM via ``LLMGateway``."""
 
     executive_summary: str = Field(min_length=1, max_length=1200)

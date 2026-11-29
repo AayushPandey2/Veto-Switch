@@ -12,9 +12,9 @@ from shared.schemas import (
     ArtifactReference,
     FeatureState,
     Finding,
-    KillswitchModel,
     RouteFlagRegistry,
     VerificationResult,
+    VetoSwitchModel,
 )
 from shared.validation import validate_relative_safe_path
 
@@ -23,7 +23,7 @@ def _new_context_id() -> str:
     return f"ctx_{uuid.uuid4().hex[:16]}"
 
 
-class SourceExcerpt(KillswitchModel):
+class SourceExcerpt(VetoSwitchModel):
     """Authorized bounded code excerpt supplied to investigation context."""
 
     file_id: str = Field(min_length=1, max_length=128)
@@ -40,7 +40,7 @@ class SourceExcerpt(KillswitchModel):
         validate_relative_safe_path(self.file_path, field_name="file_path")
 
 
-class DependencyMetadataItem(KillswitchModel):
+class DependencyMetadataItem(VetoSwitchModel):
     """Verified or supplied package dependency metadata."""
 
     dependency_name: str = Field(min_length=1)
@@ -52,7 +52,7 @@ class DependencyMetadataItem(KillswitchModel):
     verification_limitations: list[str] = Field(default_factory=list)
 
 
-class AdvisoryContextItem(KillswitchModel):
+class AdvisoryContextItem(VetoSwitchModel):
     """Normalized advisory metadata supplied by security tooling (never implies exploited)."""
 
     advisory_id: str = Field(min_length=1)
@@ -68,7 +68,7 @@ class AdvisoryContextItem(KillswitchModel):
     )
 
 
-class VerificationContextSummary(KillswitchModel):
+class VerificationContextSummary(VetoSwitchModel):
     """Summary of authorized verification outcomes distinguishing not_run vs reproduced."""
 
     security_test_id: str | None = None
@@ -86,7 +86,7 @@ class VerificationContextSummary(KillswitchModel):
     observed_outcomes: list[str] = Field(default_factory=list)
 
 
-class ExcludedContextItem(KillswitchModel):
+class ExcludedContextItem(VetoSwitchModel):
     """Explicit record of an input rejected during Stage 2 validation or budget reduction."""
 
     item_id: str = Field(min_length=1)
@@ -95,7 +95,7 @@ class ExcludedContextItem(KillswitchModel):
     reason: str = Field(min_length=1)
 
 
-class ContextAuditMetadata(KillswitchModel):
+class ContextAuditMetadata(VetoSwitchModel):
     """Stage 10 audit trail capturing hashing, exclusion, redaction, and token budgeting."""
 
     context_version: str = SCHEMA_VERSION
@@ -113,7 +113,7 @@ class ContextAuditMetadata(KillswitchModel):
     post_reduction_tokens: StrictInt = Field(default=0, ge=0)
 
 
-class InvestigationInputBundle(KillswitchModel):
+class InvestigationInputBundle(VetoSwitchModel):
     """Normalized raw inputs collected prior to the 10-stage ContextBuilder pipeline."""
 
     finding: Finding
@@ -134,7 +134,7 @@ class InvestigationInputBundle(KillswitchModel):
     has_containment_evidence: StrictBool = False
 
 
-class InvestigationContext(KillswitchModel):
+class InvestigationContext(VetoSwitchModel):
     """Bounded, sanitized, incident-scoped investigation context ready for model + grounding."""
 
     context_id: str = Field(default_factory=_new_context_id)

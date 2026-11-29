@@ -1,4 +1,4 @@
-"""Centralized constants for Killswitch X shared contracts and utilities.
+"""Centralized constants for vetoSwitch shared contracts and utilities.
 
 Avoids scattered magic numbers and ensures consistent schema versions, hash formats,
 identifier prefixes, rollout demonstration defaults, and redaction keywords across all

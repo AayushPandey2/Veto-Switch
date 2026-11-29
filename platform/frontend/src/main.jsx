@@ -225,7 +225,7 @@ function Dashboard({ theme, setTheme }) {
       const file = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(file);
-      link.download = `veto-switch-incident-${detail.id}.json`;
+      link.download = `vetoswitch-incident-${detail.id}.json`;
       link.click();
       URL.revokeObjectURL(link.href);
       setNotice("Evidence report downloaded.");
@@ -241,7 +241,7 @@ function Dashboard({ theme, setTheme }) {
       const rows = (report.events || []).map((event) => `| ${formatTime(event.created_at)} | ${humanize(event.event_type)} | ${humanize(event.actor)} |`).join("\n");
       const releases = (report.releases || []).map((item) => `- **${humanize(item.action)} ${item.percentage}%** — ${humanize(item.status)}; ${Object.values(item.desired_overrides || {}).filter(Boolean).length} of 20 identities targeted.`).join("\n");
       const markdown = [
-        `# Veto-Switch evidence report: ${report.incident.id}`,
+        `# vetoSwitch evidence report: ${report.incident.id}`,
         "",
         `- Data label: ${report.data_label}`,
         `- Scenario: ${humanize(report.incident.scenario)}`,
@@ -276,7 +276,7 @@ function Dashboard({ theme, setTheme }) {
       const file = new Blob([markdown], { type: "text/markdown" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(file);
-      link.download = `veto-switch-incident-${detail.id}.md`;
+      link.download = `vetoswitch-incident-${detail.id}.md`;
       link.click();
       URL.revokeObjectURL(link.href);
       setNotice("Markdown evidence report downloaded.");
@@ -443,9 +443,9 @@ function Dashboard({ theme, setTheme }) {
   return (
     <div className="app-shell" data-theme={theme}>
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="Veto Switch home">
+        <a className="brand" href="/" aria-label="vetoSwitch home">
           <span className="brand-mark">V</span>
-          <span><strong>VETO SWITCH</strong><small>SECURITY CONTROL PLANE</small></span>
+          <span><strong>vetoSwitch</strong><small>SECURITY CONTROL PLANE</small></span>
         </a>
         <div className="nav-label">WORKSPACE</div>
         <button className={`nav-item ${view === "incidents" ? "selected" : ""}`} onClick={() => setView("incidents")}><span className="nav-icon">◈</span> Incidents <span className="nav-count">{incidents.length}</span></button>
@@ -471,7 +471,7 @@ function Dashboard({ theme, setTheme }) {
 
         <div className="content-wrap">
           <section className="page-heading">
-            <div><div className="eyebrow">VETO-SWITCH <span>·</span> APPROVAL WORKSPACE</div><h1>{view === "coverage" ? "Flag coverage" : view === "telemetry" ? "Telemetry" : "Incidents"}</h1><p>{view === "coverage" ? "Check whether each supported route has a known flag state." : view === "telemetry" ? "Inspect sample requests and each test identity’s evaluated variant." : "Review a finding, approve one exact change, then verify the result."}</p></div>
+            <div><div className="eyebrow">vetoSwitch <span>·</span> APPROVAL WORKSPACE</div><h1>{view === "coverage" ? "Flag coverage" : view === "telemetry" ? "Telemetry" : "Incidents"}</h1><p>{view === "coverage" ? "Check whether each supported route has a known flag state." : view === "telemetry" ? "Inspect sample requests and each test identity’s evaluated variant." : "Review a finding, approve one exact change, then verify the result."}</p></div>
             {connected && <form className="operator-connect" onSubmit={connect}>
               <label className="operator-name"><span>OPERATOR</span><input value={operator} onChange={(event) => setOperator(event.target.value)} aria-label="Operator name" /></label>
               <label className="passphrase-wrap"><span>SESSION</span><input type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} placeholder="Operator passphrase" autoComplete="current-password" /></label>
@@ -483,7 +483,7 @@ function Dashboard({ theme, setTheme }) {
           {connected && busy && <div className="workspace-loader"><Loader label="Loading..." /></div>}
 
           {!connected ? (
-            <section className="workspace-entry" aria-label="Veto-Switch workspace">
+            <section className="workspace-entry" aria-label="vetoSwitch workspace">
               <div className="workspace-intro">
                 <div className="eyebrow">FLAGS / CONTROL PLANE</div>
                 <h2>Contain the flaw.<br /><span>Keep the service on.</span></h2>
@@ -543,7 +543,7 @@ function Dashboard({ theme, setTheme }) {
                       <p className="evidence-copy">{detail.evidence_summary}</p>
                       {detail.finding && <div className="finding-facts"><span>Category <b>{humanize(detail.finding.category || detail.scenario)}</b></span><span>Severity <b>{humanize(detail.finding.severity || "unknown")}</b></span><span>Source <b>{humanize(detail.finding.reporter || detail.reporter)}</b></span>{detail.finding.evidence_ids?.length > 0 && <span>Evidence IDs <b>{detail.finding.evidence_ids.join(", ")}</b></span>}</div>}
                       <div className="advisory-panel"><div><span className="section-kicker">ADVISORY ENRICHMENT</span><StatusPill value="not_connected" /></div><p>External advisories are not connected. This proposal uses the supplied finding evidence.</p></div>
-                      {!(["search_sqli", "path_traversal"].includes(detail.scenario)) && <div className="advisory-note"><b>No safe action is mapped for this finding type yet.</b><small>The finding is saved for review. Veto-Switch will not invent a flag change or advisory result.</small></div>}
+                      {!(["search_sqli", "path_traversal"].includes(detail.scenario)) && <div className="advisory-note"><b>No safe action is mapped for this finding type yet.</b><small>The finding is saved for review. vetoSwitch will not invent a flag change or advisory result.</small></div>}
                       {preChangeCheck && <div className={`precheck-card precheck-${preChangeCheck.status}`}><div className="precheck-head"><span>BEFORE CHANGE</span><b>{preChangeCheck.status === "vulnerability_observed" ? "Attack reproduced" : preChangeCheck.status === "attack_not_observed" ? "Attack not observed" : "Observation unknown"}</b></div><small>{preChangeCheck.route || "Route"} · {preChangeCheck.variant || "no variant observed"} · {formatTime(preChangeCheck.observed_at)}</small>{preChangeCheck.checks && <div className="check-list">{Object.entries(preChangeCheck.checks).map(([name, passed]) => { const issue = name.includes("returned_synthetic") ? passed : !passed; return <div key={name}><span className={issue ? "check-fail" : "check-pass"}>{issue ? "!" : "✓"}</span>{humanize(name)}</div>; })}</div>}</div>}
                       <ImpactComparison incident={detail} routes={coverage?.routes || []} preChangeCheck={preChangeCheck} />
                       <div className="flow-steps">
@@ -573,7 +573,7 @@ function Dashboard({ theme, setTheme }) {
               </section>
             </>
           )}
-          <footer className="page-footer"><span>VETO-SWITCH <i>·</i> FLAGSMITH</span><span>Verify before treating a change as contained.</span><a href="https://github.com/pulkitsinghdev" target="_blank" rel="noreferrer">Made with ❤️ by Pulkit Singh</a></footer>
+          <footer className="page-footer"><span>vetoSwitch <i>·</i> FLAGSMITH</span><span>Verify before treating a change as contained.</span><a href="https://github.com/pulkitsinghdev" target="_blank" rel="noreferrer">Made with ❤️ by Pulkit Singh</a></footer>
         </div>
       </main>
     </div>
@@ -670,7 +670,7 @@ function App() {
     document.documentElement.style.colorScheme = theme;
     try { localStorage.setItem("veto-theme", theme); } catch {}
     const page = window.location.pathname.replace(/\/+$/, "") || "/";
-    document.title = page === "/dashboard" ? "Dashboard · Veto-Switch" : "Veto-Switch · " + (page === "/team" ? "Team" : page === "/guide" ? "Guide" : page === "/about" ? "About" : "Containment controls");
+    document.title = page === "/dashboard" ? "Dashboard · vetoSwitch" : "vetoSwitch · " + (page === "/team" ? "Team" : page === "/guide" ? "Guide" : page === "/about" ? "About" : "Containment controls");
   }, [theme]);
   const route = window.location.pathname.replace(/\/+$/, "") || "/";
   return route === "/dashboard"

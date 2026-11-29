@@ -184,7 +184,7 @@ def resolve_implementation(
             limitations=[f"Route {entry.route!r} declares no implementation bindings."],
         )
 
-    # 1. Explicit trusted observed implementation (e.g., X-KSX-Variant header from verifier).
+    # 1. Explicit trusted observed implementation (e.g., X-VetoSwitch-Variant header from verifier).
     if context.observed_implementation:
         obs_impl = context.observed_implementation
         binding = bindings_by_impl.get(obs_impl)

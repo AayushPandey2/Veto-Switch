@@ -24,16 +24,16 @@ from shared.schemas import (
     CoverageFinding,
     DeploymentEvidence,
     FeatureState,
-    KillswitchModel,
     MetricSnapshot,
     OperationReceipt,
     RollbackProposal,
     RolloutDecision,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 
-class ExecutorCapabilities(KillswitchModel):
+class ExecutorCapabilities(VetoSwitchModel):
     """Explicit capability contract for the external platform executor."""
 
     supports_boolean: StrictBool = True
@@ -45,7 +45,7 @@ class ExecutorCapabilities(KillswitchModel):
     fallback_verification_id: str | None = None
 
 
-class RollbackContext(KillswitchModel):
+class RollbackContext(VetoSwitchModel):
     """Typed, provenance-aware context for deterministic rollback intelligence."""
 
     incident_id: str = Field(min_length=1)
@@ -124,7 +124,7 @@ class RollbackContext(KillswitchModel):
         )
 
 
-class CheckpointInvalidation(KillswitchModel):
+class CheckpointInvalidation(VetoSwitchModel):
     """Explicit reason why a historical VerifiedSafeState was invalidated."""
 
     safe_state_id: str = Field(min_length=1)
@@ -132,7 +132,7 @@ class CheckpointInvalidation(KillswitchModel):
     explanation: str = Field(min_length=1)
 
 
-class SafeStateResolutionResult(KillswitchModel):
+class SafeStateResolutionResult(VetoSwitchModel):
     """Result of resolving the latest eligible VerifiedSafeState checkpoint."""
 
     known: StrictBool
@@ -142,7 +142,7 @@ class SafeStateResolutionResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class TriggerValidationResult(KillswitchModel):
+class TriggerValidationResult(VetoSwitchModel):
     """Validated rollback trigger classification distinguishing failure vs missing data."""
 
     valid: StrictBool
@@ -157,7 +157,7 @@ class TriggerValidationResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class RollbackCandidateStrategy(KillswitchModel):
+class RollbackCandidateStrategy(VetoSwitchModel):
     """Bounded rollback candidate strategy with explicit feasibility and prerequisites."""
 
     strategy_id: str = Field(min_length=1)
@@ -178,7 +178,7 @@ class RollbackCandidateStrategy(KillswitchModel):
     eliminates_vulnerable_exposure: StrictBool = True
 
 
-class RollbackAnalysisResult(KillswitchModel):
+class RollbackAnalysisResult(VetoSwitchModel):
     """Complete deterministic Rollback Intelligence Engine output."""
 
     incident_id: str = Field(min_length=1)
@@ -195,7 +195,7 @@ class RollbackAnalysisResult(KillswitchModel):
     explanation_provenance: EvidenceProvenance = EvidenceProvenance.DETERMINISTIC_REASONING
 
 
-class RollbackReceiptValidationResult(KillswitchModel):
+class RollbackReceiptValidationResult(VetoSwitchModel):
     """Deterministic validation of an external rollback OperationReceipt."""
 
     valid: StrictBool
@@ -206,7 +206,7 @@ class RollbackReceiptValidationResult(KillswitchModel):
     message: str = Field(min_length=1)
 
 
-class ReadbackReconciliationResult(KillswitchModel):
+class ReadbackReconciliationResult(VetoSwitchModel):
     """Reconciliation of management-plane and application-side readback."""
 
     matched: StrictBool
@@ -218,7 +218,7 @@ class ReadbackReconciliationResult(KillswitchModel):
     message: str = Field(min_length=1)
 
 
-class PostRollbackVerificationResult(KillswitchModel):
+class PostRollbackVerificationResult(VetoSwitchModel):
     """Final post-rollback security and functional verification outcome."""
 
     outcome: RollbackVerificationOutcome
@@ -231,7 +231,7 @@ class PostRollbackVerificationResult(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class Phase11RollbackHandoff(KillswitchModel):
+class Phase11RollbackHandoff(VetoSwitchModel):
     """Deterministic Phase 11 Incident Evidence Reporting handoff contract."""
 
     incident_id: str = Field(min_length=1)

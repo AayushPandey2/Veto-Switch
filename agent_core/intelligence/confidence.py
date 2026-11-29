@@ -7,12 +7,12 @@ from __future__ import annotations
 
 from pydantic import Field, StrictBool
 from shared.enums import EvidenceSupportLevel, FindingStatus
-from shared.schemas import GroundingValidationReport, KillswitchModel
+from shared.schemas import GroundingValidationReport, VetoSwitchModel
 
 from agent_core.intelligence.investigation_context import InvestigationContext
 
 
-class QualitativeConfidenceAssessment(KillswitchModel):
+class QualitativeConfidenceAssessment(VetoSwitchModel):
     """Transparent qualitative evidence assessment based strictly on observed conditions."""
 
     evidence_support_level: EvidenceSupportLevel

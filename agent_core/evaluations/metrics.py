@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field, StrictBool, StrictInt
 from shared.enums import EvidenceProvenance, FindingStatus
-from shared.schemas import KillswitchModel
+from shared.schemas import VetoSwitchModel
 
 HUMAN_EVALUATION_RUBRIC: dict[str, str] = {
     "technical_correctness": (
@@ -30,7 +30,7 @@ HUMAN_EVALUATION_RUBRIC: dict[str, str] = {
 }
 
 
-class CaseEvaluationResult(KillswitchModel):
+class CaseEvaluationResult(VetoSwitchModel):
     """Per-case deterministic evaluation metrics."""
 
     case_id: str
@@ -63,7 +63,7 @@ class CaseEvaluationResult(KillswitchModel):
     passed: StrictBool = False
 
 
-class EvaluationMetricsSummary(KillswitchModel):
+class EvaluationMetricsSummary(VetoSwitchModel):
     """Aggregated deterministic metrics separating fixture vs live evaluation."""
 
     evaluation_mode: Literal["offline_fixture", "live_provider"]

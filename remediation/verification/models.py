@@ -16,17 +16,17 @@ from shared.schemas import (
     ArtifactReference,
     Finding,
     IdentifierStr,
-    KillswitchModel,
     PatchProposal,
     PatchTestResult,
     UtcDatetime,
     VerificationResult,
+    VetoSwitchModel,
 )
 
 from remediation.patching.source_access import STAND_IN_TARGET
 
 
-class IsolationPolicy(KillswitchModel):
+class IsolationPolicy(VetoSwitchModel):
     """Mandatory sandbox isolation policy enforced during patch verification."""
 
     require_ephemeral_sandbox: bool = True
@@ -37,7 +37,7 @@ class IsolationPolicy(KillswitchModel):
     max_run_seconds: int = Field(default=120, ge=1, le=900)
 
 
-class ObservedIsolationMetadata(KillswitchModel):
+class ObservedIsolationMetadata(VetoSwitchModel):
     """Sandbox isolation details reported by the verification runner."""
 
     mode: str = Field(min_length=1)
@@ -50,7 +50,7 @@ class ObservedIsolationMetadata(KillswitchModel):
     require_runtime_revision_match: bool | None = None
 
 
-class PatchVerificationContext(KillswitchModel):
+class PatchVerificationContext(VetoSwitchModel):
     """Authoritative inputs for verifying a candidate patch in isolation."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -74,7 +74,7 @@ class PatchVerificationContext(KillswitchModel):
     sandbox_target: str | None = None
 
 
-class TestPlanCompleteness(KillswitchModel):
+class TestPlanCompleteness(VetoSwitchModel):
     """Deterministic assessment of mandatory verification test coverage."""
 
     complete: bool
@@ -86,7 +86,7 @@ class TestPlanCompleteness(KillswitchModel):
     reason_codes: list[PatchVerificationReasonCode] = Field(default_factory=list)
 
 
-class RevisionVerification(KillswitchModel):
+class RevisionVerification(VetoSwitchModel):
     """Explicit 5-point revision identity verification result."""
 
     consistent: bool
@@ -99,7 +99,7 @@ class RevisionVerification(KillswitchModel):
     reason_codes: list[PatchVerificationReasonCode] = Field(default_factory=list)
 
 
-class FailureFeedback(KillswitchModel):
+class FailureFeedback(VetoSwitchModel):
     """Structured failure feedback returned to Phase 07 Patch Engineer on rejection."""
 
     patch_id: IdentifierStr
@@ -113,7 +113,7 @@ class FailureFeedback(KillswitchModel):
     summary: str = Field(min_length=1)
 
 
-class RecoveryHandoff(KillswitchModel):
+class RecoveryHandoff(VetoSwitchModel):
     """Structured handoff to Phase 09 recovery orchestration.
 
     Explicitly separates candidate patch verification from deployment and rollout.
@@ -133,7 +133,7 @@ class RecoveryHandoff(KillswitchModel):
     limitations: list[str] = Field(default_factory=list)
 
 
-class VerificationAcceptanceDecision(KillswitchModel):
+class VerificationAcceptanceDecision(VetoSwitchModel):
     """Deterministic acceptance decision over candidate, isolation, tests, and evidence."""
 
     accepted: bool
@@ -150,7 +150,7 @@ class VerificationAcceptanceDecision(KillswitchModel):
     failure_feedback: FailureFeedback | None = None
 
 
-class PatchVerificationReport(KillswitchModel):
+class PatchVerificationReport(VetoSwitchModel):
     """Complete output bundle returned by IsolatedPatchVerificationOrchestrator."""
 
     patch_id: IdentifierStr

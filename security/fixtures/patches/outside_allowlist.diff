@@ -1,8 +1,8 @@
 --- a/Dockerfile
 +++ b/Dockerfile
 @@ -6,6 +6,6 @@
-  && useradd --uid 10001 --no-create-home ksx
- ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 KSX_HOST=0.0.0.0 KSX_PORT=5001
+  && useradd --uid 10001 --no-create-home vetoswitch
+ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 VETOSWITCH_HOST=0.0.0.0 VETOSWITCH_PORT=5001
  WORKDIR /app
 -USER 10001
 +USER root

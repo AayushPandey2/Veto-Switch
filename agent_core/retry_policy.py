@@ -20,14 +20,14 @@ from shared.exceptions import (
     IntegrationUnavailableError,
     InvalidApprovalError,
     InvalidTransitionError,
-    KillswitchError,
     PatchValidationError,
     TelemetryUnavailableError,
     TestRunnerError,
     UnauthorizedOperationError,
     UnknownFeatureError,
+    VetoSwitchError,
 )
-from shared.schemas import KillswitchModel, UtcDatetime
+from shared.schemas import UtcDatetime, VetoSwitchModel
 
 from agent_core.context import Clock, SystemClock
 
@@ -42,7 +42,7 @@ class RetryClassification(StrEnum):
     RECONCILIATION_REQUIRED = "reconciliation_required"
 
 
-class RetryPolicyConfig(KillswitchModel):
+class RetryPolicyConfig(VetoSwitchModel):
     """Bounded retry and deadline configuration."""
 
     max_attempts: StrictInt = Field(default=3, ge=1, le=10)
@@ -53,7 +53,7 @@ class RetryPolicyConfig(KillswitchModel):
     overall_deadline_seconds: float = Field(default=30.0, gt=0.0, le=600.0)
 
 
-class RetryAttemptRecord(KillswitchModel):
+class RetryAttemptRecord(VetoSwitchModel):
     """Structured diagnostic record for each retry attempt."""
 
     operation_id: str = Field(min_length=1)
@@ -65,7 +65,7 @@ class RetryAttemptRecord(KillswitchModel):
     outcome: str = Field(min_length=1)
 
 
-class RetryExecutionResult(KillswitchModel):
+class RetryExecutionResult(VetoSwitchModel):
     """Outcome summary emitted after bounded retry execution."""
 
     operation_id: str = Field(min_length=1)
@@ -120,7 +120,7 @@ def classify_error(
         exc, (TimeoutError, asyncio.TimeoutError, IntegrationUnavailableError)
     ):
         return RetryClassification.RECONCILIATION_REQUIRED
-    if isinstance(exc, KillswitchError):
+    if isinstance(exc, VetoSwitchError):
         return RetryClassification.RETRYABLE if exc.retryable else RetryClassification.NON_RETRYABLE
     if isinstance(exc, _RETRYABLE_TYPES):
         return RetryClassification.RETRYABLE
@@ -180,7 +180,7 @@ async def execute_with_retry(
             )
         except Exception as exc:
             classification = classify_error(exc, is_privileged_write=is_privileged_write)
-            error_code = exc.error_code if isinstance(exc, KillswitchError) else type(exc).__name__
+            error_code = exc.error_code if isinstance(exc, VetoSwitchError) else type(exc).__name__
             remaining_budget = (
                 cfg.overall_deadline_seconds - (clk.now() - start_time).total_seconds()
             )

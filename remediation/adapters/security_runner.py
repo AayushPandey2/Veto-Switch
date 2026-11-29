@@ -73,7 +73,7 @@ class SecurityServicePatchRunner:
     ) -> None:
         self._base_url = base_url.rstrip("/")
         self._token = (
-            token if token is not None else os.environ.get("KSX_SECURITY_SERVICE_TOKEN", "")
+            token if token is not None else os.environ.get("VETOSWITCH_SECURITY_SERVICE_TOKEN", "")
         )
         self._source_target = source_target
         self._timeout_seconds = timeout_seconds
@@ -85,8 +85,8 @@ class SecurityServicePatchRunner:
 
     def _auth_headers(self) -> dict[str, str]:
         if not self._token or self._token == "change-me":
-            raise ValueError("KSX_SECURITY_SERVICE_TOKEN is missing or unset.")
-        return {"X-KSX-Token": self._token}
+            raise ValueError("VETOSWITCH_SECURITY_SERVICE_TOKEN is missing or unset.")
+        return {"X-VetoSwitch-Token": self._token}
 
     def _build_client(self) -> httpx.AsyncClient:
         return httpx.AsyncClient(

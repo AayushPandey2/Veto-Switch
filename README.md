@@ -1,6 +1,6 @@
 <div align="center">
 
-# Veto-Switch
+# vetoSwitch
 
 ### Contain the flaw. Keep the service on.
 
@@ -13,25 +13,25 @@ A security response platform that helps teams isolate vulnerable features, verif
 ![Flagsmith](https://img.shields.io/badge/Feature%20flags-Flagsmith-6837F1)
 ![Docker](https://img.shields.io/badge/Runtime-Docker-2496ED)
 
-[What it does](#what-is-veto-switch) · [Quick start](#quick-start) · [How to use](#how-to-use-veto-switch) · [Testing](#testing)
+[What it does](#what-is-vetoswitch) · [Quick start](#quick-start) · [How to use](#how-to-use-vetoswitch) · [Testing](#testing)
 
 </div>
 
-![Veto-Switch operator dashboard showing the workspace connection screen](docs/assets/dashboard.png)
+![vetoSwitch operator dashboard showing the workspace connection screen](docs/assets/dashboard.png)
 
 *The operator workspace: review a finding, scope the change, approve it and verify the result.*
 
-## What is Veto-Switch?
+## What is vetoSwitch?
 
 Imagine an online application with a search feature, a file viewer and several other services. A security issue is discovered in search. Shutting down the whole application would affect users who are not even using search.
 
-Veto-Switch demonstrates a more targeted approach. It identifies the affected feature, prepares a change to disable its vulnerable version, asks a human to approve the change and checks whether the application is still functioning safely.
+vetoSwitch demonstrates a more targeted approach. It identifies the affected feature, prepares a change to disable its vulnerable version, asks a human to approve the change and checks whether the application is still functioning safely.
 
 Once a safe implementation is ready, the operator can gradually enable it for a small group of test users, expand the rollout and reverse the change if necessary.
 
 **The goal is to contain the security issue, not shut down everything.**
 
-Veto-Switch (also called Killswitch X in the internal code) combines a working operator dashboard with AI investigation, security testing and remediation modules. The current dashboard is a controlled local demonstration using synthetic data, not a production security service.
+vetoSwitch combines a working operator dashboard with AI investigation, security testing and remediation modules. The current dashboard is a controlled local demonstration using synthetic data, not a production security service.
 
 ## What can it do?
 
@@ -50,7 +50,7 @@ Veto-Switch (also called Killswitch X in the internal code) combines a working o
 
 ## How it works
 
-A **feature flag** is a software switch. It can control whether a feature or a particular implementation is enabled. Veto-Switch uses these switches as a containment mechanism.
+A **feature flag** is a software switch. It can control whether a feature or a particular implementation is enabled. vetoSwitch uses these switches as a containment mechanism.
 
 The normal workflow is:
 
@@ -92,8 +92,8 @@ You do not need a Gemini or Flagsmith account to try the local demo.
 ### 1. Download the project
 
 ```bash
-git clone https://github.com/AayushPandey2/Veto-Switch.git
-cd Veto-Switch
+git clone https://github.com/AayushPandey2/Veto-Switch.git vetoSwitch
+cd vetoSwitch
 ```
 
 ### 2. Create your configuration
@@ -135,11 +135,11 @@ The frontend, backend and demo application should report healthy once initializa
 
 ### 5. Connect to the workspace
 
-Enter the value of `KILLSWITCH_OPERATOR_PASSPHRASE` from your private `.env` file into the **Operator passphrase** field, then click **Connect API**.
+Enter the value of `VETOSWITCH_OPERATOR_PASSPHRASE` from your private `.env` file into the **Operator passphrase** field, then click **Connect API**.
 
 The default local demo passphrase is `local-demo-passphrase`. Change it for your own setup. This is an application login passphrase, not a Gemini or Flagsmith API key.
 
-## How to use Veto-Switch
+## How to use vetoSwitch
 
 ### Prepare a controlled demonstration (optional)
 
@@ -154,13 +154,13 @@ docker compose down
 On Linux or macOS, start an isolated test stack:
 
 ```bash
-env KILLSWITCH_DEMO_MODE=true \
-KILLSWITCH_ALLOW_VULNERABLE_ROUTES=true \
-KILLSWITCH_FLAG_ADAPTER=local \
-KILLSWITCH_FLAG_SEARCH_V1=true \
-KILLSWITCH_FLAG_SEARCH_V2=false \
-KILLSWITCH_FLAG_FILES_V1=true \
-KILLSWITCH_FLAG_FILES_V2=false \
+env VETOSWITCH_DEMO_MODE=true \
+VETOSWITCH_ALLOW_VULNERABLE_ROUTES=true \
+VETOSWITCH_FLAG_ADAPTER=local \
+VETOSWITCH_FLAG_SEARCH_V1=true \
+VETOSWITCH_FLAG_SEARCH_V2=false \
+VETOSWITCH_FLAG_FILES_V1=true \
+VETOSWITCH_FLAG_FILES_V2=false \
 docker compose -p veto-testing up -d --build
 ```
 
@@ -244,7 +244,7 @@ Return to the incident and use **Export evidence report** to save the JSON or Ma
 ### Local mode (default)
 
 ```dotenv
-KILLSWITCH_FLAG_ADAPTER=local
+VETOSWITCH_FLAG_ADAPTER=local
 ```
 
 The application uses FastAPI and a local SQLite-backed feature flag adapter. No external API credentials are required.
@@ -254,10 +254,10 @@ The application uses FastAPI and a local SQLite-backed feature flag adapter. No 
 Create a dedicated development environment in [Flagsmith](https://www.flagsmith.com/) containing the four feature flags listed above. Configure the following variables in your private `.env` file:
 
 ```dotenv
-KILLSWITCH_FLAG_ADAPTER=flagsmith
-KILLSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY=
-KILLSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY=
-KILLSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN=
+VETOSWITCH_FLAG_ADAPTER=flagsmith
+VETOSWITCH_PLATFORM_FLAGSMITH_ENVIRONMENT_KEY=
+VETOSWITCH_PLATFORM_FLAGSMITH_SERVER_ENVIRONMENT_KEY=
+VETOSWITCH_PLATFORM_FLAGSMITH_MANAGEMENT_TOKEN=
 ```
 
 Fill in the appropriate credentials for that test environment, then recreate the containers using `docker compose up -d --build`. Keep management credentials on the server; never paste them into the browser or commit them.
@@ -345,7 +345,7 @@ For an isolated test stack, add `-p veto-testing` to the Compose commands.
 ## Repository structure
 
 ```text
-Veto-Switch/
+vetoSwitch/
 ├── agent_core/      # AI investigation, orchestration and flag intelligence
 ├── remediation/     # Patch, verification, rollout, rollback and reporting
 ├── security/        # Controlled scanner, verifier and patch-testing tools
@@ -403,7 +403,7 @@ The project is designed around human approval, least-disruptive containment, evi
 
 <div align="center">
 
-**Veto-Switch — Review. Approve. Verify.**
+**vetoSwitch — Review. Approve. Verify.**
 
 Built for the Toggle Wars hackathon, exploring AI agents and feature flags for safer incident response.
 

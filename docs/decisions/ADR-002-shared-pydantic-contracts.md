@@ -4,7 +4,7 @@
 Four engineers work in parallel across `agent_core/`, `remediation/`, `security/`, and `platform/`. Unstructured dictionaries across subsystem boundaries invite subtle schema drift and silent coercion bugs.
 
 ## Decision
-Centralize all cross-team data models in `shared/schemas.py` using Pydantic v2 (`KillswitchModel` with `extra="forbid"`, `StrictBool`, `StrictInt`, and UTC-aware `UtcDatetime`), backed by `StrEnum` in `shared/enums.py`.
+Centralize all cross-team data models in `shared/schemas.py` using Pydantic v2 (`VetoSwitchModel` with `extra="forbid"`, `StrictBool`, `StrictInt`, and UTC-aware `UtcDatetime`), backed by `StrEnum` in `shared/enums.py`.
 
 ## Alternatives
 1. Plain Python `dataclasses` or `TypedDict`s without runtime validation.
