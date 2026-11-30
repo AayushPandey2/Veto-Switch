@@ -1,6 +1,6 @@
 <div align="center">
 
-# vetoSwitch
+# VetoSwitch
 
 ### Contain the flaw. Keep the service on.
 
