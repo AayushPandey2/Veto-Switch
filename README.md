@@ -19,8 +19,6 @@ A security response platform that helps teams isolate vulnerable features, verif
 
 ## Live demonstration
 
-<!-- Drag and drop the MP4 into the GitHub README editor on the blank line below, replacing this placeholder comment with the generated GitHub attachment URL. Keep the URL on a line by itself, outside HTML blocks. -->
-
 <div align="center">
 
 [![Watch the full demo on YouTube](https://img.shields.io/badge/Watch%20the%20demo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/HLY0acfpRL8)
